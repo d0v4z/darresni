@@ -1,2 +1,6 @@
-The live backend code is deployed to Supabase as the Edge Function `ai`.
-Secrets (OPENROUTER_API_KEY, optional AI_MODEL and AI_VISION_MODEL) are set in the Supabase dashboard, never in this repo.
+Backend code runs on Supabase as Edge Functions:
+- `ai`: checks login, daily limits and site settings, then calls the AI model.
+- `signup`: creates accounts that are already confirmed (no email link).
+- `admin`: powers admin.html; every request is checked against the hashed admin password.
+
+Secrets (the OpenRouter key and the admin password hash) live in the Supabase vault, never in this repo.

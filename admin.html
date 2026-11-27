@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Darresni Admin</title>
+<link rel="icon" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm control room: clear numbers, safe buttons, nothing flashy
+   IDEA: the Darresni night desk again, now the teacher's side of it
+   PICTURE: the dashboard numbers and charts are the picture
+   COLOUR and TYPE: logo navy-black, purple accent, green/red for state; Outfit
+   LAYOUT: sidebar (Dashboard, Students, Settings, Activity) + content; stacks on phones */
+:root{color-scheme:dark;--bg:#04050f;--card:#0b0e24;--card2:#11143a;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--ink:#f4f3ff;--mute:#a0a2c8;--p:#7d5df3;--p2:#a993ff;--hi:#ffd166;--ok:#4ade80;--bad:#fb7185;--f:"Outfit",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700}h1{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.01em}h2{font-size:22px}h3{font-size:18px}
+p{margin:0}.mute{color:var(--mute)}.small{font-size:14px}
+:focus-visible{outline:2px solid var(--p2);outline-offset:2px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid transparent;font:600 15px var(--f);cursor:pointer;white-space:nowrap;color:#fff;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.pri{background:linear-gradient(180deg,#8d70ff,var(--p) 55%,#5a3fd6)}.gho{background:rgba(255,255,255,.04);border-color:var(--line2)}.gho:hover{background:rgba(255,255,255,.08)}
+.good{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.45);color:#b8f5cc}.bad{background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.45);color:#ffc2cc}
+.sm{min-height:38px;padding:0 12px;font-size:14px;border-radius:10px}
+input,select,textarea{font:16px var(--f);color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:10px 13px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(125,93,243,.25)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#d3d3ee;font-weight:500}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px var(--f);color:var(--ink);text-decoration:none}.brand img{width:36px;height:36px;border-radius:10px}.brand i{font-style:normal;color:var(--p2)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-pro{background:rgba(255,209,102,.15);color:var(--hi)}.t-free{background:rgba(255,255,255,.07);color:var(--mute)}.t-off{background:rgba(251,113,133,.15);color:#ffc2cc}.t-on{background:rgba(74,222,128,.14);color:var(--ok)}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,rgba(125,93,243,.3),transparent 55%)}
+.lbox{width:min(400px,100%);background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:30px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.lbox img{width:84px;border-radius:22px;margin-bottom:14px}.lbox form{display:flex;flex-direction:column;gap:12px;margin-top:20px;text-align:start}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+/* layout */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:18px 12px;background:#060818;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side .brand{padding:4px 6px 18px}
+.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:none;color:var(--mute);font:500 15px var(--f);cursor:pointer;text-align:left;width:100%;text-decoration:none}
+.nv:hover{color:var(--ink);background:rgba(255,255,255,.04)}.nv.on{color:var(--ink);background:rgba(125,93,243,.16)}
+.nv svg{width:20px;height:20px;flex:none}
+.side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.main{padding:clamp(18px,3vw,36px);max-width:1240px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.mnav{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.mnav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;position:sticky;top:0;z-index:5;background:rgba(4,5,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.mnav .nv{width:auto;flex:none}}
+/* cards */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}.st b{display:block;font-size:30px;font-weight:800;line-height:1.1}.st span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:160px;margin-top:14px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--mute)}
+.bar i{display:block;width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--p2),var(--p));min-height:3px}
+.bar.today i{background:linear-gradient(180deg,#ffe29a,var(--hi))}.bar b{color:var(--ink);font-size:11px}
+/* table */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.tools input{flex:1 1 240px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mute);font:500 14px var(--f);cursor:pointer}.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tbl th.num{text-align:right}
+.who b{display:block;font-size:15px}.who span{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:2px 0}.tbl td.num{text-align:left}.tbl td[data-l]::before{content:attr(data-l)": ";color:var(--mute)}.tbl td.who{grid-column:1;grid-row:1}.tbl td.act{grid-column:2;grid-row:1;justify-self:end;align-self:start}}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(2,3,10,.65);backdrop-filter:blur(3px);z-index:30}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:31;background:#080a1e;border-left:1px solid var(--line2);overflow-y:auto;padding:22px;animation:din .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes din{from{transform:translateX(40px);opacity:0}}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin-top:16px;font-size:14px}.kv span{color:var(--mute)}.kv b{font-weight:500;overflow-wrap:anywhere}
+.sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.sec h3{margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row input{flex:1 1 180px}
+.list{margin:8px 0 0;padding-left:20px;color:#dcdcf3;font-size:14px}.list li{margin:3px 0}
+/* settings */
+.tg{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.tg:last-child{border:0}
+.tg small{display:block;color:var(--mute);font-size:13px}
+.sw{position:relative;width:52px;height:30px;flex:none}.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;min-height:0;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.12);transition:background .2s}.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+i{background:var(--ok)}.sw input:checked+i::after{transform:translateX(22px)}.sw input:focus-visible+i{outline:2px solid var(--p2);outline-offset:2px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:700px){.g3{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;max-width:90vw;animation:din .25s}
+.empty{padding:26px;border:1px dashed var(--line2);border-radius:16px;color:var(--mute);text-align:center}
+.warn{padding:12px 14px;border-radius:14px;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.3);color:#ffe7ad;font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-dash" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .8 3.2 2.6 3.6 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-site" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="login" id="loginView">
+  <div class="lbox"><img src="mark.png" alt=""><h1 style="font-size:28px">Darresni Admin</h1><p class="mute" style="margin-top:6px">Enter the admin password to continue.</p>
+    <form id="loginForm"><label class="f">Admin password<input type="password" id="pw" autocomplete="current-password" required></label><p class="err" id="loginErr" role="alert"></p><button class="btn pri" id="loginBtn">Open admin panel</button></form>
+    <p class="small mute" style="margin-top:16px"><a href="./" style="color:var(--p2)">Back to Darresni</a></p></div>
+</div>
+
+<div class="app" id="appView" hidden>
+  <aside class="side">
+    <a class="brand" href="./"><img src="mark.png" alt=""><span>Darresni<i>.Admin</i></span></a>
+    <div id="navSide"></div>
+    <div class="bottom"><a class="nv" href="./" target="_blank" rel="noopener"><svg><use href="#i-site"/></svg>Open the website</a><button class="nv" data-logout><svg><use href="#i-out"/></svg>Log out</button></div>
+  </aside>
+  <div>
+    <nav class="mnav" id="navTop"></nav>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<div id="layer"></div>
+
+<script>
+{
+const FN='https://bytydbducgtmregtxzpc.supabase.co/functions/v1/admin';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ss={get(){try{return sessionStorage.getItem('dra_pw')||''}catch(e){return ''}},set(v){try{v?sessionStorage.setItem('dra_pw',v):sessionStorage.removeItem('dra_pw')}catch(e){}}};
+let PW=ss.get(),view='dash',USERS=[],SETTINGS=null,uq='',uf='all';
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'–';
+const ago=d=>{if(!d)return 'never';const s=(Date.now()-new Date(d))/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<86400*30)return Math.floor(s/86400)+' days ago';return day(d)};
+const isPro=u=>u.plan==='pro'&&(!u.pro_until||new Date(u.pro_until)>new Date());
+const GR={g9:'Grade 9',g12:'Grade 12',g1011:'Grade 10–11',g78:'Grade 7–8',uni:'University'};
+async function api(action,extra){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:PW,action,...(extra||{})})});
+  const d=await r.json().catch(()=>({}));if(r.status===401){logout('Your session ended. Enter the password again.');throw new Error('auth')}
+  if(r.status===429&&d.error==='locked')throw new Error('Too many wrong tries. Wait 15 minutes.');if(!r.ok)throw new Error(d.error||'Something went wrong');return d}
+
+/* login */
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('#loginBtn'),er=$('#loginErr');b.disabled=true;er.textContent='';PW=$('#pw').value;
+  try{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:PW,action:'login'})});const d=await r.json().catch(()=>({}));
+    if(r.status===401)er.textContent='Wrong password.';else if(r.status===429)er.textContent='Too many wrong tries. Wait 15 minutes, then try again.';else if(!r.ok)er.textContent='Could not reach the server. Check your connection.';
+    else{ss.set(PW);$('#pw').value='';start()}}catch(x){er.textContent='Could not reach the server. Check your connection.'}b.disabled=false});
+function logout(msg){PW='';ss.set('');$('#appView').hidden=true;$('#loginView').hidden=false;$('#layer').innerHTML='';if(msg)$('#loginErr').textContent=msg}
+document.addEventListener('click',e=>{if(e.target.closest('[data-logout]'))logout()});
+
+/* nav */
+const NAV=[['dash','Dashboard','dash'],['users','Students','users'],['settings','Settings','gear'],['log','Activity log','log']];
+function renderNav(){const h=NAV.map(n=>`<button class="nv${view===n[0]?' on':''}" data-nav="${n[0]}"><svg><use href="#i-${n[2]}"/></svg>${n[1]}</button>`).join('');$('#navSide').innerHTML=h;$('#navTop').innerHTML=h+'<button class="nv" data-logout>Log out</button>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b)go(b.dataset.nav)});
+function go(v){view=v;renderNav();$('#main').innerHTML='<p class="mute">Loading…</p>';({dash:vDash,users:vUsers,settings:vSettings,log:vLog})[v]().catch(err=>{if(err.message!=='auth')$('#main').innerHTML=`<div class="empty">${esc(err.message)}</div>`})}
+function start(){$('#loginView').hidden=true;$('#appView').hidden=false;go('dash')}
+
+/* dashboard */
+const bars=(arr)=>{const mx=Math.max(1,...arr.map(x=>x.n)),last=arr.length-1;return `<div class="bars">${arr.map((x,i)=>`<div class="bar${i===last?' today':''}" title="${esc(x.day)}: ${x.n}"><b>${x.n||''}</b><i style="height:${Math.max(2,x.n/mx*100)}%"></i>${i%2===last%2?new Date(x.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'&nbsp;'}</div>`).join('')}</div>`};
+async function vDash(){const [s,u]=await Promise.all([api('stats'),api('users')]);USERS=u;
+  const top=u.filter(x=>x.ai_today>0).sort((a,b)=>b.ai_today-a.ai_today).slice(0,6),recent=u.slice(0,6);
+  $('#main').innerHTML=`<div class="top"><div><h1>Dashboard</h1><p class="mute">Everything happening on Darresni right now.</p></div><button class="btn gho sm" data-nav="dash">Refresh</button></div>
+  <div class="stats">${[[s.users,'students'],[s.new7,'joined this week'],[s.pro,'on Pro'],[s.disabled,'disabled accounts'],[s.active_today,'used AI today'],[s.ai_today,'AI uses today'],[s.ai_7,'AI uses this week'],[s.sets,'study sets made']].map(x=>`<div class="st"><b>${Number(x[0]||0).toLocaleString()}</b><span>${x[1]}</span></div>`).join('')}</div>
+  <div class="g2"><div class="box"><h3>AI uses per day</h3>${bars(s.ai_daily||[])}</div><div class="box"><h3>New students per day</h3>${bars(s.signups_daily||[])}</div></div>
+  <div class="g2"><div class="box"><h3>Most active today</h3>${top.length?`<table class="tbl"><tbody>${top.map(x=>`<tr><td class="who"><b>${esc(x.name||'No name')}</b><span>${esc(x.email)}</span></td><td class="num">${x.ai_today} AI uses</td></tr>`).join('')}</tbody></table>`:'<p class="mute" style="margin-top:10px">Nobody has used the AI yet today.</p>'}</div>
+  <div class="box"><h3>Newest students</h3>${recent.length?`<table class="tbl"><tbody>${recent.map(x=>`<tr><td class="who"><b>${esc(x.name||'No name')}</b><span>${esc(x.email)}</span></td><td class="num">${ago(x.created_at)}</td><td class="act"><button class="btn gho sm" data-manage="${esc(x.id)}">Manage</button></td></tr>`).join('')}</tbody></table>`:'<p class="mute" style="margin-top:10px">No students yet.</p>'}</div></div>`}
+
+/* students */
+async function vUsers(){USERS=await api('users');drawUsers()}
+function drawUsers(){const q=uq.toLowerCase(),L=USERS.filter(u=>(!q||(u.email+' '+(u.name||'')).toLowerCase().includes(q))&&(uf==='all'||(uf==='pro'&&isPro(u))||(uf==='free'&&!isPro(u))||(uf==='off'&&u.disabled)));
+  $('#main').innerHTML=`<div class="top"><div><h1>Students</h1><p class="mute">${USERS.length} account${USERS.length===1?'':'s'}. Tap Manage to change a student.</p></div><button class="btn gho sm" data-csv>Copy as CSV</button></div>
+  <div class="tools"><input id="uq" placeholder="Search by name or email" value="${esc(uq)}" aria-label="Search students"><div class="chips">${[['all','All'],['pro','Pro'],['free','Free'],['off','Disabled']].map(c=>`<button class="chip${uf===c[0]?' on':''}" data-uf="${c[0]}">${c[1]}</button>`).join('')}</div></div>
+  ${L.length?`<div class="box scroll" style="padding:6px 14px;margin-top:0"><table class="tbl"><thead><tr><th>Student</th><th>Grade</th><th>Joined</th><th>Last active</th><th>Plan</th><th class="num">AI today</th><th class="num">Sets</th><th class="num">XP</th><th></th></tr></thead><tbody>
+  ${L.map(u=>`<tr><td class="who"><b>${esc(u.name||'No name')}</b><span>${esc(u.email)}</span></td><td data-l="Grade">${esc(GR[u.grade]||'–')}</td><td data-l="Joined">${day(u.created_at)}</td><td data-l="Active">${ago(u.last_active||u.last_sign_in_at)}</td>
+   <td>${u.disabled?'<span class="tag t-off">Disabled</span>':isPro(u)?`<span class="tag t-pro">Pro${u.pro_until?' · until '+day(u.pro_until):''}</span>`:'<span class="tag t-free">Free</span>'}</td>
+   <td class="num" data-l="AI today">${u.ai_today}</td><td class="num" data-l="Sets">${u.sets||0}</td><td class="num" data-l="XP">${u.xp||0}</td><td class="act"><button class="btn gho sm" data-manage="${esc(u.id)}">Manage</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No students match.</div>'}`;
+  const i=$('#uq');i.addEventListener('input',()=>{uq=i.value;const pos=i.selectionStart;drawUsers();const j=$('#uq');j.focus();j.setSelectionRange(pos,pos)})}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-uf]');if(f){uf=f.dataset.uf;drawUsers()}
+  if(e.target.closest('[data-csv]')){const rows=[['name','email','grade','joined','last_active','plan','pro_until','disabled','ai_today','ai_total','sets','xp'],...USERS.map(u=>[u.name||'',u.email,GR[u.grade]||'',u.created_at,u.last_active||u.last_sign_in_at||'',isPro(u)?'pro':'free',u.pro_until||'',u.disabled,u.ai_today,u.ai_total,u.sets||0,u.xp||0])];
+    const csv=rows.map(r=>r.map(x=>/[",\n]/.test(String(x))?'"'+String(x).replace(/"/g,'""')+'"':x).join(',')).join('\n');navigator.clipboard.writeText(csv).then(()=>toast(`Copied ${USERS.length} students. Paste into Excel or Google Sheets.`),()=>toast('Copy was blocked by the browser.'))}
+  const m=e.target.closest('[data-manage]');if(m)manage(m.dataset.manage)});
+
+/* manage one student */
+async function manage(id){const u=USERS.find(x=>x.id===id)||{id};$('#layer').innerHTML=`<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-label="Manage student"><p class="mute">Loading…</p></aside>`;
+  let d;try{d=await api('user',{id})}catch(err){if(err.message!=='auth')$('.drawer').innerHTML=`<div class="empty">${esc(err.message)}</div>`;return}
+  const p=d.profile||{},a=d.auth||{},info=d.info||{},prog=d.prog||{},pro=p.plan==='pro'&&(!p.pro_until||new Date(p.pro_until)>new Date());
+  $('.drawer').innerHTML=`<div class="dh"><div><h2>${esc(p.name||info.name||'No name')}</h2><p class="mute small" style="overflow-wrap:anywhere">${esc(a.email)}</p>
+    <div class="row" style="margin-top:8px">${p.disabled?'<span class="tag t-off">Disabled</span>':'<span class="tag t-on">Active</span>'}${pro?`<span class="tag t-pro">Pro${p.pro_until?' until '+day(p.pro_until):' · lifetime'}</span>`:'<span class="tag t-free">Free</span>'}</div></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="kv"><span>Joined</span><b>${day(a.created_at)}</b><span>Last sign-in</span><b>${ago(a.last_sign_in_at)}</b><span>Grade</span><b>${esc(GR[info.grade]||'–')}${info.track?' · '+esc(info.track):''}</b>
+   <span>Subjects</span><b>${esc((info.subjects||[]).join(', ')||'–')}</b><span>Daily goal</span><b>${info.mins?info.mins+' min':'–'}</b><span>XP</span><b>${prog.xp||0} · streak ${prog.streak||0}</b>
+   <span>AI uses</span><b>${u.ai_today??0} today · ${u.ai_total??0} total</b><span>Answers logged</span><b>${d.answers||0}</b><span>Mistakes saved</span><b>${d.mistakes||0}</b></div>
+  <div class="sec"><h3>Study sets (${(d.sets||[]).length})</h3>${(d.sets||[]).length?`<ul class="list">${d.sets.map(x=>`<li>${esc(x.title)} <span class="mute">· ${esc(x.subject||'')}</span></li>`).join('')}</ul>`:'<p class="mute small">None yet.</p>'}</div>
+  <div class="sec"><h3>Premium</h3><p class="mute small" style="margin-bottom:10px">${pro?(p.pro_until?'Pro until '+day(p.pro_until)+'.':'Pro for life.'):'On the free plan.'} Giving Pro again restarts the time from today.</p>
+   <div class="row"><button class="btn good sm" data-act="pro" data-m="1">Give Pro · 1 month</button><button class="btn good sm" data-act="pro" data-m="3">3 months</button><button class="btn good sm" data-act="pro" data-m="12">1 year</button><button class="btn good sm" data-act="pro" data-m="0">Lifetime</button>${pro?'<button class="btn bad sm" data-act="free">Remove Pro</button>':''}</div></div>
+  <div class="sec"><h3>AI limit</h3><div class="row"><button class="btn gho sm" data-act="reset">Reset today's AI uses</button></div>
+   ${(d.usage||[]).length?`<p class="mute small" style="margin-top:10px">Last days: ${d.usage.map(x=>esc(new Date(x.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+': '+x.n).join(' · ')}</p>`:''}</div>
+  <div class="sec"><h3>Name</h3><div class="row"><input id="nName" value="${esc(p.name||'')}" aria-label="Student name"><button class="btn gho sm" data-act="rename">Save name</button></div></div>
+  <div class="sec"><h3>Password</h3><p class="mute small" style="margin-bottom:8px">For when a student forgets theirs. Tell them the new one privately.</p><div class="row"><input id="nPw" type="text" placeholder="New password (6+ characters)" autocomplete="off" aria-label="New password"><button class="btn gho sm" data-act="pw">Set password</button></div></div>
+  <div class="sec"><h3>Account</h3><div class="row">${p.disabled?'<button class="btn good sm" data-act="enable">Enable account</button>':'<button class="btn bad sm" data-act="disable">Disable account</button>'}</div><p class="mute small" style="margin-top:8px">A disabled student can't log in or use the AI. Their data is kept.</p></div>
+  <div class="sec" style="border-color:rgba(251,113,133,.35)"><h3 style="color:#ffc2cc">Delete account</h3><p class="mute small" style="margin-bottom:8px">Deletes the student and all their study sets and progress forever. Type DELETE to confirm.</p><div class="row"><input id="delC" placeholder="Type DELETE" autocomplete="off" aria-label="Type DELETE to confirm"><button class="btn bad sm" data-act="delete">Delete forever</button></div></div>`;
+  $('.drawer').dataset.id=id;$('.drawer').dataset.email=a.email||''}
+document.addEventListener('click',async e=>{if(e.target.closest('[data-close]')){$('#layer').innerHTML='';return}
+  const b=e.target.closest('[data-act]');if(!b)return;const dr=$('.drawer'),id=dr&&dr.dataset.id;if(!id)return;const act=b.dataset.act;
+  let call,msg;
+  if(act==='pro'){call=['set_plan',{id,plan:'pro',months:+b.dataset.m}];msg=+b.dataset.m?`Pro given for ${b.dataset.m==='12'?'1 year':b.dataset.m+' month'+(b.dataset.m==='1'?'':'s')}.`:'Lifetime Pro given.'}
+  if(act==='free'){call=['set_plan',{id,plan:'free'}];msg='Pro removed.'}
+  if(act==='reset'){call=['reset_usage',{id}];msg="Today's AI uses reset."}
+  if(act==='rename'){call=['rename',{id,name:$('#nName').value.trim()}];msg='Name saved.'}
+  if(act==='pw'){const v=$('#nPw').value;if(v.length<6){toast('The password needs at least 6 characters.');return}call=['set_password',{id,newPassword:v}];msg='New password set.'}
+  if(act==='disable'){call=['disable',{id}];msg='Account disabled.'}
+  if(act==='enable'){call=['enable',{id}];msg='Account enabled.'}
+  if(act==='delete'){if($('#delC').value.trim()!=='DELETE'){toast('Type DELETE in the box first.');return}call=['delete_user',{id,email:dr.dataset.email}];msg='Account deleted.'}
+  b.disabled=true;try{await api(call[0],call[1]);toast(msg);USERS=await api('users');if(act==='delete'){$('#layer').innerHTML=''}else await manage(id);if(view==='users')drawUsers();if(view==='dash')vDash()}
+  catch(err){if(err.message!=='auth')toast(err.message);b.disabled=false}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#layer').innerHTML=''});
+
+/* settings */
+const FEAT=[['solve','Solve a question','Step-by-step solutions to typed questions'],['grade','Grade my answer','Essays and answers graded out of 20'],['mock','Mock exam','Timed exams mixing several lessons'],['podcast','Lesson podcast','Teacher and student talk through a lesson'],['chat','Ask Darresni chat','Chat about a lesson, with tutor modes'],['exams','Official exams','Brevet and Bac practice questions'],['translate','Translate','Translate summaries between languages']];
+const sw=(id,on)=>`<span class="sw"><input type="checkbox" id="${id}" ${on?'checked':''}><i></i></span>`;
+async function vSettings(){const r=await api('settings');SETTINGS=r.data||{};const S=SETTINGS,F=S.features||{};
+  $('#main').innerHTML=`<div class="top"><div><h1>Settings</h1><p class="mute">Changes apply to every student the next time they open the site.${r.updated_at?' Last saved '+ago(r.updated_at)+'.':''}</p></div><button class="btn pri" id="saveS">Save settings</button></div>
+  <div class="box" style="margin-top:0"><h3>Main switches</h3>
+   <label class="tg"><span><b>AI is on</b><small>Turn off for maintenance. Students see a notice and AI tools pause.</small></span>${sw('sAi',S.ai_enabled!==false)}</label>
+   <label class="tg"><span><b>New sign-ups allowed</b><small>Turn off to stop new accounts. Existing students can still log in.</small></span>${sw('sSu',S.signups_enabled!==false)}</label></div>
+  <div class="box"><h3>Daily AI limits</h3><div class="g3" style="margin-top:12px"><label class="f">Free students, per day<input id="sFree" type="number" min="0" max="1000" value="${S.free_limit??5}"></label><label class="f">Pro students, per day<input id="sPro" type="number" min="0" max="5000" value="${S.pro_limit??200}"></label></div>
+   <p class="mute small" style="margin-top:10px">Every AI action counts as one use: making a study set, a chat answer, solving, grading, translating or a podcast.</p></div>
+  <div class="box"><h3>Announcement</h3><p class="mute small" style="margin-top:4px">Shown at the top of the app for every student. Leave empty to hide it.</p><textarea id="sAnn" rows="2" maxlength="300" dir="auto" style="margin-top:10px" placeholder="e.g. Exam season special: Pro is $3 this month!">${esc(S.announcement||'')}</textarea></div>
+  <div class="box"><h3>Features</h3><p class="mute small" style="margin-top:4px">Turn single features on or off for everyone.</p>${FEAT.map(f=>`<label class="tg"><span><b>${f[1]}</b><small>${f[2]}</small></span>${sw('f_'+f[0],F[f[0]]!==false)}</label>`).join('')}</div>
+  <div class="box"><h3>Admin password</h3><p class="mute small" style="margin-top:4px">Change the password for this panel. Use at least 8 characters, and don't reuse a password from somewhere else.</p>
+   <div class="row" style="margin-top:12px"><input id="nAdm" type="password" placeholder="New admin password" autocomplete="new-password" aria-label="New admin password"><input id="nAdm2" type="password" placeholder="Type it again" autocomplete="new-password" aria-label="Repeat new admin password"><button class="btn gho" id="chgAdm">Change password</button></div></div>`;
+  $('#saveS').addEventListener('click',async()=>{const b=$('#saveS');b.disabled=true;const s={ai_enabled:$('#sAi').checked,signups_enabled:$('#sSu').checked,free_limit:+$('#sFree').value,pro_limit:+$('#sPro').value,announcement:$('#sAnn').value.trim(),features:Object.fromEntries(FEAT.map(f=>[f[0],$('#f_'+f[0]).checked]))};
+    try{await api('save_settings',{settings:s});toast('Settings saved.')}catch(err){if(err.message!=='auth')toast(err.message)}b.disabled=false});
+  $('#chgAdm').addEventListener('click',async()=>{const a=$('#nAdm').value,c=$('#nAdm2').value;if(a.length<8){toast('Use at least 8 characters.');return}if(a!==c){toast("The two passwords don't match.");return}
+    try{await api('change_admin_password',{newPassword:a});PW=a;ss.set(a);$('#nAdm').value='';$('#nAdm2').value='';toast('Admin password changed.')}catch(err){if(err.message!=='auth')toast(err.message)}})}
+
+/* log */
+const ACT={login:'Admin logged in',grant_pro:'Gave Pro',revoke_pro:'Removed Pro',reset_usage:'Reset AI uses',disable:'Disabled account',enable:'Enabled account',set_password:'Set a new password',rename:'Renamed student',delete_user:'Deleted account',save_settings:'Saved settings',change_admin_password:'Changed admin password'};
+async function vLog(){const [L,U]=await Promise.all([api('log'),USERS.length?Promise.resolve(USERS):api('users')]);USERS=U;const em=Object.fromEntries(U.map(u=>[u.id,u.email]));
+  $('#main').innerHTML=`<div class="top"><div><h1>Activity log</h1><p class="mute">The last 200 admin actions.</p></div></div>
+  ${L.length?`<div class="box scroll" style="padding:6px 14px;margin-top:0"><table class="tbl"><thead><tr><th>When</th><th>Action</th><th>Student</th><th>Details</th></tr></thead><tbody>${L.map(x=>`<tr><td data-l="When">${esc(new Date(x.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td><b>${esc(ACT[x.action]||x.action)}</b></td><td data-l="Student">${esc(x.target?(em[x.target]||(x.detail&&x.detail.email)||'deleted student'):'–')}</td><td class="mute" data-l="Details">${esc(x.detail?(x.action==='grant_pro'?(x.detail.months==='lifetime'?'lifetime':x.detail.months+' months'):x.action==='save_settings'?'AI '+(x.detail.ai_enabled?'on':'off')+', free limit '+x.detail.free_limit:x.action==='login'?'':x.detail.name||''):'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No activity yet.</div>'}`}
+
+if(PW)start()
+}
+</script>
+</body>
+</html>

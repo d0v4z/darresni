@@ -540,6 +540,13 @@ textarea{resize:vertical;line-height:1.55}
 .easy .main,.easy .main *:not(svg):not(text):not(tspan),.easy .drawer *{font-family:"Lexend","IBM Plex Sans Arabic",system-ui,sans-serif!important}
 .easy .main p,.easy .main li,.easy .main .tx,.easy .drawer .bub{line-height:1.85;word-spacing:.08em;letter-spacing:.01em}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+/* admin-controlled settings */
+.off-solve [data-v="solve"],.off-solve [data-v2="solve"],.off-solve [data-v3="solve"],
+.off-grade [data-v="grade"],.off-grade [data-v2="grade"],.off-grade [data-v3="grade"],
+.off-mock [data-v="mock"],.off-mock [data-v2="mock"],.off-mock [data-v3="mock"],.off-mock [data-tgo="mock"],
+.off-exams [data-v="exams"],.off-exams [data-v2="exams"],.off-exams [data-v3="exams"],.off-exams [data-prac],.off-exams .exsec,
+.off-podcast [data-tab="listen"],.off-translate [data-tab="tr"],.off-chat #fab,.off-chat #askBtn{display:none!important}
+.ann{margin:0 clamp(14px,3vw,40px);margin-top:16px;padding:12px 16px;border-radius:14px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.35);color:#ffe7ad;font-size:15px}
 /* onboarding */
 .onb{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto}
 .otop{display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);position:relative;z-index:1}
@@ -854,6 +861,7 @@ textarea{resize:vertical;line-height:1.55}
   </aside>
   <div>
     <div class="mtop"><a class="brand" href="#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a><span class="fpill" hidden style="margin:0"></span><span class="small mute" id="useM"></span><button class="lnk langbtn">عربي</button></div>
+    <div class="ann" id="annBar" hidden></div>
     <main class="main" id="main"></main>
   </div>
   <nav class="bnav">
@@ -888,7 +896,10 @@ const BACKEND=!(window.claude&&window.claude.use);
 const SB_URL='https://bytydbducgtmregtxzpc.supabase.co',SB_KEY='sb_publishable_CbxnNIlVn9pqKIfer8O4-g_Mfgmp7kv',FN_URL=SB_URL+'/functions/v1/ai';
 const SYNC=['user','lib','prog','plan','grades','ev','mist','time','todo','a11y'];
 const FROM_LINK=/access_token|type=signup|type=recovery/.test(location.hash);
-let sb=null,session=null,authReady=!BACKEND;
+let sb=null,session=null,authReady=!BACKEND,SETTINGS={};
+function applySettings(S){SETTINGS=S||{};const F=SETTINGS.features||{},h=document.documentElement.classList;['solve','grade','mock','podcast','chat','exams','translate'].forEach(k=>h.toggle('off-'+k,F[k]===false));
+  const msg=[SETTINGS.ai_enabled===false?'AI tools are paused for maintenance right now. Your saved study sets still work.':'',SETTINGS.announcement||''].filter(Boolean).join(' · ');const a=document.getElementById('annBar');if(a){a.textContent=msg;a.hidden=!msg}
+  const b=document.querySelector('#suForm button.pri');if(b&&SETTINGS.signups_enabled===false){b.disabled=true;const e=document.getElementById('suErr');if(e)e.textContent='Sign-ups are closed for now. Please try again later.'}}
 const store={get(k,d){try{const v=localStorage.getItem('dr2_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('dr2_'+k,JSON.stringify(v))}catch(e){}if(window.__push)window.__push(k)},del(k){try{localStorage.removeItem('dr2_'+k)}catch(e){}if(window.__del)window.__del(k)}};
 const ico=n=>`<svg><use href="#i-${n}"/></svg>`;
 document.documentElement.classList.add('js');
@@ -1053,7 +1064,9 @@ $('#suForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.cu
   if(!BACKEND){login(prof);return}
   if(!/^\S+@\S+\.\S+$/.test(m)){err.textContent='Please use your email address.';return}
   formBusy(f,true);err.textContent='';
-  try{await sbLoad();const {data,error}=await sb.auth.signUp({email:m,password:p,options:{data:{name:n},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+  try{await sbLoad();if(SETTINGS.signups_enabled===false)throw new Error('Sign-ups are closed for now. Please try again later.');
+    const r=await fetch(SB_URL+'/functions/v1/signup',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY},body:JSON.stringify({email:m,password:p,name:n})});const rd=await r.json().catch(()=>({}));if(!r.ok)throw new Error(rd.error||'Could not create the account. Please try again.');
+    const {data,error}=await sb.auth.signInWithPassword({email:m,password:p});if(error)throw error;
     store.set('pendprof',prof);
     if(data.session){await onSession(data.session);location.hash='app'}
     else{err.style.color='var(--ok)';err.textContent='Almost there! We sent a confirmation link to '+m+'. Open it (check spam too), then log in.'}}
@@ -1067,7 +1080,8 @@ $('#liForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.cu
 $$('.google').forEach(b=>b.addEventListener('click',()=>{const o=store.get('user',null);login(o&&o.email==='google'?o:{name:'Student',email:'google',onboarded:false})}));
 $('#logout').addEventListener('click',async()=>{if(BACKEND&&sb){try{await sb.auth.signOut()}catch(e){}session=null;ai=null;wipeLocal();lib=[];cur=null;main().innerHTML='';setAiState()}else store.del('user');location.hash='home'});
 if(BACKEND){$$('.google,.form .or,.form .note').forEach(x=>x.hidden=true);$$('[data-i="hero_b2"]').forEach(x=>x.hidden=true);
-  (async()=>{try{await sbLoad();const {data:{session:s}}=await sb.auth.getSession();if(s)await onSession(s);
+  (async()=>{try{await sbLoad();try{const {data:sd}=await sb.from('app_settings').select('data').eq('id',1).maybeSingle();applySettings(sd&&sd.data)}catch(e){}
+    const {data:{session:s}}=await sb.auth.getSession();if(s)await onSession(s);
     sb.auth.onAuthStateChange((ev,s2)=>{if(ev==='TOKEN_REFRESHED'&&s2)session=s2;if(ev==='SIGNED_OUT'){session=null;ai=null;setAiState()}});
     authReady=true;if(s&&(FROM_LINK||location.hash==='#signup'||location.hash==='#login')){history.replaceState(null,'',location.pathname+'#app');route()}else if(location.hash==='#app')route()}
   catch(e){authReady=true;console.warn(e)}})()}
@@ -1080,7 +1094,7 @@ function setAiState(){const el=$('#aiState');if(el)el.textContent=ai?t('ai_on'):
   [ai,tts,dict]=await Promise.all(['sample','tts','dictation'].map(n=>window.claude.use(n).catch(()=>null)));
   if(ai&&ai.limits){try{const l=await ai.limits();aiImg=!!(l&&l.images)}catch(e){}}}}catch(e){}
   setAiState();if(dict)$('#dMic').hidden=false;if(tts)$('#dSpk').hidden=false})();
-function aiErr(e){const c=e&&e.code;if(c==='limit_reached')return "You've used today's free AI uses. They come back tomorrow, or go Pro.";if(c==='not_signed_in')return 'Please log in again to use the AI.';if(c==='no_vision')return 'Reading photos is coming soon. Type or paste the text for now.';if(c==='ai_failed'||c==='server')return 'The AI is busy right now. Try again in a moment.';
+function aiErr(e){const c=e&&e.code;if(c==='limit_reached')return "You've used today's free AI uses. They come back tomorrow, or go Pro.";if(c==='not_signed_in')return 'Please log in again to use the AI.';if(c==='no_vision')return 'Reading photos is coming soon. Type or paste the text for now.';if(c==='ai_failed'||c==='server')return 'The AI is busy right now. Try again in a moment.';if(c==='ai_off')return 'AI tools are paused for maintenance. Please try again later.';if(c==='disabled')return 'Your account is disabled. Contact Darresni for help.';
   if(e&&e.code==='not_granted'){ai=null;setAiState();return 'Live AI is turned off for this page, so you are seeing sample content.'}
   if(e&&e.code==='rate_limited')return 'Too many requests at once. Wait a minute and try again.';return 'Something went wrong. Please try again.'}
 let LIMIT=5;const today=()=>new Date().toISOString().slice(0,10);
@@ -1168,8 +1182,8 @@ function vHome(){const u=store.get('user',null);
   ${aiRow()}${toolsRow()}
   <div class="hd"><h2>Your study sets</h2>${lib.length?'<button class="btn gho sm" data-v2="lib">See all</button>':''}</div>
   ${lib.length?`<div class="sets">${lib.slice(0,6).map(setCard).join('')}</div>`:'<div class="empty">Your study sets will show up here.</div>'}
-  <div class="hd"><h2>Official exams</h2><button class="btn gho sm" data-v2="exams">Open</button></div>
-  <div class="sets">${['Math','Physics','Chemistry'].map(s=>{const c=scol(s);return `<button class="setc" data-prac="${exExam}|${s}"><span class="ico" style="background:${c[0]};color:${c[1]}">${s[0]}</span><h3>${EX[exExam].label} ${s}</h3><small>Practice with full solutions</small></button>`}).join('')}</div>`}
+  <div class="hd exsec"><h2>Official exams</h2><button class="btn gho sm" data-v2="exams">Open</button></div>
+  <div class="sets exsec">${['Math','Physics','Chemistry'].map(s=>{const c=scol(s);return `<button class="setc" data-prac="${exExam}|${s}"><span class="ico" style="background:${c[0]};color:${c[1]}">${s[0]}</span><h3>${EX[exExam].label} ${s}</h3><small>Practice with full solutions</small></button>`}).join('')}</div>`}
 main().addEventListener('click',e=>{const s=e.target.closest('[data-src]');if(s)createModal(s.dataset.src);
   if(e.target.closest('[data-sample]'))generate(SAMPLE_TEXT,'English',true);
   const v2=e.target.closest('[data-v2]');if(v2)go(v2.dataset.v2);
