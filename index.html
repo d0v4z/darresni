@@ -407,6 +407,14 @@ textarea{resize:vertical;line-height:1.55}
 .mbox h2{font-size:26px}
 .drop{border:2px dashed rgba(125,93,243,.5);border-radius:18px;padding:34px 20px;text-align:center;background:rgba(125,93,243,.06);cursor:pointer;transition:all .2s;display:block}
 .drop:hover,.drop.over{background:rgba(125,93,243,.14);border-color:var(--p2)}
+.drop .lim{display:block;margin-top:4px;color:var(--p2);font-size:13px}
+.flist{display:grid;gap:6px;margin-top:12px;max-height:min(38vh,290px);overflow-y:auto;padding-inline-end:2px}.flist:empty{display:none}
+.fi{display:flex;align-items:center;gap:12px;padding:7px 10px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.fi .fic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(125,93,243,.15);color:var(--p2)}.fi .fic svg{width:20px;height:20px}
+.fi .fm{flex:1;min-width:0}.fi .fm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fi .fm small{color:var(--mute);font-size:13px}
+.fi.done .fm small{color:var(--ok)}.fi.err{border-color:rgba(251,113,133,.35)}.fi.err .fm small{color:var(--bad)}
+.fi .x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--mute);font-size:20px;cursor:pointer}.fi .x:hover{color:var(--ink)}
+.fsp{flex:none;width:22px;height:22px;margin:7px;border-radius:50%;border:2px solid rgba(169,147,255,.3);border-top-color:var(--p2);animation:spin .8s linear infinite}
 .drop svg{width:40px;height:40px;color:var(--p2)}.drop b{display:block;margin-top:8px;font-size:17px}.drop small{color:var(--mute)}
 .rec{width:96px;height:96px;border-radius:50%;border:0;margin:10px auto;display:grid;place-items:center;background:var(--p);color:#fff;cursor:pointer;box-shadow:0 0 0 0 rgba(125,93,243,.6)}
 .rec.on{background:var(--bad);animation:pulse 1.4s infinite}.rec svg{width:36px;height:36px}
@@ -1198,8 +1206,8 @@ function vHome(){const u=store.get('user',null);
   main().innerHTML=`<div class="greet"><h1>${greet()}${u?', '+esc(u.name.split(' ')[0]):''}</h1><p>What are we studying today?</p>${pc?`<div class="pchips">${pc}<button class="chipb" data-redo style="min-height:32px;padding:0 12px;font-size:13px">Edit plan</button></div>`:''}</div>${statsRow()}${planCard()}
   <div class="create"><h2 style="font-size:24px;position:relative;z-index:1">Create a study set</h2>
    <div class="opts4">
-    <button class="opt4" data-src="pdf"><span class="ic">${ico('pdf')}</span>Upload PDF<small>Handouts, slides, books</small></button>
-    <button class="opt4" data-src="photo"><span class="ic">${ico('cam')}</span>Snap copybook<small>Photo of your notes</small></button>
+    <button class="opt4" data-src="pdf"><span class="ic">${ico('pdf')}</span>Upload files<small>PDFs, Word, slides as PDF</small></button>
+    <button class="opt4" data-src="photo"><span class="ic">${ico('cam')}</span>Snap copybook<small>One or many pages</small></button>
     <button class="opt4" data-src="rec"><span class="ic">${ico('mic')}</span>Record class<small>Speak or record the lesson</small></button>
     <button class="opt4" data-src="paste"><span class="ic">${ico('text')}</span>Paste text<small>Copy from anywhere</small></button>
    </div>
@@ -1222,8 +1230,9 @@ function closeModal(){modalRoot.innerHTML='';if(dict&&recOn){try{dict.stop().cat
 function createModal(src){
   modalRoot.innerHTML=`<div class="modal" id="cm"><div class="mbox" role="dialog" aria-label="Create a study set">
    <div class="top"><h2>New study set</h2><button class="x" data-close aria-label="Close">×</button></div>
-   <div class="seg" id="srcSeg">${[['paste','Paste'],['pdf','PDF'],['photo','Photo'],['rec','Record']].map(x=>`<button data-s="${x[0]}">${x[1]}</button>`).join('')}</div>
+   <div class="seg" id="srcSeg">${[['paste','Paste'],['pdf','Files'],['photo','Photos'],['rec','Record']].map(x=>`<button data-s="${x[0]}">${x[1]}</button>`).join('')}</div>
    <div id="srcBody" style="margin-top:16px"></div>
+   <div class="flist" id="fList" aria-live="polite"></div>
    <textarea id="cText" rows="8" placeholder="Your lesson text appears here. You can edit it before creating." dir="auto" style="margin-top:14px"></textarea>
    <div class="mrow2"><label class="field" style="margin:0"><span>Study set language</span><select id="cLang"><option>English</option><option>French</option><option>Arabic</option></select></label></div>
    <p class="msg" id="cMsg" role="status"></p>
@@ -1231,14 +1240,15 @@ function createModal(src){
   </div></div>`;
   const setSrc=s=>{$$('#srcSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));const body=$('#srcBody');
     if(s==='paste')body.innerHTML='<p class="mute small">Paste your lesson below: from a PDF, WhatsApp, your teacher\'s notes or a website.</p>';
-    if(s==='pdf'||s==='photo')body.innerHTML=`<label class="drop" id="drop">${ico(s==='pdf'?'pdf':'cam')}<b>${s==='pdf'?'Drop a PDF here or tap to choose':'Take or choose a photo of your copybook'}</b><small>${s==='pdf'?'Free plan reads up to 10 pages':'Clear, straight photos work best'}</small><input type="file" id="cFile" accept="${s==='pdf'?'.pdf,.txt':'image/*'}" hidden></label>`;
-    if(s==='rec')body.innerHTML=dict?`<div class="center"><button class="rec" id="recBtn" aria-label="Start recording">${ico('mic')}</button><p class="mute small" id="recMsg">Tap to start. Speak the lesson or hold your phone near the teacher.</p></div>`:'<p class="mute small">Recording works in Chrome when this page is opened on claude.ai. On the real site it will use your microphone. For now, paste the text instead.</p>';
-    const f=$('#cFile');if(f){f.addEventListener('change',e=>{const x=e.target.files[0];e.target.value='';if(x)readFile(x)});const d=$('#drop');
+    if(s==='pdf'||s==='photo')body.innerHTML=`<label class="drop" id="drop">${ico(s==='pdf'?'pdf':'cam')}<b>${s==='pdf'?'Drop files here or tap to choose':'Take or choose photos of your copybook'}</b><small>${s==='pdf'?'PDF, Word (.docx), text or photos. Pick several at once.':'Pick several pages at once. Clear, straight photos work best.'}</small><small class="lim">${s==='pdf'?(LIMIT>5?'Pro reads up to 100 pages per PDF':'Free plan reads 10 pages per PDF'):'Every 3 photos use 1 AI use'}</small><input type="file" id="cFile" multiple accept="${s==='pdf'?'.pdf,.txt,.md,.docx,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*':'image/*'}" hidden></label>`;
+    const f=$('#cFile');if(f){f.addEventListener('change',e=>{const x=[...e.target.files];e.target.value='';addFiles(x)});const d=$('#drop');
       d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});d.addEventListener('dragleave',()=>d.classList.remove('over'));
-      d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');const x=e.dataTransfer.files[0];if(x)readFile(x)})}
+      d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');addFiles(e.dataTransfer.files)})}
     const r=$('#recBtn');if(r)r.addEventListener('click',toggleRec)};
   $('#srcSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSrc(b.dataset.s)});
+  fq=[];fN=0;
   $('#cm').addEventListener('click',e=>{if(e.target.id==='cm'||e.target.closest('[data-close]'))closeModal();
+    const rm=e.target.closest('[data-rmf]');if(rm)removeFile(rm.dataset.rmf);
     if(e.target.closest('[data-fill]')){$('#cText').value=SAMPLE_TEXT;cmsg('Sample lesson added.')}});
   $('#cGo').addEventListener('click',()=>{const txt=$('#cText').value.trim();if(txt.length<80){cmsg('Add a bit more of your lesson first, at least a paragraph.',true);return}
     generate(txt,$('#cLang').value,txt===SAMPLE_TEXT.trim()&&$('#cLang').value==='English')});
@@ -1254,16 +1264,55 @@ function toggleRec(){const b=$('#recBtn');if(!dict)return;
   dict.onFinal(({text})=>{const ta=$('#cText');if(ta)ta.value=(ta.value+' '+text).trim()})}
 async function pdfLib(){if(window.pdfjsLib)return window.pdfjsLib;await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
   window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return window.pdfjsLib}
-async function readFile(f){try{
-  if(f.type.startsWith('image/')){if(!ai||!aiImg){cmsg(BACKEND?'Reading photos is coming soon. For now, paste the text or use the sample lesson.':'Reading photos needs live AI. In this preview, paste the text or use the sample lesson.',true);return}
-    if(!spend())return;cmsg('Reading your photo…');const r=await ai("This is a photo of a student's school notes. Copy all the text exactly as written, in its original language. Output only the text.",{images:[f],modelTier:'default'});
-    $('#cText').value=r.text.trim();cmsg('Text copied from your photo. Check it, then create.');return}
-  if(/\.txt$/i.test(f.name)){$('#cText').value=await f.text();cmsg('File loaded.');return}
-  cmsg('Reading your PDF…');const lib=await pdfLib();const pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;const n=Math.min(pdf.numPages,10);const out=[];
-  for(let i=1;i<=n;i++){const c=await(await pdf.getPage(i)).getTextContent();out.push(c.items.map(x=>x.str).join(' '))}
-  const txt=out.join('\n\n').replace(/[ \t]+/g,' ').trim();if(!txt){cmsg('This PDF looks like scanned pages. Use the Photo option instead.',true);return}
-  $('#cText').value=txt;cmsg(pdf.numPages>10?`Read the first 10 of ${pdf.numPages} pages. Pro reads up to 100.`:`Read ${n} page${n>1?'s':''}.`)}
-  catch(e){cmsg(e&&e.code?aiErr(e):"Couldn't read this file. Copy the text and paste it instead.",true)}}
+/* multi-file reader: PDFs, Word, text and photos, read one after another */
+const MAXC=30000;let fq=[],fN=0,fBusy=false;
+const fKind=f=>f.type.startsWith('image/')?'img':(/\.pdf$/i.test(f.name)||f.type==='application/pdf')?'pdf':/\.docx$/i.test(f.name)?'doc':(/\.(txt|md|csv)$/i.test(f.name)||f.type.startsWith('text/'))?'txt':/\.(pptx?|doc|xlsx?)$/i.test(f.name)?'office':'bad';
+function addFiles(list){const arr=[...(list||[])];if(!arr.length)return;const room=15-fq.length;
+  if(room<=0){cmsg('One study set can take up to 15 files.',true);return}
+  arr.slice(0,room).forEach(f=>{const k=fKind(f);fq.push({id:'f'+(++fN),f,kind:k,name:f.name||'Photo',st:k==='office'||k==='bad'?'err':'wait',
+    note:k==='office'?'Save it as PDF first, then add it.':k==='bad'?'This file type is not supported.':'',block:''})});
+  if(arr.length>room)cmsg(`Only ${room} more file${room>1?'s':''} fit. One study set can take up to 15.`,true);
+  drawFiles();runFiles()}
+const FST={wait:'Waiting…',run:'Reading…',done:'Added',err:"Couldn't read this file"};
+function drawFiles(){const el=$('#fList');if(!el)return;
+  el.innerHTML=fq.map(x=>`<div class="fi ${x.st}"><span class="fic">${ico(x.kind==='img'?'cam':'pdf')}</span><div class="fm"><b dir="auto">${esc(x.name)}</b><small>${esc(x.note||FST[x.st])}</small></div>${x.st==='run'?'<span class="fsp" aria-label="Reading"></span>':`<button class="x" type="button" data-rmf="${x.id}" aria-label="Remove ${esc(x.name)}">×</button>`}</div>`).join('')}
+function removeFile(id){const x=fq.find(y=>y.id===id);if(!x||x.st==='run')return;const ta=$('#cText');
+  if(x.block&&ta)ta.value=ta.value.replace(x.block,'').replace(/\n{3,}/g,'\n\n').trim();fq=fq.filter(y=>y!==x);drawFiles();sizeNote()}
+function addText(x,text){const ta=$('#cText');x.block='── '+x.name+' ──\n'+text.trim();if(ta)ta.value=ta.value.trim()?ta.value.trim()+'\n\n'+x.block:x.block}
+function sizeNote(){const ta=$('#cText');if(ta&&ta.value.length>MAXC)cmsg(`That's a lot of text. Darresni will use the first ${MAXC.toLocaleString()} characters, so remove what you don't need.`,true)}
+async function readPhotos(files){
+  if(!ai||!aiImg)throw{code:BACKEND?'no_vision':'preview'};if(!spend())throw{code:'limit_reached'};
+  const many=files.length>1;
+  const r=await ai(many?`These are ${files.length} photos of a student's school notes, in order. Copy all the text of each photo exactly as written, in its original language. Put a line with only ===== between photos. Output only the text.`:"This is a photo of a student's school notes. Copy all the text exactly as written, in its original language. Output only the text.",{images:files,modelTier:'default'});
+  const t=String(r.text||'').trim();if(!many)return [t];const parts=t.split(/\n?\s*={4,}\s*\n?/).map(x=>x.trim()).filter(Boolean);
+  return parts.length===files.length?parts:[t]}
+async function pdfPagesAsImages(pdf,n){const out=[];for(let i=1;i<=n;i++){const pg=await pdf.getPage(i),vp0=pg.getViewport({scale:1}),sc=Math.min(2,1600/Math.max(vp0.width,vp0.height)),vp=pg.getViewport({scale:sc});
+  const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  out.push(await new Promise(res=>c.toBlob(b=>res(new File([b],'page'+i+'.jpg',{type:'image/jpeg'})),'image/jpeg',.85)))}return out}
+async function mammothLib(){if(window.mammoth)return window.mammoth;await new Promise((res,rej)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';x.onload=res;x.onerror=rej;document.head.appendChild(x)});return window.mammoth}
+async function readOne(x){
+  if(x.kind==='txt'){const t=(await x.f.text()).trim();if(!t)throw{msg:'This file is empty.'};addText(x,t);return}
+  if(x.kind==='doc'){const m=await mammothLib();const r=await m.extractRawText({arrayBuffer:await x.f.arrayBuffer()});const t=String(r.value||'').trim();if(!t)throw{msg:'No text found in this file.'};addText(x,t);return}
+  const lib=await pdfLib();const pdf=await lib.getDocument({data:await x.f.arrayBuffer()}).promise;const max=LIMIT>5?100:10,n=Math.min(pdf.numPages,max),out=[];
+  for(let i=1;i<=n;i++){const c=await(await pdf.getPage(i)).getTextContent();out.push(c.items.map(y=>y.str).join(' '))}
+  const t=out.join('\n\n').replace(/[ \t]+/g,' ').trim();
+  if(t.length>40){addText(x,t);x.note=pdf.numPages>max?`Read the first ${max} of ${pdf.numPages} pages`+(LIMIT>5?'':'. Pro reads up to 100.'):`Read ${n} page${n>1?'s':''}`;return}
+  const k=Math.min(pdf.numPages,3),imgs=await pdfPagesAsImages(pdf,k);const parts=await readPhotos(imgs);
+  addText(x,parts.join('\n\n'));x.note=`Scanned pages: read ${k} page${k>1?'s':''} from images`+(pdf.numPages>k?` of ${pdf.numPages}. Add the rest as photos.`:'')}
+async function runFiles(){if(fBusy)return;fBusy=true;
+  try{for(;;){const w=fq.filter(y=>y.st==='wait');if(!w.length)break;const x=w[0];
+    if(x.kind==='img'){const batch=w.filter(y=>y.kind==='img').slice(0,3);batch.forEach(y=>y.st='run');drawFiles();cmsg('Reading your photos…');
+      try{const parts=await readPhotos(batch.map(y=>y.f));
+        if(parts.length===batch.length)batch.forEach((y,i)=>{addText(y,parts[i]);y.st='done'});
+        else{addText(batch[0],parts[0]);batch.forEach((y,i)=>{y.st='done';if(i)y.note='Read together with '+batch[0].name})}}
+      catch(e){const m=e&&e.code==='preview'?'Reading photos needs live AI.':e&&e.code==='limit_reached'?'No AI uses left today.':aiErr(e);batch.forEach(y=>{y.st='err';y.note=m});
+        if(e&&e.code==='limit_reached')fq.filter(y=>y.st==='wait'&&y.kind==='img').forEach(y=>{y.st='err';y.note=m})}}
+    else{x.st='run';drawFiles();cmsg('Reading '+x.name+'…');
+      try{await readOne(x);x.st='done'}catch(e){x.st='err';x.note=e&&e.msg?e.msg:e&&e.code==='limit_reached'?'Scanned PDF: no AI uses left today.':e&&e.code?aiErr(e):"Couldn't read this file. Is it password-protected?"}}
+    drawFiles()}}
+  finally{fBusy=false}
+  const ok=fq.filter(y=>y.st==='done').length,bad=fq.filter(y=>y.st==='err').length;
+  if(!$('#cm'))return;if(ok)cmsg(`${ok} file${ok>1?'s':''} added${bad?`, ${bad} couldn't be read`:''}. Check the text below, then create.`,!!bad&&!ok);else if(bad)cmsg("These files couldn't be read. Try a PDF, a photo, or paste the text.",true);sizeNote()}
 
 /* ============ GENERATE ============ */
 const GSTEPS=['Reading your lesson','Writing your notes','Making flashcards','Building your quiz'];
@@ -1289,10 +1338,10 @@ async function generate(text,L,useSample){closeModal();
 {"title":string,"subject":one short subject name such as Math, Physics, Chemistry, SVT, History, Arabic, French,"intro":1-2 sentences,"sections":[{"h":heading,"points":[2-5 short points],"formula":optional equation string or "","tip":optional exam tip or ""}] (3-6 sections),"table":{"caption":string,"head":[column names],"rows":[[cells]]} or null if no table fits,"summary":[5-8 bullet strings],"terms":[{"term":string,"def":string}] (5-12),"mcq":[{"q":string,"options":[4 strings],"answer":index 0-3,"why":one sentence}] (6, vary the correct position),"typing":[{"q":string,"answer":1-3 words}] (3-4),"memorize":[4-6 key sentences to learn by heart, each containing at least one term written exactly as in terms]}
 Use only facts from the lesson.
 LESSON:
-"""${text.slice(0,14000)}"""`;
+"""${text.slice(0,MAXC)}"""`;
     const r=await ai.json(prompt,{modelTier:'default'});clearInterval(ticker);data=valid(r);if(!data)throw{code:'bad'};gstep(4);await wait(400)}}
   catch(e){closeModal();toast(e&&e.code==='bad'?"The study set didn't come out right. Please try again.":aiErr(e));return}
-  const set={id:'s'+Date.now(),title:data.title,subject:data.subject,lang:L,created:Date.now(),data,source:text.slice(0,12000),chat:[]};
+  const set={id:'s'+Date.now(),title:data.title,subject:data.subject,lang:L,created:Date.now(),data,source:text.slice(0,MAXC),chat:[]};
   lib.unshift(set);saveLib();closeModal();cur=set;tab='notes';go('set');addXP(20,'sets')}
 function limitModal(){modalRoot.innerHTML=`<div class="modal" id="lm"><div class="mbox center"><img src="mark.png" alt="" style="width:84px;border-radius:22px"><h2 style="margin-top:14px">You've used today's 5 free AI uses</h2>
   <p class="mute" style="margin:10px auto 20px;max-width:30em">Pro gives you unlimited study sets, podcasts and questions for $4 a month, paid with Whish or cash. Your study sets still work.</p>
@@ -1722,10 +1771,10 @@ const SOLVE_SAMPLE={subject:'Math',topic:'Quadratic equations',question:'Solve t
 let svPhoto=null;
 function vSolve(){main().innerHTML=`<h1 class="vt">Solve a question</h1><p class="mute" style="margin-top:6px">Type your exercise or snap a photo of it. Darresni solves it step by step, so you learn the method, not just the answer.</p>
   <div class="qbox" style="margin-top:20px"><textarea id="svQ" rows="4" dir="auto" placeholder="e.g. Solve 2x² − 8x + 6 = 0, or paste a physics problem from your book"></textarea>
-  <div class="lrow" style="margin-top:12px"><label class="btn gho sm" tabindex="0" id="svPh">${ico('cam')}<span id="svPhL">Snap a photo</span><input type="file" id="svFile" accept="image/*" hidden></label><select id="svL" aria-label="Explain in" style="width:auto;min-height:44px"><option>English</option><option>French</option><option>Arabic</option></select><button class="btn gho sm" data-svs>Use a sample question</button></div>
+  <div class="lrow" style="margin-top:12px"><label class="btn gho sm" tabindex="0" id="svPh">${ico('cam')}<span id="svPhL">Snap a photo</span><input type="file" id="svFile" accept="image/*" multiple hidden></label><select id="svL" aria-label="Explain in" style="width:auto;min-height:44px"><option>English</option><option>French</option><option>Arabic</option></select><button class="btn gho sm" data-svs>Use a sample question</button></div>
   <p class="msg" id="svMsg"></p><button class="btn pri" id="svGo">${ico('wand')}Solve step by step</button></div><div id="svOut"></div>`;
   svPhoto=null;const u=store.get('user',null);if(u&&u.study)$('#svL').value=u.study;
-  $('#svFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;svPhoto=f;$('#svPhL').textContent='Photo added';$('#svMsg').className='msg';$('#svMsg').textContent='Photo ready. Add a note if you like, then press Solve.'});
+  $('#svFile').addEventListener('change',e=>{const fs=[...e.target.files].slice(0,3);const many=e.target.files.length>3;e.target.value='';if(!fs.length)return;svPhoto=fs;$('#svPhL').textContent=fs.length>1?fs.length+' photos added':'Photo added';$('#svMsg').className='msg';$('#svMsg').textContent=(many?'Up to 3 photos per question, so the first 3 were added. ':'')+(fs.length>1?'Photos ready.':'Photo ready.')+' Add a note if you like, then press Solve.'});
   $('#svPh').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#svFile').click()}});
   $('#svGo').addEventListener('click',solve)}
 async function solve(){const q=$('#svQ').value.trim(),L=$('#svL').value,msg=$('#svMsg'),b=$('#svGo');
@@ -1734,7 +1783,7 @@ async function solve(){const q=$('#svQ').value.trim(),L=$('#svL').value,msg=$('#
   if(BACKEND&&svPhoto&&!aiImg){msg.className='msg bad';msg.textContent='Solving from a photo is coming soon. Type the question for now.';return}
   if(!ai||(svPhoto&&!aiImg)){toast('Live AI is off in this preview, so here is a sample solution.');drawSolution(SOLVE_SAMPLE);return}
   if(!spend())return;b.disabled=true;msg.className='msg';msg.textContent='Solving…';
-  try{const r=await ai.json(`You are Darresni, a patient tutor for Lebanese school students (Brevet and Bac). Solve the student's question step by step, written in ${L}. Write maths in plain text (×, ÷, ², √, π, Δ). Return ONLY JSON: {"subject":string,"topic":string,"question":the question restated clearly,"steps":[{"title":short step title,"work":the working for this step, 1 to 3 short lines separated by \\n}] (3 to 8 steps),"answer":the final answer,"tip":one exam tip or common mistake,"similar":{"q":a similar practice question,"answer":its final answer}}. If it is not a school question, return {"error":"one short sentence"}.\n\nQUESTION:\n${q||'(see the photo)'}`,svPhoto?{images:[svPhoto],modelTier:'complex'}:{modelTier:'complex'});
+  try{const r=await ai.json(`You are Darresni, a patient tutor for Lebanese school students (Brevet and Bac). Solve the student's question step by step, written in ${L}. Write maths in plain text (×, ÷, ², √, π, Δ). Return ONLY JSON: {"subject":string,"topic":string,"question":the question restated clearly,"steps":[{"title":short step title,"work":the working for this step, 1 to 3 short lines separated by \\n}] (3 to 8 steps),"answer":the final answer,"tip":one exam tip or common mistake,"similar":{"q":a similar practice question,"answer":its final answer}}. If it is not a school question, return {"error":"one short sentence"}.\n\nQUESTION:\n${q||'(see the photo)'}`,svPhoto?{images:svPhoto,modelTier:'complex'}:{modelTier:'complex'});
     if(r&&r.error){msg.className='msg bad';msg.textContent=String(r.error)}
     else if(r&&Array.isArray(r.steps)&&r.steps.length&&r.answer){msg.textContent='';drawSolution({subject:String(r.subject||''),topic:String(r.topic||''),question:String(r.question||q),steps:r.steps.filter(x=>x&&(x.title||x.work)).map(x=>({title:String(x.title||''),work:String(x.work||'')})),answer:String(r.answer),tip:String(r.tip||''),similar:r.similar&&r.similar.q?{q:String(r.similar.q),answer:String(r.similar.answer||'')}:null})}
     else throw{code:'bad'}}
