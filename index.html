@@ -219,6 +219,7 @@ mark{background:rgba(255,209,102,.18);color:var(--hi);padding:0 4px;border-radiu
 .endc .dots{mask-image:none;opacity:.5}
 .endc .btn{background:#fff;color:#2b1a8a;box-shadow:0 14px 40px -10px rgba(0,0,0,.6)}
 footer{border-top:1px solid var(--line);padding:40px 0;margin-top:80px}
+footer .flinks{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer .flinks a{color:var(--mute)}footer .flinks a:hover{color:var(--ink)}.agree{margin:4px 0 12px}.agree a{color:var(--p2)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -422,6 +423,7 @@ textarea{resize:vertical;line-height:1.55}
 .gs.done{color:var(--ink)}.gs.done i{background:var(--ok);border-color:var(--ok);color:#052e14}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* exams in app */
+.crsteps{list-style:none;counter-reset:c;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.crsteps li{counter-increment:c;padding:14px 16px 14px 52px;position:relative;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}.crsteps li:before{content:counter(c);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--p);color:#fff;font-weight:700;font-size:14px}.crsteps b{display:block}.crsteps span{color:var(--mute);font-size:14px}[dir=rtl] .crsteps li{padding:14px 52px 14px 16px}[dir=rtl] .crsteps li:before{left:auto;right:14px}
 .exsub{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
 .exs{padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;color:var(--ink);font:inherit;transition:all .25s}
 .exs:hover{border-color:var(--p);transform:translateY(-3px)}
@@ -787,7 +789,7 @@ textarea{resize:vertical;line-height:1.55}
     <div class="ctas"><a class="btn lg" href="#signup"><span data-i="hero_b1">Start studying free</span><svg><use href="#i-arrow"/></svg></a></div></div>
   </div>
 </div></section>
-<footer><div class="wrap"><a class="brand" href="#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a><span data-i="foot">Made in Lebanon. Built by Yalla Website.</span></div></footer>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a><span class="flinks"><a href="legal.html#privacy" data-i="l_priv">Privacy</a><a href="legal.html#terms" data-i="l_terms">Terms</a><span data-i="foot">Made in Lebanon. Built by Yalla Website.</span></span></div></footer>
 </div>
 
 <!-- ================= SIGNUP ================= -->
@@ -807,6 +809,7 @@ textarea{resize:vertical;line-height:1.55}
       <label class="field"><span data-i="f_lang">Sciences taught in</span><select id="suLang"><option data-i="l_en">English</option><option data-i="l_fr">French</option></select></label>
     </div>
     <p class="err" id="suErr" role="alert"></p>
+    <p class="small mute agree"><span data-i="agree1">By creating an account you agree to the</span> <a href="legal.html#terms" target="_blank" data-i="l_terms">Terms</a> <span data-i="agree2">and</span> <a href="legal.html#privacy" target="_blank" data-i="l_pp">Privacy Policy</a>.</p>
     <button class="btn pri w100" data-i="su_b">Create account</button>
     <p class="small mute" style="margin-top:16px"><span data-i="have">Already have an account?</span> <a href="#login" style="color:var(--p2)" data-i="login">Log in</a></p>
     <p class="note" data-i="demo">Demo: nothing is sent anywhere. Your details stay in this browser.</p>
@@ -893,7 +896,7 @@ const plain=s=>String(s??'').replace(/\*\*|__|^#{1,6}\s*/gm,'');
 
 /* ============ BACKEND (Supabase) ============ */
 const BACKEND=!(window.claude&&window.claude.use);
-const SB_URL='https://bytydbducgtmregtxzpc.supabase.co',SB_KEY='sb_publishable_CbxnNIlVn9pqKIfer8O4-g_Mfgmp7kv',FN_URL=SB_URL+'/functions/v1/ai';
+const SB_URL='https://bytydbducgtmregtxzpc.supabase.co',SB_KEY='sb_publishable_CbxnNIlVn9pqKIfer8O4-g_Mfgmp7kv',FN_URL=SB_URL+'/functions/v1/ai',TTS_URL=SB_URL+'/functions/v1/tts';
 const SYNC=['user','lib','prog','plan','grades','ev','mist','time','todo','a11y'];
 const FROM_LINK=/access_token|type=signup|type=recovery/.test(location.hash);
 let sb=null,session=null,authReady=!BACKEND,SETTINGS={};
@@ -922,7 +925,7 @@ how_t:"Three steps to exam-ready",h1t:"Add your lesson",h1p:"Upload, snap a phot
 pr_t:"Simple prices for students",pr_p:"Start free. Go Pro when exams get close.",pr_m:"Monthly",pr_y:"Yearly",pr_save:"Save 25%",free:"Free",free_p:"To try it out",
 f1:"5 AI uses a day",f2:"Notes, flashcards and quizzes",f3:"Official exam practice",f4:"PDFs up to 10 pages",pop:"Most popular",pro_p:"For exam season",per_m:" / month",per_y:" / year",
 p1:"Unlimited study sets",p2:"Lesson podcasts",p3:"Unlimited questions to your notes",p4:"PDFs up to 100 pages",p5:"Pay with Whish or cash",pr_cf:"Start free",pr_cp:"Go Pro",pr_note:"Demo prices. Final prices may change.",
-faq_t:"Questions students ask",end_t:"Your next exam is closer than you think.",end_p:"Start with today's lesson. It takes a minute.",foot:"Made in Lebanon. Built by Yalla Website.",
+faq_t:"Questions students ask",end_t:"Your next exam is closer than you think.",end_p:"Start with today's lesson. It takes a minute.",foot:"Made in Lebanon. Built by Yalla Website.",l_priv:"Privacy",l_terms:"Terms",l_pp:"Privacy Policy",agree1:"By creating an account you agree to the",agree2:"and",
 as_t:"Study smarter. Learn better.",su_t:"Create your account",su_p:"Start studying in under a minute.",google:"Continue with Google",or:"or",f_name:"Full name",f_email:"Email or phone",f_pass:"Password",f_grade:"Grade",f_lang:"Sciences taught in",
 g9:"Grade 9 · Brevet",g12:"Grade 12 · Bac",go:"Another grade",l_en:"English",l_fr:"French",su_b:"Create account",have:"Already have an account?",noacc:"New to Darresni?",
 li_t:"Welcome back",li_p:"Log in to keep studying.",li_b:"Log in",demo:"Demo: nothing is sent anywhere. Your details stay in this browser.",
@@ -946,7 +949,7 @@ how_t:"Trois étapes pour être prêt",h1t:"Ajoute ton cours",h1p:"Importe, pren
 pr_t:"Des prix simples pour les élèves",pr_p:"Commence gratuitement. Passe à Pro quand les examens approchent.",pr_m:"Mensuel",pr_y:"Annuel",pr_save:"−25 %",free:"Gratuit",free_p:"Pour essayer",
 f1:"5 utilisations de l'IA par jour",f2:"Fiches, flashcards et quiz",f3:"Entraînement aux examens officiels",f4:"PDF jusqu'à 10 pages",pop:"Le plus choisi",pro_p:"Pour la période des examens",per_m:" / mois",per_y:" / an",
 p1:"Kits de révision illimités",p2:"Podcasts des cours",p3:"Questions illimitées à tes notes",p4:"PDF jusqu'à 100 pages",p5:"Paiement par Whish ou en espèces",pr_cf:"Commencer gratuitement",pr_cp:"Passer à Pro",pr_note:"Prix de démonstration, susceptibles de changer.",
-faq_t:"Les questions des élèves",end_t:"Ton prochain examen est plus proche que tu ne le penses.",end_p:"Commence par le cours d'aujourd'hui. Ça prend une minute.",foot:"Fait au Liban. Réalisé par Yalla Website.",
+faq_t:"Les questions des élèves",end_t:"Ton prochain examen est plus proche que tu ne le penses.",end_p:"Commence par le cours d'aujourd'hui. Ça prend une minute.",foot:"Fait au Liban. Réalisé par Yalla Website.",l_priv:"Confidentialité",l_terms:"Conditions d'utilisation",l_pp:"politique de confidentialité",agree1:"En créant un compte, tu acceptes les",agree2:"et la",
 as_t:"Révise mieux. Apprends mieux.",su_t:"Crée ton compte",su_p:"Commence à réviser en moins d'une minute.",google:"Continuer avec Google",or:"ou",f_name:"Nom complet",f_email:"E-mail ou téléphone",f_pass:"Mot de passe",f_grade:"Classe",f_lang:"Sciences enseignées en",
 g9:"3e · Brevet",g12:"Terminale · Bac",go:"Autre classe",l_en:"Anglais",l_fr:"Français",su_b:"Créer mon compte",have:"Tu as déjà un compte ?",noacc:"Nouveau sur Darresni ?",
 li_t:"Bon retour",li_p:"Connecte-toi pour continuer à réviser.",li_b:"Se connecter",demo:"Démo : rien n'est envoyé. Tes informations restent dans ce navigateur.",
@@ -970,7 +973,7 @@ how_t:"ثلاث خطوات لتكون جاهز للامتحان",h1t:"أضف د�
 pr_t:"أسعار بسيطة للطلاب",pr_p:"ابدأ مجاناً. واشترك ببرو لما تقرّب الامتحانات.",pr_m:"شهري",pr_y:"سنوي",pr_save:"وفّر 25%",free:"مجاني",free_p:"لتجرّبه",
 f1:"5 استخدامات ذكاء اصطناعي يومياً",f2:"ملخّصات وبطاقات واختبارات",f3:"تمارين الامتحانات الرسمية",f4:"ملفات PDF حتى 10 صفحات",pop:"الأكثر طلباً",pro_p:"لموسم الامتحانات",per_m:" / شهرياً",per_y:" / سنوياً",
 p1:"مجموعات دراسة بلا حدود",p2:"بودكاست للدروس",p3:"أسئلة بلا حدود عن ملاحظاتك",p4:"ملفات PDF حتى 100 صفحة",p5:"ادفع عبر Whish أو نقداً",pr_cf:"ابدأ مجاناً",pr_cp:"اشترك ببرو",pr_note:"أسعار تجريبية، وقد تتغيّر.",
-faq_t:"أسئلة بيسألها الطلاب",end_t:"امتحانك الجاي أقرب مما بتفكّر.",end_p:"ابدأ بدرس اليوم. بياخد دقيقة.",foot:"صُنع في لبنان. من تصميم Yalla Website.",
+faq_t:"أسئلة بيسألها الطلاب",end_t:"امتحانك الجاي أقرب مما بتفكّر.",end_p:"ابدأ بدرس اليوم. بياخد دقيقة.",foot:"صُنع في لبنان. من تصميم Yalla Website.",l_priv:"الخصوصية",l_terms:"الشروط",l_pp:"سياسة الخصوصية",agree1:"لما تعمل حساب، إنت موافق على",agree2:"و",
 as_t:"ادرس بذكاء. تعلّم أفضل.",su_t:"أنشئ حسابك",su_p:"ابدأ الدراسة بأقل من دقيقة.",google:"المتابعة عبر Google",or:"أو",f_name:"الاسم الكامل",f_email:"البريد الإلكتروني أو الهاتف",f_pass:"كلمة المرور",f_grade:"الصف",f_lang:"لغة تدريس العلوم",
 g9:"الصف التاسع · بريفيه",g12:"الصف الثاني عشر · بكالوريا",go:"صف آخر",l_en:"الإنكليزية",l_fr:"الفرنسية",su_b:"إنشاء الحساب",have:"عندك حساب؟",noacc:"جديد على درّسني؟",
 li_t:"أهلاً فيك من جديد",li_p:"سجّل دخولك لتكمّل دراستك.",li_b:"تسجيل الدخول",demo:"نسخة تجريبية: ما في شي بينبعت. معلوماتك بتضل بهذا المتصفح.",
@@ -1043,21 +1046,43 @@ async function onSession(sess){session=sess;if(!sess)return;const em=sess.user.e
   lib=store.get('lib',[]);GR=null;cur=null;
   const [{data:us},{data:pr}]=await Promise.all([sb.from('ai_usage').select('count').eq('day',beirutDay()).maybeSingle(),sb.from('profiles').select('plan').maybeSingle()]);
   LIMIT=pr&&pr.plan==='pro'?200:5;try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:us?us.count:0}))}catch(e){}
-  ai=makeBackendAI();aiImg=false;setAiState();applyA11y();renderUsage()}
+  ai=makeBackendAI();aiImg=true;tts=makeBackendTTS();$('#dSpk').hidden=false;setAiState();applyA11y();renderUsage()}
 function parseJSON(t){let x=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a>=0&&b>a)x=x.slice(a,b+1);
   try{return JSON.parse(x)}catch(e){throw{code:'bad'}}}
 const fileToURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+async function imgToURL(f){const url=await fileToURL(f);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const M=1600,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));if(k===1&&url.length<1500000)return url;
+  const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.86)}catch(e){return url}}
+const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+const langOf=t=>/[\u0600-\u06FF]/.test(t)?'ar':/[àâçéèêëîïôûùüœ]|\b(le|la|les|des|est|une|pour|avec|dans)\b/i.test(t)?'fr':'en';
+function makeBackendTTS(){let cbs=[],run=0,el=null;const cache=new Map();
+  function line(text,voice,lang){const k=voice+'|'+lang+'|'+text;if(cache.has(k))return cache.get(k);
+    const p=(async()=>{const {data:{session:s}}=await sb.auth.getSession();if(!s)throw{code:'not_signed_in'};
+      const r=await fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token,'apikey':SB_KEY},body:JSON.stringify({text,voice,lang})});
+      if(!r.ok){const d=await r.json().catch(()=>({}));throw{code:d.error||'server'}}return URL.createObjectURL(await r.blob())})();
+    cache.set(k,p);p.catch(()=>cache.delete(k));return p}
+  const play=(url,id)=>new Promise((res,rej)=>{el.onended=res;el.onerror=()=>rej({code:'play'});el.src=url;el.play().catch(rej)});
+  return {backend:true,onLine(cb){cbs.push(cb)},stop(){run++;if(el){try{el.pause()}catch(e){}}},
+    async speak(items){const me=++run;if(!el)el=new Audio();el.src=SILENT;el.play().catch(()=>{});
+      if(typeof items==='string'){const ch=[];let buf='';(items.match(/[^.!?؟\n]+[.!?؟]*\s*/g)||[items]).forEach(x=>{if((buf+x).length>600&&buf){ch.push(buf);buf=''}buf+=x});if(buf.trim())ch.push(buf);items=ch.map(text=>({text}))}else if(!Array.isArray(items))items=[items];
+      items=items.filter(x=>x&&x.text&&String(x.text).trim()).map(x=>({...x,text:String(x.text).slice(0,700)}));if(!items.length)return;
+      const lang=langOf(items.map(x=>x.text).join(' ')),vo=x=>x.voice==='airy'?'guest':'host';
+      let next=line(items[0].text,vo(items[0]),lang);
+      for(let i=0;i<items.length;i++){const url=await next;if(me!==run)return;
+        if(i+1<items.length){next=line(items[i+1].text,vo(items[i+1]),lang);next.catch(()=>{})}
+        cbs.forEach(c=>{try{c({id:items[i].id})}catch(e){}});await play(url);if(me!==run)return}}}}
 function makeBackendAI(){
   async function call(input,opts,asJson){opts=opts||{};const {data:{session:s}}=await sb.auth.getSession();if(!s)throw{code:'not_signed_in'};
     const body={json:!!asJson,tier:opts.modelTier||'default'};if(typeof input==='string')body.input=input;else body.messages=input;
-    if(opts.images&&opts.images.length)body.images=await Promise.all(opts.images.map(fileToURL));
+    if(opts.images&&opts.images.length)body.images=await Promise.all(opts.images.map(imgToURL));
     const r=await fetch(FN_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token,'apikey':SB_KEY},body:JSON.stringify(body)});
     const d=await r.json().catch(()=>({}));
     if(r.status===429&&d.error==='limit'){try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:d.limit}))}catch(e){}renderUsage();limitModal();throw{code:'limit_reached'}}
     if(!r.ok)throw{code:d.error==='busy'?'rate_limited':(d.error||'server')};
     if(d.limit)LIMIT=d.limit;try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:d.used||0}))}catch(e){}renderUsage();
     if(opts.onText)opts.onText({text:d.text,delta:d.text});return {text:d.text,truncated:false}}
-  const f=(input,opts)=>call(input,opts,false);f.json=async(input,opts)=>parseJSON((await call(input,opts,true)).text);f.limits=async()=>({images:false});return f}
+  const f=(input,opts)=>call(input,opts,false);f.json=async(input,opts)=>parseJSON((await call(input,opts,true)).text);f.limits=async()=>({images:true});return f}
 $('#suForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,n=$('#suName').value.trim(),m=$('#suEmail').value.trim(),p=$('#suPass').value,err=$('#suErr');err.style.color='';
   if(!n||!m||!p){err.textContent=t('e_fill');return}if(p.length<6){err.textContent=t('e_pass');return}
   const g=$('#suGrade').value,prof={name:n,email:m,grade:g==='o'?'':g,sci:$('#suLang').selectedIndex?'French':'English',onboarded:false};
@@ -1354,11 +1379,11 @@ $('#main').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(
   const a=e.target.closest('[data-all]');if(a)$$('.blank').forEach(x=>x.classList.toggle('show',a.dataset.all==='1'))});
 
 /* podcast */
-let playing=false;
+let playing=false,podAt=0;
 function drawListen(){const p=$('#panel'),d=cur.data;
   if(!d.podcast||!d.podcast.length){p.innerHTML=`<div class="player center"><img src="mark.png" alt="" style="width:90px;border-radius:24px"><h2 style="font-size:26px;margin-top:14px">Turn this lesson into a podcast</h2><p class="mute" style="margin:8px auto 20px;max-width:30em">A teacher and a student talk through your lesson in about 3 minutes. Great for revising on the go.</p><button class="btn pri" id="mkPod">${ico('head')}Make the podcast</button><p class="msg" id="podMsg"></p></div>`;
     $('#mkPod').addEventListener('click',makePod);return}
-  p.innerHTML=`<div class="player" id="player"><div class="row"><button class="play" id="playBtn" aria-label="Play">${ico('play')}</button><div style="flex:1"><b dir="auto">${esc(cur.title)}, explained</b><div class="small mute">Lesson podcast · ${d.podcast.length} lines${tts?'':' · read by your browser'}</div></div></div><div class="pw" id="pw">${bars(60)}</div></div>
+  p.innerHTML=`<div class="player" id="player"><div class="row"><button class="play" id="playBtn" aria-label="Play">${ico('play')}</button><div style="flex:1"><b dir="auto">${esc(cur.title)}, explained</b><div class="small mute">Lesson podcast · ${d.podcast.length} lines${tts?(tts.backend?' · teacher and student voices':''):' · read by your browser'}</div></div></div><div class="pw" id="pw">${bars(60)}</div></div>
    <div class="tscript">${d.podcast.map((l,i)=>`<div class="tl ${l.who==='S'?'S':'T'}" id="tl${i}" dir="auto"><b>${l.who==='S'?'Student':'Teacher'}</b><span>${esc(l.text)}</span></div>`).join('')}</div>`;
   $('#playBtn').addEventListener('click',()=>playing?stopAudio():playPod())}
 async function makePod(){if(!ai){$('#podMsg').textContent='Live AI is off in this preview. Open the sample lesson to hear a podcast.';return}
@@ -1372,11 +1397,15 @@ ${JSON.stringify({intro:cur.data.intro,sections:cur.data.sections})}`,{modelTier
 function hl(i){$$('.tl').forEach((x,k)=>x.classList.toggle('now',k===i));const el=$('#tl'+i);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function setPlaying(v){playing=v;const pl=$('#player'),b=$('#playBtn');if(pl)pl.classList.toggle('on',v);if(b)b.innerHTML=ico(v?'stop':'play');if(!v)$$('.tl').forEach(x=>x.classList.remove('now'))}
 async function playPod(){const lines=cur.data.podcast;setPlaying(true);
-  if(tts){try{if(!lineBound){lineBound=true;tts.onLine(({id})=>{if(id!=null)hl(+String(id).slice(1))})}
-     await tts.speak(lines.map((l,i)=>({text:l.text,voice:l.who==='S'?'airy':'rounded',id:'l'+i})))}catch(e){if(e&&e.code==='not_granted')tts=null}setPlaying(false);return}
+  if(tts){try{if(!lineBound){lineBound=true;tts.onLine(({id})=>{if(id!=null){podAt=+String(id).slice(1);hl(podAt)}})}
+     await tts.speak(lines.slice(podAt).map((l,i)=>({text:l.text,voice:l.who==='S'?'airy':'rounded',id:'l'+(i+podAt)})));podAt=0}catch(e){if(e&&e.code==='not_granted')tts=null;
+       if(tts&&tts.backend&&playing){toast(e&&e.code==='voice_limit'?"You've used today's podcast voices. Switching to your browser's voice.":e&&e.code==='feature_off'?'Podcast voices are paused right now. Using your browser voice.':"Couldn't load the voices. Using your browser's voice.");browserSpeak(lines,podAt);return}}
+     setPlaying(false);return}
+  browserSpeak(lines,0)}
+function browserSpeak(lines,from){
   if(!('speechSynthesis' in window)){toast('Audio is not available in this browser. Read along below.');setPlaying(false);return}
   const ss=speechSynthesis;ss.cancel();const vs=ss.getVoices();
-  lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l.text);u.rate=1;u.pitch=l.who==='S'?1.2:.9;if(vs.length>1)u.voice=vs[l.who==='S'?1:0];u.onstart=()=>hl(i);if(i===lines.length-1)u.onend=()=>setPlaying(false);ss.speak(u)})}
+  lines.forEach((l,i)=>{if(i<from)return;const u=new SpeechSynthesisUtterance(l.text);u.rate=1;u.pitch=l.who==='S'?1.2:.9;if(vs.length>1)u.voice=vs[l.who==='S'?1:0];u.onstart=()=>hl(i);if(i===lines.length-1)u.onend=()=>setPlaying(false);ss.speak(u)})}
 function stopAudio(){if(!playing)return;try{tts&&tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}setPlaying(false)}
 
 async function translate(){const L=$('#trL').value,out=$('#trOut'),d=cur.data;
@@ -1410,10 +1439,14 @@ async function ask(q){const c=cur.chat||(cur.chat=[]);$('#sugg').innerHTML='';co
 /* ============ OFFICIAL EXAMS ============ */
 let exExam=(store.get('user',{})||{}).grade==='g12'?'bac':'brevet';
 function vExams(){const E=EX[exExam];
-  main().innerHTML=`<h1 style="font-size:clamp(28px,3.6vw,40px)">Official exams</h1><p class="mute" style="margin-top:6px">Practice questions in the style of the Lebanese official exams, with full solutions. Real past papers by year get added here.</p>
+  main().innerHTML=`<h1 style="font-size:clamp(28px,3.6vw,40px)">Official exams</h1><p class="mute" style="margin-top:6px">Practice questions in the style of the Lebanese official exams, with full solutions. For the real past papers, use the CRDP section below.</p>
   <div class="seg" style="margin-top:20px" id="exSeg"><button data-x="brevet" class="${exExam==='brevet'?'on':''}">Brevet · Grade 9</button><button data-x="bac" class="${exExam==='bac'?'on':''}">Bac SG · Grade 12</button></div>
   <div class="exsub">${Object.keys(E.subjects).map(s=>{const c=scol(s);return `<button class="exs" data-prac="${exExam}|${s}"><span class="ico" style="background:${c[0]};color:${c[1]}">${s[0]}</span><h3>${s}</h3><small>${E.subjects[s].length} questions · step-by-step solutions</small></button>`}).join('')}
-   ${['SVT','Arabic','French'].map(s=>`<div class="exs" style="opacity:.5;cursor:default"><span class="ico" style="background:rgba(255,255,255,.08)">${s[0]}</span><h3>${s}</h3><small>Coming soon</small></div>`).join('')}</div>`;
+   ${['SVT','Arabic','French'].map(s=>`<div class="exs" style="opacity:.5;cursor:default"><span class="ico" style="background:rgba(255,255,255,.08)">${s[0]}</span><h3>${s}</h3><small>Coming soon</small></div>`).join('')}</div>
+  <div class="qbox crdp" style="margin-top:26px"><span class="chip">Real past papers</span><h2 style="font-size:24px;margin-top:10px">Official papers and corrections from CRDP</h2>
+   <p class="mute" style="margin-top:6px;max-width:44em">The CRDP (<bdi dir="rtl" lang="ar">المركز التربوي للبحوث والإنماء</bdi>) publishes the past official exams and their corrections. Open a paper there, then bring any question back here and Darresni explains it step by step.</p>
+   <ol class="crsteps"><li><b>Open a paper</b><span>Pick your year and subject on the CRDP site.</span></li><li><b>Snap or paste a question</b><span>A photo of one exercise works best.</span></li><li><b>Get it explained</b><span>Step-by-step solution, then a similar question to try.</span></li></ol>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn pri" href="https://www.crdp.org/official-exams-corrections-lebanon" target="_blank" rel="noopener">Open CRDP papers ↗</a><button class="btn gho" data-v2="solve">Solve a question from a paper</button><button class="btn gho" data-new2>Turn a paper PDF into a study set</button></div></div>`;
   $('#exSeg').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){exExam=b.dataset.x;vExams()}})}
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function vPractice(){const E=EX[exS.exam],list=E.subjects[exS.subj],x=list[exS.i];exS.step=0;exS.start=Date.now();

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and Terms · Darresni.AI</title>
+<link rel="icon" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, honest, short sentences a 14-year-old and their parent both understand
+   IDEA: the same Darresni night desk, now a quiet reading page
+   PICTURE: none; the text is the page
+   COLOUR and TYPE: logo navy-black, purple accent; Outfit + IBM Plex Sans Arabic
+   LAYOUT: top bar, Privacy / Terms switch, one readable column with a short summary box first */
+:root{color-scheme:dark;--bg:#04050f;--card:#0b0e24;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--ink:#f4f3ff;--mute:#a0a2c8;--p:#7d5df3;--p2:#a993ff;--hi:#ffd166;--f:"Outfit","IBM Plex Sans Arabic",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(125,93,243,.18),transparent 60%),var(--bg);color:var(--ink);font:17px/1.7 var(--f);overflow-x:clip}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Outfit",system-ui,sans-serif}
+a{color:var(--p2)}:focus-visible{outline:2px solid var(--p2);outline-offset:2px;border-radius:8px}
+.top{position:sticky;top:0;z-index:5;background:rgba(4,5,15,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px}.brand img{width:34px;height:34px;border-radius:10px}.brand i{font-style:normal;color:var(--p2)}
+.langs{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line2)}
+.langs button{font:600 14px var(--f);color:var(--mute);background:none;border:0;border-radius:9px;min-height:36px;padding:0 12px;cursor:pointer}.langs button.on{background:var(--p);color:#fff}
+main{max-width:760px;margin:0 auto;padding:36px 20px 80px}
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.tabs a{text-decoration:none;color:var(--mute);font-weight:600;padding:9px 18px;border-radius:10px}.tabs a.on{background:rgba(125,93,243,.2);color:var(--ink)}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:24px 0 6px;letter-spacing:-.01em}
+h2{font-size:21px;margin:34px 0 8px}
+p,li{color:#dcdcf2}ul{padding-inline-start:22px}li{margin:4px 0}
+.upd{color:var(--mute);font-size:15px}
+.sum{margin-top:22px;padding:18px 20px;border-radius:18px;background:rgba(125,93,243,.1);border:1px solid rgba(125,93,243,.35)}
+.sum b{display:block;margin-bottom:6px;color:var(--ink)}.sum ul{margin:0}
+.note{margin-top:30px;padding:14px 16px;border-radius:14px;border:1px solid var(--line2);color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}footer .bar{padding:24px 20px}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><a class="brand" href="./#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a>
+  <div class="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="ar">عربي</button></div></div></div>
+<main id="main"></main>
+<footer><div class="bar"><span id="fl"></span><a href="./#home" id="fb"></a></div></footer>
+
+<script>
+const CONTACT='<a href="https://instagram.com/yallawebsite.lb" target="_blank" rel="noopener">@yallawebsite.lb</a>';
+const UPD={en:'Last updated: 29 November 2026',fr:'Dernière mise à jour : 29 novembre 2026',ar:'آخر تحديث: ٢٩ تشرين الثاني ٢٠٢٦'};
+const UI={
+ en:{priv:'Privacy',terms:'Terms',back:'Back to Darresni',foot:'Darresni.AI · Made in Lebanon by Yalla Website',
+   note:'If anything here is unclear, or you are a parent with a question, message us on Instagram at '+CONTACT+'.'},
+ fr:{priv:'Confidentialité',terms:'Conditions',back:'Retour à Darresni',foot:'Darresni.AI · Fait au Liban par Yalla Website',
+   note:'Si quelque chose n’est pas clair, ou si vous êtes parent et avez une question, écrivez-nous sur Instagram : '+CONTACT+'.'},
+ ar:{priv:'الخصوصية',terms:'الشروط',back:'الرجوع إلى درّسني',foot:'Darresni.AI · صُنع في لبنان من Yalla Website',
+   note:'إذا في شي مش واضح، أو إذا كنت أهل وعندك سؤال، راسلنا على إنستغرام: '+CONTACT+'.'}};
+
+const PRIV={
+en:`<h1>Privacy Policy</h1><p class="upd">${UPD.en}</p>
+<div class="sum"><b>The short version</b><ul><li>We keep only what we need to run your account and your study sets.</li><li>Your lessons, photos and questions are sent to AI services so they can answer you.</li><li>We never sell your data and there are no ads.</li><li>You can ask us to delete your account and everything in it at any time.</li></ul></div>
+<h2>Who we are</h2><p>Darresni.AI is a study website for school students in Lebanon. It is built and run by Yalla Website. You can reach us on Instagram at ${CONTACT}.</p>
+<h2>What we collect</h2><ul>
+<li><b>Your account:</b> your name, your email, your grade and the language your sciences are taught in. Your password is stored scrambled (hashed), so nobody can read it, including us.</li>
+<li><b>Your study data:</b> the study sets you create, your quiz results, flashcard progress, study plan, grades you enter, mistakes you save and your settings. This is saved to your account so it is there on any device.</li>
+<li><b>Usage counts:</b> how many AI uses and how many podcast voice characters you used each day, so we can apply the daily limits.</li>
+<li><b>Basic technical data:</b> like every website, our hosting providers see your IP address when you connect. We use it only to keep the service working and to stop abuse, such as too many sign-ups from one place.</li></ul>
+<h2>What happens to your lessons, photos and questions</h2>
+<p>When you use an AI feature, the text, PDF text or photo you give us is sent to the AI model that answers you. We connect to these models through OpenRouter. Right now they include:</p>
+<ul><li><b>NVIDIA Nemotron models</b> for notes, quizzes, chat and reading photos. These are free versions, and NVIDIA's terms for them allow NVIDIA to collect and use what is sent to them.</li>
+<li><b>Google Gemma</b> as a backup for reading photos.</li>
+<li><b>Fish Audio</b> (and HeyGen as a backup) to read podcast lines aloud. The free Fish Audio version may use the text it receives to improve its model.</li></ul>
+<p>Because of this, <b>do not put private information in your lessons or photos</b>: no ID numbers, phone numbers, addresses, or photos of people. We do not store your photos; they are only sent to the AI. The study set made from them is saved to your account. We may change AI providers to keep Darresni free and working; this page will be updated when we do.</p>
+<h2>Who else handles your data</h2><ul>
+<li><b>Supabase</b> stores your account and study data.</li><li><b>GitHub Pages</b> hosts the website.</li><li><b>Google Fonts, jsDelivr and cdnjs</b> deliver fonts and code libraries to your browser.</li><li><b>OpenRouter</b> and the AI providers above, as explained.</li></ul>
+<p>We do not sell, rent or trade your data. We do not show ads. We share data with others only as listed here, or if the law requires it.</p>
+<h2>Saved in your browser</h2><p>Darresni saves your study data and settings in your browser's storage so the app works quickly, and keeps you signed in. We do not use advertising or tracking cookies. When you log out, the study data on that device is cleared.</p>
+<h2>Who at Darresni can see your account</h2><p>A small team at Yalla Website can see account details (name, email, plan, sign-up date) and usage counts to run the service, give Pro access and help you when you ask. We do not read your study sets unless you ask us to help with a problem.</p>
+<h2>Students under 18</h2><p>Most of our users are school students. If you are under 18, please use Darresni with your parent or guardian's permission. Parents can contact us to see, correct or delete their child's account.</p>
+<h2>How long we keep data</h2><p>We keep your account and study data until you delete it or ask us to. Daily usage counts are kept as simple statistics. If you ask us to delete your account, we delete your profile and study data.</p>
+<h2>Your rights</h2><p>You can ask us to show you the data we hold about you, correct it, or delete it. Message us at ${CONTACT} from the account's email or tell us the email you signed up with. We aim to follow Lebanon's Law No. 81 of 2018 on Electronic Transactions and Personal Data.</p>
+<h2>Security</h2><p>Your connection to Darresni is encrypted (HTTPS), your password is hashed, and each student can only reach their own data. No system is perfectly safe, so use a password you don't use anywhere else.</p>
+<h2>Changes</h2><p>If we change this policy, we will update the date above. If the change is important, we will also tell you in the app.</p>`,
+
+fr:`<h1>Politique de confidentialité</h1><p class="upd">${UPD.fr}</p>
+<div class="sum"><b>En bref</b><ul><li>Nous gardons seulement ce qu'il faut pour faire fonctionner ton compte et tes kits de révision.</li><li>Tes cours, photos et questions sont envoyés à des services d'IA pour qu'ils puissent te répondre.</li><li>Nous ne vendons jamais tes données et il n'y a pas de publicité.</li><li>Tu peux nous demander de supprimer ton compte et tout son contenu à tout moment.</li></ul></div>
+<h2>Qui nous sommes</h2><p>Darresni.AI est un site de révision pour les élèves au Liban. Il est conçu et géré par Yalla Website. Tu peux nous contacter sur Instagram : ${CONTACT}.</p>
+<h2>Ce que nous collectons</h2><ul>
+<li><b>Ton compte :</b> ton nom, ton e-mail, ta classe et la langue de tes cours de sciences. Ton mot de passe est stocké chiffré (haché) : personne ne peut le lire, pas même nous.</li>
+<li><b>Tes données de révision :</b> tes kits de révision, tes résultats aux quiz, ta progression sur les flashcards, ton planning, les notes que tu saisis, tes erreurs enregistrées et tes réglages. Tout est lié à ton compte, sur n'importe quel appareil.</li>
+<li><b>Compteurs d'utilisation :</b> le nombre d'utilisations de l'IA et de caractères lus par les voix du podcast chaque jour, pour appliquer les limites quotidiennes.</li>
+<li><b>Données techniques de base :</b> comme pour tout site, nos hébergeurs voient ton adresse IP. Nous l'utilisons seulement pour faire fonctionner le service et bloquer les abus, par exemple trop d'inscriptions depuis un même endroit.</li></ul>
+<h2>Ce qui arrive à tes cours, photos et questions</h2>
+<p>Quand tu utilises une fonction d'IA, le texte, le texte du PDF ou la photo que tu nous donnes est envoyé au modèle d'IA qui te répond. Nous passons par OpenRouter. Aujourd'hui, ces modèles sont :</p>
+<ul><li><b>Les modèles NVIDIA Nemotron</b> pour les fiches, les quiz, le chat et la lecture des photos. Ce sont des versions gratuites, et les conditions de NVIDIA lui permettent de collecter et d'utiliser ce qui leur est envoyé.</li>
+<li><b>Google Gemma</b> en secours pour la lecture des photos.</li>
+<li><b>Fish Audio</b> (et HeyGen en secours) pour lire les répliques du podcast. La version gratuite de Fish Audio peut utiliser le texte reçu pour améliorer son modèle.</li></ul>
+<p>C'est pourquoi <b>ne mets pas d'informations privées dans tes cours ou tes photos</b> : pas de numéro d'identité, de téléphone, d'adresse, ni de photo de personnes. Nous ne gardons pas tes photos ; elles sont seulement envoyées à l'IA. Le kit créé à partir d'elles est enregistré dans ton compte. Nous pouvons changer de fournisseur d'IA pour garder Darresni gratuit et fonctionnel ; cette page sera alors mise à jour.</p>
+<h2>Qui d'autre traite tes données</h2><ul>
+<li><b>Supabase</b> stocke ton compte et tes données de révision.</li><li><b>GitHub Pages</b> héberge le site.</li><li><b>Google Fonts, jsDelivr et cdnjs</b> fournissent les polices et des bibliothèques de code à ton navigateur.</li><li><b>OpenRouter</b> et les fournisseurs d'IA cités plus haut.</li></ul>
+<p>Nous ne vendons, ne louons et n'échangeons pas tes données. Pas de publicité. Nous ne partageons des données qu'avec les services listés ici, ou si la loi l'exige.</p>
+<h2>Ce qui est enregistré dans ton navigateur</h2><p>Darresni enregistre tes données de révision et tes réglages dans le stockage de ton navigateur pour aller plus vite, et te garde connecté. Pas de cookies publicitaires ni de pistage. Quand tu te déconnectes, les données de révision de cet appareil sont effacées.</p>
+<h2>Qui chez Darresni peut voir ton compte</h2><p>Une petite équipe de Yalla Website peut voir les informations du compte (nom, e-mail, formule, date d'inscription) et les compteurs d'utilisation pour gérer le service, activer Pro et t'aider si tu le demandes. Nous ne lisons pas tes kits de révision, sauf si tu nous demandes de l'aide sur un problème.</p>
+<h2>Élèves de moins de 18 ans</h2><p>La plupart de nos utilisateurs sont des élèves. Si tu as moins de 18 ans, utilise Darresni avec l'accord de tes parents ou de ton tuteur. Les parents peuvent nous contacter pour voir, corriger ou supprimer le compte de leur enfant.</p>
+<h2>Durée de conservation</h2><p>Nous gardons ton compte et tes données jusqu'à ce que tu les supprimes ou que tu nous le demandes. Les compteurs quotidiens sont gardés comme simples statistiques. Si tu demandes la suppression, nous effaçons ton profil et tes données de révision.</p>
+<h2>Tes droits</h2><p>Tu peux nous demander de voir les données que nous avons sur toi, de les corriger ou de les supprimer. Écris-nous sur ${CONTACT} en indiquant l'e-mail de ton compte. Nous cherchons à respecter la loi libanaise n° 81 de 2018 sur les transactions électroniques et les données personnelles.</p>
+<h2>Sécurité</h2><p>La connexion à Darresni est chiffrée (HTTPS), ton mot de passe est haché et chaque élève n'a accès qu'à ses propres données. Aucun système n'est parfaitement sûr : utilise un mot de passe que tu n'utilises nulle part ailleurs.</p>
+<h2>Modifications</h2><p>Si nous modifions cette politique, nous mettrons à jour la date ci-dessus. Si le changement est important, nous te le dirons aussi dans l'application.</p>`,
+
+ar:`<h1>سياسة الخصوصية</h1><p class="upd">${UPD.ar}</p>
+<div class="sum"><b>باختصار</b><ul><li>منحتفظ بس بالمعلومات اللي منحتاجها لنشغّل حسابك وملفات الدرس تبعك.</li><li>دروسك وصورك وأسئلتك بتنبعت لخدمات ذكاء اصطناعي حتى تجاوبك.</li><li>ما منبيع معلوماتك أبداً وما في إعلانات.</li><li>فيك تطلب منا نمحي حسابك وكل شي فيه بأي وقت.</li></ul></div>
+<h2>مين نحنا</h2><p>Darresni.AI موقع دراسة لطلاب المدارس بلبنان، عملته وبتشغّله Yalla Website. فيك تحكينا على إنستغرام: ${CONTACT}.</p>
+<h2>شو منجمع</h2><ul>
+<li><b>حسابك:</b> اسمك، إيميلك، صفّك، واللغة اللي بتدرس فيها العلوم. كلمة السر محفوظة بشكل مشفّر (hash)، يعني ما حدا فيه يقراها، ولا نحنا.</li>
+<li><b>معلومات دراستك:</b> ملفات الدرس اللي بتعملها، نتائج الاختبارات، تقدّمك بالبطاقات، خطة الدراسة، العلامات اللي بتدخلها، الأخطاء اللي بتحفظها، وإعداداتك. كلها محفوظة بحسابك حتى تلاقيها على أي جهاز.</li>
+<li><b>عدّادات الاستعمال:</b> قديش استعملت الذكاء الاصطناعي وقديش حرف قرأته أصوات البودكاست كل يوم، حتى نطبّق الحدود اليومية.</li>
+<li><b>معلومات تقنية بسيطة:</b> متل أي موقع، شركات الاستضافة بتشوف عنوان الـIP تبعك. منستعمله بس حتى يضل الموقع شغّال ولنوقف الإساءة، متل تسجيلات كتير من نفس المكان.</li></ul>
+<h2>شو بيصير بدروسك وصورك وأسئلتك</h2>
+<p>لما تستعمل ميزة ذكاء اصطناعي، النص أو نص الـPDF أو الصورة اللي بتعطينا ياها بتنبعت لنموذج الذكاء الاصطناعي اللي بيجاوبك، عن طريق OpenRouter. هلّق النماذج هي:</p>
+<ul><li><b>نماذج NVIDIA Nemotron</b> للملخصات والاختبارات والدردشة وقراءة الصور. هيدي نسخ مجانية، وشروط NVIDIA بتسمحلها تجمع وتستعمل اللي بينبعتلها.</li>
+<li><b>Google Gemma</b> كبديل لقراءة الصور.</li>
+<li><b>Fish Audio</b> (وHeyGen كبديل) حتى يقروا جمل البودكاست بصوت. النسخة المجانية من Fish Audio ممكن تستعمل النص اللي بيوصلها لتحسّن نموذجها.</li></ul>
+<p>لهيك <b>ما تحط معلومات خاصة بدروسك أو صورك</b>: لا أرقام هوية، ولا أرقام تلفون، ولا عناوين، ولا صور لأشخاص. ما منحتفظ بصورك؛ بتنبعت بس للذكاء الاصطناعي، وملف الدرس اللي بيطلع منها بينحفظ بحسابك. ممكن نغيّر مزوّدي الذكاء الاصطناعي حتى يضل درّسني مجاني وشغّال، ووقتها منحدّث هالصفحة.</p>
+<h2>مين كمان بيتعامل مع معلوماتك</h2><ul>
+<li><b>Supabase</b> بيحفظ حسابك ومعلومات دراستك.</li><li><b>GitHub Pages</b> بيستضيف الموقع.</li><li><b>Google Fonts وjsDelivr وcdnjs</b> بيوصّلوا الخطوط ومكتبات البرمجة لمتصفحك.</li><li><b>OpenRouter</b> ومزوّدي الذكاء الاصطناعي اللي ذكرناهم.</li></ul>
+<p>ما منبيع ولا منأجّر ولا منبادل معلوماتك، وما في إعلانات. منشارك المعلومات بس مع الخدمات المذكورة هون، أو إذا القانون فرض علينا.</p>
+<h2>شو بينحفظ بمتصفحك</h2><p>درّسني بيحفظ معلومات دراستك وإعداداتك بذاكرة المتصفح حتى يكون أسرع، وبيخلّيك مسجّل دخول. ما منستعمل كوكيز إعلانات أو تتبّع. لما تطلع من حسابك، معلومات الدراسة على هيدا الجهاز بتنمحى.</p>
+<h2>مين بدرّسني فيه يشوف حسابك</h2><p>فريق صغير من Yalla Website فيه يشوف معلومات الحساب (الاسم، الإيميل، الباقة، تاريخ التسجيل) وعدّادات الاستعمال حتى يشغّل الخدمة، يفعّل Pro، ويساعدك لما تطلب. ما منقرأ ملفات دراستك إلا إذا طلبت منا نساعدك بمشكلة.</p>
+<h2>الطلاب تحت ١٨ سنة</h2><p>أغلب مستخدمينا طلاب مدارس. إذا عمرك أقل من ١٨، استعمل درّسني بموافقة أهلك أو وليّ أمرك. الأهل فيهم يحكونا ليشوفوا أو يصححوا أو يمحوا حساب ولادهم.</p>
+<h2>قديش منحتفظ بالمعلومات</h2><p>منحتفظ بحسابك ومعلوماتك لحتى تمحيهم أو تطلب منا. عدّادات الاستعمال اليومية منحتفظ فيها كإحصاءات بسيطة. إذا طلبت نمحي حسابك، منمحي ملفك ومعلومات دراستك.</p>
+<h2>حقوقك</h2><p>فيك تطلب تشوف المعلومات اللي عنا عنك، أو تصححها، أو تمحيها. راسلنا على ${CONTACT} وقلّنا الإيميل اللي سجّلت فيه. منحاول نلتزم بالقانون اللبناني رقم ٨١ لسنة ٢٠١٨ المتعلّق بالمعاملات الإلكترونية والبيانات ذات الطابع الشخصي.</p>
+<h2>الأمان</h2><p>الاتصال بدرّسني مشفّر (HTTPS)، كلمة السر مشفّرة، وكل طالب بيوصل بس لمعلوماته. ما في نظام آمن ١٠٠٪، فاستعمل كلمة سر ما بتستعملها بأي مكان تاني.</p>
+<h2>التغييرات</h2><p>إذا غيّرنا هالسياسة منحدّث التاريخ فوق، وإذا التغيير مهم منخبّرك كمان جوّا التطبيق.</p>`};
+
+const TERMS={
+en:`<h1>Terms of Use</h1><p class="upd">${UPD.en}</p>
+<div class="sum"><b>The short version</b><ul><li>Darresni helps you study. It is not your teacher and it can make mistakes, so check important answers.</li><li>Use it to learn, not to cheat in a real exam.</li><li>What you upload stays yours. Only upload things you are allowed to use.</li><li>Free accounts have daily limits. Pro gives you more.</li></ul></div>
+<h2>Using Darresni</h2><p>By creating an account or using Darresni.AI you agree to these terms and to our <a href="#privacy">Privacy Policy</a>. If you are under 18, you need your parent or guardian's permission to use Darresni.</p>
+<h2>Your account</h2><ul><li>One account per person. Give your real name and an email you can reach.</li><li>Keep your password private. You are responsible for what happens on your account.</li><li>Tell us quickly if you think someone else is using it.</li></ul>
+<h2>AI answers can be wrong</h2><p>Darresni uses AI to write notes, quizzes, solutions and podcasts. AI can misunderstand a question, misread a photo, or state something that is not true. Always check important answers with your teacher, your school book or the official corrections. Darresni does not guarantee any grade or exam result.</p>
+<h2>Fair use</h2><p>Please do not:</p><ul><li>use Darresni to cheat during a real test or official exam;</li><li>upload content you have no right to share, or private information about other people;</li><li>upload anything illegal, hateful, violent or sexual;</li><li>try to break, overload or get around the limits of the service, or use bots or scripts on it;</li><li>resell or copy the service.</li></ul><p>We may limit, pause or close accounts that break these rules.</p>
+<h2>Your content</h2><p>The lessons, photos and notes you add stay yours. You let us process them only to run Darresni for you, for example by sending them to the AI services described in the Privacy Policy. Study sets made for you are yours to use for your own studying.</p>
+<h2>Official exams</h2><p>Darresni is independent. It is not part of, or approved by, the Ministry of Education and Higher Education or the CRDP. Past official papers and corrections belong to the CRDP; we link to them on the CRDP website and do not copy them. Our own practice questions are written in the style of the official exams.</p>
+<h2>Free and Pro</h2><ul><li>The free plan includes a set number of AI uses each day and a daily amount of podcast voice. The limits are shown in the app and may change.</li><li>Pro gives higher limits for the period you pay for. Payment is made with Whish or in cash, directly with us. Prices are shown on the site and may change for future periods, not for a period you already paid.</li><li>If something goes wrong with a payment or Pro access, message us and we will sort it out.</li></ul>
+<h2>Changes and availability</h2><p>Darresni uses free and shared AI services, so a feature can sometimes be slow or busy. We may add, change or pause features, change AI providers, or stop the service, and we will try to tell you in advance when a change affects you.</p>
+<h2>Limits of responsibility</h2><p>Darresni is offered as it is. As far as the law allows, we are not responsible for losses caused by mistakes in AI answers, by the service being unavailable, or by lost data. Keep your own copy of anything important.</p>
+<h2>Ending your account</h2><p>You can stop using Darresni at any time and ask us to delete your account. We may close an account that breaks these terms.</p>
+<h2>Law</h2><p>These terms follow the laws of Lebanon. If we change them, we will update the date above and tell you in the app when the change is important.</p>`,
+
+fr:`<h1>Conditions d'utilisation</h1><p class="upd">${UPD.fr}</p>
+<div class="sum"><b>En bref</b><ul><li>Darresni t'aide à réviser. Ce n'est pas ton professeur et il peut se tromper : vérifie les réponses importantes.</li><li>Utilise-le pour apprendre, pas pour tricher à un vrai examen.</li><li>Ce que tu importes reste à toi. N'importe que ce que tu as le droit d'utiliser.</li><li>Le compte gratuit a des limites par jour. Pro t'en donne plus.</li></ul></div>
+<h2>Utiliser Darresni</h2><p>En créant un compte ou en utilisant Darresni.AI, tu acceptes ces conditions et notre <a href="#privacy">politique de confidentialité</a>. Si tu as moins de 18 ans, tu dois avoir l'accord de tes parents ou de ton tuteur.</p>
+<h2>Ton compte</h2><ul><li>Un compte par personne. Donne ton vrai nom et un e-mail que tu consultes.</li><li>Garde ton mot de passe secret. Tu es responsable de ce qui se passe sur ton compte.</li><li>Préviens-nous vite si tu penses que quelqu'un d'autre l'utilise.</li></ul>
+<h2>Les réponses de l'IA peuvent être fausses</h2><p>Darresni utilise l'IA pour écrire des fiches, des quiz, des corrigés et des podcasts. L'IA peut mal comprendre une question, mal lire une photo ou affirmer quelque chose de faux. Vérifie toujours les réponses importantes avec ton professeur, ton livre ou les corrigés officiels. Darresni ne garantit aucune note ni aucun résultat d'examen.</p>
+<h2>Bon usage</h2><p>Merci de ne pas :</p><ul><li>utiliser Darresni pour tricher pendant un vrai contrôle ou un examen officiel ;</li><li>importer des contenus que tu n'as pas le droit de partager, ou des informations privées sur d'autres personnes ;</li><li>importer quoi que ce soit d'illégal, haineux, violent ou sexuel ;</li><li>essayer de casser, surcharger ou contourner les limites du service, ou y utiliser des robots ou scripts ;</li><li>revendre ou copier le service.</li></ul><p>Nous pouvons limiter, suspendre ou fermer les comptes qui ne respectent pas ces règles.</p>
+<h2>Ton contenu</h2><p>Les cours, photos et notes que tu ajoutes restent à toi. Tu nous permets de les traiter uniquement pour faire fonctionner Darresni pour toi, par exemple en les envoyant aux services d'IA décrits dans la politique de confidentialité. Les kits créés pour toi sont à toi pour tes révisions.</p>
+<h2>Examens officiels</h2><p>Darresni est indépendant. Il ne fait pas partie du ministère de l'Éducation et de l'Enseignement supérieur ni du CRDP, et n'est pas approuvé par eux. Les sujets et corrigés officiels appartiennent au CRDP ; nous donnons le lien vers le site du CRDP et ne les copions pas. Nos propres exercices sont écrits dans le style des examens officiels.</p>
+<h2>Gratuit et Pro</h2><ul><li>La formule gratuite inclut un nombre d'utilisations de l'IA par jour et une quantité de voix de podcast par jour. Les limites sont affichées dans l'application et peuvent changer.</li><li>Pro donne des limites plus élevées pour la période payée. Le paiement se fait par Whish ou en espèces, directement avec nous. Les prix sont affichés sur le site et peuvent changer pour les prochaines périodes, pas pour une période déjà payée.</li><li>En cas de problème de paiement ou d'accès Pro, écris-nous et nous réglerons ça.</li></ul>
+<h2>Changements et disponibilité</h2><p>Darresni utilise des services d'IA gratuits et partagés : une fonction peut parfois être lente ou occupée. Nous pouvons ajouter, modifier ou suspendre des fonctions, changer de fournisseur d'IA ou arrêter le service, et nous essaierons de te prévenir quand un changement te concerne.</p>
+<h2>Limites de responsabilité</h2><p>Darresni est proposé tel quel. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes dues à des erreurs de l'IA, à une indisponibilité du service ou à des données perdues. Garde ta propre copie de ce qui est important.</p>
+<h2>Fermer ton compte</h2><p>Tu peux arrêter d'utiliser Darresni à tout moment et nous demander de supprimer ton compte. Nous pouvons fermer un compte qui ne respecte pas ces conditions.</p>
+<h2>Droit applicable</h2><p>Ces conditions sont régies par le droit libanais. Si nous les modifions, nous mettrons à jour la date ci-dessus et te le dirons dans l'application si le changement est important.</p>`,
+
+ar:`<h1>شروط الاستخدام</h1><p class="upd">${UPD.ar}</p>
+<div class="sum"><b>باختصار</b><ul><li>درّسني بيساعدك تدرس. هو مش أستاذك وممكن يغلط، فتأكّد من الأجوبة المهمّة.</li><li>استعمله لتتعلّم، مش لتغشّ بامتحان حقيقي.</li><li>اللي بترفعه بيضل إلك. ارفع بس شي مسموحلك تستعمله.</li><li>الحساب المجاني إله حدود يومية، وPro بيعطيك أكتر.</li></ul></div>
+<h2>استعمال درّسني</h2><p>لما تعمل حساب أو تستعمل Darresni.AI، يعني إنك موافق على هالشروط وعلى <a href="#privacy">سياسة الخصوصية</a>. إذا عمرك أقل من ١٨، لازم يكون معك موافقة أهلك أو وليّ أمرك.</p>
+<h2>حسابك</h2><ul><li>حساب واحد لكل شخص. حط اسمك الحقيقي وإيميل بتفوت عليه.</li><li>خلّي كلمة السر سرّ. إنت مسؤول عن اللي بيصير بحسابك.</li><li>خبّرنا بسرعة إذا حاسس إنو حدا تاني عم يستعمله.</li></ul>
+<h2>أجوبة الذكاء الاصطناعي ممكن تكون غلط</h2><p>درّسني بيستعمل الذكاء الاصطناعي ليكتب ملخصات واختبارات وحلول وبودكاست. الذكاء الاصطناعي ممكن يفهم السؤال غلط، أو يقرأ الصورة غلط، أو يقول شي مش صحيح. دايماً تأكّد من الأجوبة المهمّة مع أستاذك أو كتابك أو التصحيح الرسمي. درّسني ما بيضمن أي علامة أو نتيجة امتحان.</p>
+<h2>الاستعمال الصحيح</h2><p>نرجو ما:</p><ul><li>تستعمل درّسني لتغشّ بمسابقة حقيقية أو امتحان رسمي؛</li><li>ترفع محتوى ما إلك حق تشاركه، أو معلومات خاصة عن ناس تانيين؛</li><li>ترفع شي غير قانوني، أو فيه كراهية أو عنف أو محتوى جنسي؛</li><li>تحاول تخرّب الخدمة أو تضغط عليها أو تتخطّى حدودها، أو تستعمل برامج آلية عليها؛</li><li>تبيع الخدمة أو تنسخها.</li></ul><p>ممكن نحدّ أو نوقّف أو نسكّر الحسابات اللي ما بتلتزم بهالقواعد.</p>
+<h2>محتواك</h2><p>الدروس والصور والملاحظات اللي بتضيفها بتضل إلك. إنت بتسمحلنا نعالجها بس حتى نشغّل درّسني إلك، متلاً نبعتها لخدمات الذكاء الاصطناعي المذكورة بسياسة الخصوصية. ملفات الدرس اللي بتنعمل إلك هي إلك لدراستك.</p>
+<h2>الامتحانات الرسمية</h2><p>درّسني مستقل. مش تابع لوزارة التربية والتعليم العالي ولا للمركز التربوي للبحوث والإنماء، ومش معتمد منهم. المسابقات الرسمية السابقة وتصحيحها ملك المركز التربوي؛ نحنا منحط رابط لموقعهم وما مننسخها. أسئلة التمرين تبعنا مكتوبة على نمط الامتحانات الرسمية.</p>
+<h2>المجاني وPro</h2><ul><li>الباقة المجانية فيها عدد محدّد من استعمالات الذكاء الاصطناعي كل يوم، وكمية محدّدة من أصوات البودكاست. الحدود مكتوبة بالتطبيق وممكن تتغيّر.</li><li>Pro بيعطيك حدود أعلى للمدة اللي بتدفعها. الدفع بيكون عبر Whish أو كاش، مباشرة معنا. الأسعار مكتوبة عالموقع وممكن تتغيّر للمدد الجاية، مش لمدة دفعتها.</li><li>إذا صار في مشكلة بالدفع أو بتفعيل Pro، راسلنا ومنحلّها.</li></ul>
+<h2>التغييرات وتوفّر الخدمة</h2><p>درّسني بيستعمل خدمات ذكاء اصطناعي مجانية ومشتركة، فأحياناً ميزة ممكن تكون بطيئة أو مشغولة. ممكن نزيد أو نغيّر أو نوقّف ميزات، أو نغيّر مزوّدي الذكاء الاصطناعي، أو نوقّف الخدمة، ومنحاول نخبّرك من قبل إذا التغيير بيأثّر عليك.</p>
+<h2>حدود المسؤولية</h2><p>درّسني مقدَّم متل ما هو. بالقدر اللي بيسمح فيه القانون، نحنا مش مسؤولين عن خسارة سببها غلط بأجوبة الذكاء الاصطناعي، أو توقّف الخدمة، أو ضياع معلومات. احتفظ بنسخة عندك من أي شي مهم.</p>
+<h2>تسكير حسابك</h2><p>فيك توقف تستعمل درّسني بأي وقت وتطلب منا نمحي حسابك. ونحنا ممكن نسكّر حساب ما بيلتزم بهالشروط.</p>
+<h2>القانون</h2><p>هالشروط بتخضع لقوانين لبنان. إذا غيّرناها منحدّث التاريخ فوق، ومنخبّرك بالتطبيق إذا التغيير مهم.</p>`};
+
+let lang='en';try{const v=JSON.parse(localStorage.getItem('dr2_lang'));if(['en','fr','ar'].includes(v))lang=v}catch(e){}
+function page(){return location.hash==='#terms'?'terms':'privacy'}
+function render(){const u=UI[lang],pg=page();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.title=(pg==='terms'?u.terms:u.priv)+' · Darresni.AI';
+  document.querySelectorAll('[data-l]').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});
+  document.getElementById('main').innerHTML=`<nav class="tabs"><a href="#privacy" class="${pg==='privacy'?'on':''}">${u.priv}</a><a href="#terms" class="${pg==='terms'?'on':''}">${u.terms}</a></nav>`+(pg==='terms'?TERMS:PRIV)[lang]+`<p class="note">${u.note}</p>`;
+  document.getElementById('fl').textContent=u.foot;document.getElementById('fb').textContent=u.back}
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('dr2_lang',JSON.stringify(lang))}catch(e){}render()}));
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
+</script>
+</body>
+</html>
