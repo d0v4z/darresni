@@ -1074,6 +1074,22 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 .nbub button{display:inline-flex;align-items:center;gap:6px;min-width:34px;height:34px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 14px var(--f);cursor:pointer}.nbub button:hover{background:var(--hov)}.nbub svg{width:16px;height:16px;color:var(--p2)}
 .nbub>span{width:1px;height:20px;background:var(--line2);margin:0 2px}
 .fpop .on{background:var(--hov)}
+.rvm{position:relative;margin-top:40px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rvtrack{display:flex;width:max-content;animation:rvmove calc(var(--n) * 7s) linear infinite}
+.rvm:hover .rvtrack,.rvm:focus-within .rvtrack{animation-play-state:paused}
+.rvset{display:flex;gap:18px;padding-inline-end:18px}
+@keyframes rvmove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+[dir=rtl] .rvtrack{animation-name:rvmovertl}@keyframes rvmovertl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.rvm .rvq{width:340px;flex:none;margin:0;display:flex;flex-direction:column;background:var(--card)}
+.rvm .rvq blockquote{flex:1}
+.rvq .av{overflow:hidden}.rvq .av img{width:100%;height:100%;object-fit:cover;display:block}
+.rvn{display:flex;flex-direction:column;line-height:1.3}.rvn small{color:var(--mute);font-size:13px}
+.rvf{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.rvu{color:var(--p2);text-decoration:none;font-weight:600}.rvu:hover{text-decoration:underline}.rvu[aria-disabled=true]{pointer-events:none;color:var(--mute)}
+.calm .rvtrack{animation:none}.calm .rvm{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){.rvm{overflow-x:auto}}
+@media(max-width:600px){.rvm .rvq{width:280px}}
+
 .lpai{margin-top:22px}
 .lpaib{display:flex;flex-wrap:wrap;gap:8px}
 .lpaix{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mute);font:600 13px var(--f);cursor:pointer;transition:color .2s,border-color .2s}
@@ -1319,18 +1335,19 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 
 <section class="sec" id="reviews" hidden><div class="wrap">
   <div class="center"><h2 data-i="rv_t">What students say</h2><p class="lead" id="rvAvg"></p></div>
-  <div class="rvgrid" id="rvGrid"></div>
-</div></section>
+</div>
+  <div class="rvm" id="rvGrid"></div>
+</section>
 
 <section class="sec" id="pricing"><div class="wrap center">
   <h2 class="rv" data-i="pr_t">Simple prices for students</h2>
   <p class="lead rv d1" data-i="pr_p">Start free. Go Pro when exams get close.</p>
-  <div class="tog rv d2"><button class="on" data-per="m" data-i="pr_m">Monthly</button><button data-per="y"><span data-i="pr_y">Yearly</span><em data-i="pr_save">Save 25%</em></button></div>
+  <div class="tog rv d2"><button class="on" data-per="m" data-i="pr_m">Monthly</button><button data-per="y"><span data-i="pr_y">Yearly</span><em data-i="pr_save">Save 33%</em></button></div>
   <div class="plans">
     <div class="plan rv"><h3 data-i="free">Free</h3><p class="mute" data-i="free_p">To try it out</p><div class="pr">$0</div>
       <ul><li><svg><use href="#i-check"/></svg><span data-i="f1">5 AI uses a day</span></li><li><svg><use href="#i-check"/></svg><span data-i="f2">Notes, flashcards and quizzes</span></li><li><svg><use href="#i-check"/></svg><span data-i="f3">Official exam practice</span></li><li><svg><use href="#i-check"/></svg><span data-i="f4">PDFs up to 10 pages</span></li></ul>
       <a class="btn gho w100" href="#signup" data-i="pr_cf">Start free</a></div>
-    <div class="plan pro rv d1"><span class="badge" data-i="pop">Most popular</span><h3 style="margin-top:10px">Pro</h3><p class="mute" data-i="pro_p">For exam season</p><div class="pr"><span id="proPrice">$4</span><small id="proPer" data-i="per_m"> / month</small></div><p class="trialn" data-i="pr_trial">Try it free for 7 days. No card needed.</p>
+    <div class="plan pro rv d1"><span class="badge" data-i="pop">Most popular</span><h3 style="margin-top:10px">Pro</h3><p class="mute" data-i="pro_p">For exam season</p><div class="pr"><span id="proPrice">$14.99</span><small id="proPer" data-i="per_m"> / month</small></div><p class="trialn" data-i="pr_trial">Try it free for 7 days. No card needed.</p>
       <ul><li><svg><use href="#i-check"/></svg><span data-i="p1">Unlimited study sets</span></li><li><svg><use href="#i-check"/></svg><span data-i="p2">Lesson podcasts</span></li><li><svg><use href="#i-check"/></svg><span data-i="p3">Unlimited questions to your notes</span></li><li><svg><use href="#i-check"/></svg><span data-i="p4">PDFs up to 100 pages</span></li><li><svg><use href="#i-check"/></svg><span data-i="p5">Pay with Whish or cash</span></li><li><svg><use href="#i-check"/></svg><span data-i="p6">Pay with Whish or cash</span></li></ul>
       <a class="btn pri w100" href="#signup" data-i="pr_cp">Go Pro</a></div>
   </div>
@@ -1515,7 +1532,7 @@ b7t:"Memorize mode",b7p:"Hide the key words or learn by first letters, for the p
 ex_t:"Made for the Lebanese official exams",ex_p:"Practise questions by subject, with a hint, the full step-by-step solution and an AI that explains it again in simpler words.",
 ex_b1:"Grade 9. Math, physics, chemistry, SVT and more.",ex_b2:"Grade 12. Every track, every main subject.",ex_cta:"Practise official exams",
 how_t:"Three steps to exam-ready",rv_t:"What students say",rv_avg:"{a} out of 5 from {n} student reviews",rv_avg1:"{a} out of 5 from 1 student review",rv_anon:"A Darresni student",h1t:"Add your lesson",h1p:"Upload, snap a photo, record or paste.",h2t:"Get your study set",h2p:"Notes, flashcards, quiz and podcast, ready in seconds.",h3t:"Practise until it sticks",h3p:"Quiz yourself, fix your mistakes, ask about anything.",
-pr_t:"Simple prices for students",pr_p:"Start free. Go Pro when exams get close.",pr_m:"Monthly",pr_y:"Yearly",pr_save:"Save 25%",free:"Free",free_p:"To try it out",
+pr_t:"Simple prices for students",pr_p:"Start free. Go Pro when exams get close.",pr_m:"Monthly",pr_y:"Yearly",pr_save:"Save 33%",free:"Free",free_p:"To try it out",
 f1:"5 AI uses a day",f2:"Notes, flashcards, quizzes, match and true or false",f3:"Solve questions, even from a photo",f4:"Brevet or Bac practice, planner, focus timer and grade or GPA calculator",pop:"Most popular",pro_p:"For exam season",per_m:" / month",per_y:" / year",
 p1:"Everything in Free, with 200 AI uses a day",p2:"Lesson podcasts with real voices",p3:"Practice tests, mock exams and answer grading",p4:"Mind maps, memorize mode, translation and insights",p5:"Up to 15 files per set and 100-page PDFs",p6:"Pay with Whish or cash",pr_trial:"Try it free for 7 days. No card needed.",pr_cf:"Start free",pr_cp:"Start 7-day free trial",pr_note:"Demo prices. Final prices may change.",
 faq_t:"Questions students ask",end_t:"Your next exam is closer than you think.",end_p:"Start with today's lesson. It takes a minute.",foot:"Made in Lebanon. Built by Yalla Website.",l_priv:"Privacy",l_terms:"Terms",l_pp:"Privacy Policy",agree1:"By creating an account you agree to the",agree2:"and",
@@ -1539,7 +1556,7 @@ b7t:"Mode mémorisation",b7p:"Cache les mots-clés ou apprends avec les premièr
 ex_t:"Conçu pour les examens officiels libanais",ex_p:"Entraîne-toi par matière, avec un indice, la correction complète étape par étape et une IA qui réexplique plus simplement.",
 ex_b1:"Classe de 3e (EB9). Maths, physique, chimie, SVT et plus.",ex_b2:"Terminale. Toutes les séries, toutes les matières principales.",ex_cta:"S'entraîner aux examens officiels",
 how_t:"Trois étapes pour être prêt",rv_t:"Ce que disent les élèves",rv_avg:"{a} sur 5 d'après {n} avis d'élèves",rv_avg1:"{a} sur 5 d'après 1 avis d'élève",rv_anon:"Un élève de Darresni",h1t:"Ajoute ton cours",h1p:"Importe, prends une photo, enregistre ou colle.",h2t:"Reçois ton kit de révision",h2p:"Fiches, flashcards, quiz et podcast, prêts en quelques secondes.",h3t:"Entraîne-toi jusqu'à retenir",h3p:"Teste-toi, corrige tes erreurs, pose tes questions.",
-pr_t:"Des prix simples pour les élèves",pr_p:"Commence gratuitement. Passe à Pro quand les examens approchent.",pr_m:"Mensuel",pr_y:"Annuel",pr_save:"−25 %",free:"Gratuit",free_p:"Pour essayer",
+pr_t:"Des prix simples pour les élèves",pr_p:"Commence gratuitement. Passe à Pro quand les examens approchent.",pr_m:"Mensuel",pr_y:"Annuel",pr_save:"−33 %",free:"Gratuit",free_p:"Pour essayer",
 f1:"5 utilisations de l'IA par jour",f2:"Fiches, flashcards, quiz, association et vrai ou faux",f3:"Résolution d'exercices, même en photo",f4:"Entraînement Brevet ou Bac, planning, minuteur et calcul de moyenne ou de GPA",pop:"Le plus choisi",pro_p:"Pour la période des examens",per_m:" / mois",per_y:" / an",
 p1:"Tout le gratuit, avec 200 utilisations de l'IA par jour",p2:"Podcasts des cours avec de vraies voix",p3:"Examens blancs, contrôles et correction de tes réponses",p4:"Cartes mentales, mémorisation, traduction et analyses",p5:"Jusqu'à 15 fichiers par kit et PDF de 100 pages",p6:"Paiement par Whish ou en espèces",pr_trial:"Essai gratuit de 7 jours, sans carte.",pr_cf:"Commencer gratuitement",pr_cp:"Essayer 7 jours gratuits",pr_note:"Prix de démonstration, susceptibles de changer.",
 faq_t:"Les questions des élèves",end_t:"Ton prochain examen est plus proche que tu ne le penses.",end_p:"Commence par le cours d'aujourd'hui. Ça prend une minute.",foot:"Fait au Liban. Réalisé par Yalla Website.",l_priv:"Confidentialité",l_terms:"Conditions d'utilisation",l_pp:"politique de confidentialité",agree1:"En créant un compte, tu acceptes les",agree2:"et la",
@@ -1563,7 +1580,7 @@ b7t:"وضع الحفظ",b7p:"خبّي الكلمات المهمة أو احفظ 
 ex_t:"مصمّم للامتحانات الرسمية اللبنانية",ex_p:"تمرّن على أسئلة حسب المادة، مع تلميح، حلّ كامل خطوة بخطوة، وذكاء اصطناعي بيعيد الشرح بكلمات أبسط.",
 ex_b1:"الصف التاسع. رياضيات، فيزياء، كيمياء، علوم وأكتر.",ex_b2:"الصف الثاني عشر. كل الفروع وكل المواد الأساسية.",ex_cta:"تمرّن على الامتحانات الرسمية",
 how_t:"ثلاث خطوات لتكون جاهز للامتحان",rv_t:"شو بيقولوا الطلاب",rv_avg:"{a} من ٥ حسب {n} تقييم من الطلاب",rv_avg1:"{a} من ٥ حسب تقييم واحد",rv_anon:"طالب من درّسني",h1t:"أضف درسك",h1p:"ارفع، صوّر، سجّل أو الصق.",h2t:"احصل على مجموعة الدراسة",h2p:"ملخّص، بطاقات، اختبار وبودكاست خلال ثوانٍ.",h3t:"تمرّن لحتى تحفظ",h3p:"اختبر حالك، صحّح أخطاءك، واسأل عن أي شي.",
-pr_t:"أسعار بسيطة للطلاب",pr_p:"ابدأ مجاناً. واشترك ببرو لما تقرّب الامتحانات.",pr_m:"شهري",pr_y:"سنوي",pr_save:"وفّر 25%",free:"مجاني",free_p:"لتجرّبه",
+pr_t:"أسعار بسيطة للطلاب",pr_p:"ابدأ مجاناً. واشترك ببرو لما تقرّب الامتحانات.",pr_m:"شهري",pr_y:"سنوي",pr_save:"وفّر 33%",free:"مجاني",free_p:"لتجرّبه",
 f1:"5 استخدامات ذكاء اصطناعي يومياً",f2:"ملخّصات وبطاقات واختبارات ولعبة توصيل وصح أو غلط",f3:"حلّ التمارين، حتى من صورة",f4:"تمارين البريفيه أو البكالوريا، مخطّط دراسة، مؤقّت تركيز، وحاسبة معدّل أو GPA",pop:"الأكثر طلباً",pro_p:"لموسم الامتحانات",per_m:" / شهرياً",per_y:" / سنوياً",
 p1:"كل شي بالمجاني، مع 200 استخدام يومياً",p2:"بودكاست للدروس بأصوات حقيقية",p3:"امتحانات تجريبية وتصحيح أجوبتك",p4:"خرائط ذهنية، حفظ، ترجمة وتحليلات",p5:"حتى 15 ملف بكل مجموعة وملفات PDF من 100 صفحة",p6:"ادفع عبر Whish أو نقداً",pr_trial:"جرّبه مجاناً 7 أيام، بلا بطاقة.",pr_cf:"ابدأ مجاناً",pr_cp:"جرّب 7 أيام مجاناً",pr_note:"أسعار تجريبية، وقد تتغيّر.",
 faq_t:"أسئلة بيسألها الطلاب",end_t:"امتحانك الجاي أقرب مما بتفكّر.",end_p:"ابدأ بدرس اليوم. بياخد دقيقة.",foot:"صُنع في لبنان. من تصميم Yalla Website.",l_priv:"الخصوصية",l_terms:"الشروط",l_pp:"سياسة الخصوصية",agree1:"لما تعمل حساب، إنت موافق على",agree2:"و",
@@ -1596,7 +1613,7 @@ $('#marq').innerHTML=[...SUBJ,...SUBJ].map(s=>`<span>${esc(s)}</span>`).join('')
 const bars=n=>Array.from({length:n},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s;height:${18+(i*53%72)}%"></i>`).join('');
 $('#mwave').innerHTML=bars(46);$('#bwave').innerHTML=bars(18);
 let per='m';
-function setPer(){$$('.tog button').forEach(b=>b.classList.toggle('on',b.dataset.per===per));$('#proPrice').textContent=per==='m'?'$4':'$36';$('#proPer').textContent=t(per==='m'?'per_m':'per_y')}
+function setPer(){$$('.tog button').forEach(b=>b.classList.toggle('on',b.dataset.per===per));$('#proPrice').textContent=per==='m'?'$14.99':'$119.99';$('#proPer').textContent=t(per==='m'?'per_m':'per_y')}
 $$('.tog button').forEach(b=>b.addEventListener('click',()=>{per=b.dataset.per;setPer()}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
@@ -2030,8 +2047,14 @@ async function loadReviews(){if(!BACKEND)return;try{await sbLoad();const {data,e
 function drawReviews(){const sec=$('#reviews');if(!sec)return;const R=REVS;if(!R||!R.items||!R.items.length){sec.hidden=true;return}sec.hidden=false;
   const avg=Number(R.avg||0).toLocaleString(lang==='ar'?'ar-LB':lang,{minimumFractionDigits:1,maximumFractionDigits:1});
   $('#rvAvg').textContent=(R.count==1?t('rv_avg1'):t('rv_avg')).replace('{a}',avg).replace('{n}',Number(R.count).toLocaleString(lang==='ar'?'ar-LB':lang));
-  $('#rvGrid').innerHTML=R.items.map(r=>{const nm=r.name==='A Darresni student'?t('rv_anon'):r.name;return `<figure class="rvq"><div class="st5" aria-label="${r.rating}/5">${'★'.repeat(r.rating)}<i>${'★'.repeat(5-r.rating)}</i></div>
-    <blockquote dir="auto">${esc(r.body)}</blockquote><figcaption><span class="av" aria-hidden="true">${esc((nm||'?').trim()[0]||'?')}</span><span><b dir="auto">${esc(nm)}</b>${r.grade?' · <bdi>'+esc(r.grade)+'</bdi>':''}</span></figcaption></figure>`}).join('')}
+  const card=r=>{const anon=r.name==='A Darresni student',nm=anon?t('rv_anon'):r.name,av=r.avatar_url&&/^https:\/\//.test(r.avatar_url)?`<img src="${esc(r.avatar_url)}" alt="" loading="lazy" onerror="this.replaceWith(this.dataset.l||'?')" data-l="${esc((nm||'?').trim()[0]||'?')}">`:esc((nm||'?').trim()[0]||'?');
+    const who=r.username?`<a class="rvu" href="#@${esc(r.username)}" ${r.linkable?'':'tabindex="-1" aria-disabled="true"'}>@${esc(r.username)}</a>`:'';
+    return `<figure class="rvq"><div class="st5" aria-label="${r.rating}/5">${'★'.repeat(r.rating)}<i>${'★'.repeat(5-r.rating)}</i></div>
+    <blockquote dir="auto">${esc(r.body)}</blockquote><figcaption><span class="av" aria-hidden="true">${av}</span><span class="rvn"><b dir="auto">${esc(nm)}</b><small>${r.grade?'<bdi>'+esc(r.grade)+'</bdi>':''}</small></span></figcaption>
+    ${who?`<footer class="rvf">${who}</footer>`:''}</figure>`};
+  /* the strip scrolls left to right forever: the cards are repeated so it can loop without a gap */
+  let items=R.items.slice();while(items.length<8)items=items.concat(R.items);
+  const row=items.map(card).join('');$('#rvGrid').innerHTML=`<div class="rvtrack" style="--n:${items.length}"><div class="rvset">${row}</div><div class="rvset" aria-hidden="true">${row.replace(/<a class="rvu"/g,'<a tabindex="-1" class="rvu"')}</div></div>`}
 const revAsk=()=>{if(!BACKEND)return '';const a=store.get('revAsk',null)||{};if(a.done||(a.later&&Date.now()<a.later))return '';const p=prog();if(p.xp<120||(p.stats.sets||0)<1)return '';
   return `<div class="rvask"><div><b>Is Darresni helping you study?</b><p>Tell other students in one or two sentences. It takes 30 seconds.</p></div><div class="lrow"><button class="btn gho sm" data-revno>Not now</button><button class="btn pri sm" data-revw>Write a review</button></div></div>`};
 async function reviewModal(){const u=store.get('user',null)||{};let mine=null;
@@ -2043,7 +2066,7 @@ async function reviewModal(){const u=store.get('user',null)||{};let mine=null;
    <p class="olab" style="margin-top:18px">How many stars?</p><div class="rstars" role="radiogroup" aria-label="Stars">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" data-rstar="${n}" aria-label="${n} star${n>1?'s':''}" aria-checked="${n===rating}">★</button>`).join('')}</div>
    <label class="field" style="margin-top:16px"><span>What do you like, or what should we improve?</span><textarea id="rvBody" rows="4" maxlength="500" dir="auto" placeholder="For example: the quizzes helped me revise physics for my Brevet.">${esc(mine?mine.body:'')}</textarea></label>
    <p class="small mute" id="rvCount" style="text-align:end;margin-top:-6px"></p>
-   <label class="tgl" style="margin-top:4px"><input type="checkbox" id="rvShow" ${showName?'checked':''}><span><b>Show my first name${u.grade?(LVL().level==='uni'?' and year':' and grade'):''}</b><small>${esc(((u.name||'').split(' ')[0])||'Your first name')}${u.grade?' · '+esc(reviewTag(u)):''}. Untick to appear as "A Darresni student".</small></span></label>
+   <label class="tgl" style="margin-top:4px"><input type="checkbox" id="rvShow" ${showName?'checked':''}><span><b>Show my first name, photo and @username${u.grade?(LVL().level==='uni'?' and year':' and grade'):''}</b><small>${esc(((u.name||'').split(' ')[0])||'Your first name')}${u.grade?' · '+esc(reviewTag(u)):''}. Untick to appear as "A Darresni student".</small></span></label>
    <p class="msg" id="rvMsg" role="status"></p>
    <div class="lrow" style="justify-content:flex-end;margin-top:6px"><button class="btn gho" data-close>Cancel</button><button class="btn pri" id="rvGo">${mine?'Update review':'Send review'}</button></div>
   </div></div>`;
@@ -2157,7 +2180,7 @@ function genDone(set){const P=pathOf(set),d=set.data,nc=P.filter(x=>x.kind==='ch
   const b=$('[data-gstart]');if(b)setTimeout(()=>b.focus(),60);
   modalRoot.querySelector('.gdone').addEventListener('click',e=>{if(e.target.closest('[data-gstart]')){closeModal();openSet(set,'learn')}if(e.target.closest('[data-gnotes]')){closeModal();openSet(set,'notes')}})}
 function limitModal(){modalRoot.innerHTML=`<div class="modal" id="lm"><div class="mbox center"><img src="mark.png" alt="" style="width:84px;border-radius:22px"><h2 style="margin-top:14px">You've used today's 5 free AI uses</h2>
-  <p class="mute" style="margin:10px auto 20px;max-width:30em">Pro gives you unlimited study sets, podcasts and questions for $4 a month, paid with Whish or cash. Your study sets still work.</p>
+  <p class="mute" style="margin:10px auto 20px;max-width:30em">Pro gives you unlimited study sets, podcasts and questions for $14.99 a month, paid with Whish or cash. Your study sets still work.</p>
   <div class="lrow" style="justify-content:center"><button class="btn pri" data-up>See Pro</button>${BACKEND?'':'<button class="btn gho" data-reset>Reset demo counter</button>'}</div></div></div>`;
   $('#lm').addEventListener('click',e=>{if(e.target.id==='lm')closeModal();if(e.target.closest('[data-up]')){closeModal();go('up')}if(e.target.closest('[data-reset]')){store.del('use');renderUsage();closeModal();toast('Counter reset.')}})}
 
@@ -3462,8 +3485,8 @@ function drawOnb(anim){const el=$('#onb'),d=ob.d,uni=d.level==='uni',u=store.get
   if(ob.i===6){const P=[['Every study tool','podcasts with real voices, practice tests, mock exams, mind maps'],['200 AI uses a day','instead of 5, for all your subjects'],[uni?'University tools':'Grade my answer',uni?'paper explainer, plus everything in Free':'feedback out of 20, like a teacher'],['Bigger uploads','up to 15 files per lesson and 100-page PDFs']];
     body=`<div class="center opw"><div class="opwm"><img src="mark.png" alt=""><span>${ico('star')}</span></div><h1>Learn without limits</h1>
      <ul class="opwl">${P.map((x,k)=>`<li style="--i:${k}"><span>${ico('check')}</span><div><b>${x[0]}</b> · ${x[1]}</div></li>`).join('')}</ul>
-     <div class="opwp"><button class="opc${ob.plan==='y'?' on':''}" data-ob="plan" data-p="y"><em>Save 25%</em><small>Yearly</small><b>$3<span> / month</span></b><small>$36 a year</small></button>
-      <button class="opc${ob.plan==='m'?' on':''}" data-ob="plan" data-p="m"><small>Monthly</small><b>$4<span> / month</span></b><small>billed monthly</small></button></div>
+     <div class="opwp"><button class="opc${ob.plan==='y'?' on':''}" data-ob="plan" data-p="y"><em>Save 33%</em><small>Yearly</small><b>$10<span> / month</span></b><small>$119.99 a year</small></button>
+      <button class="opc${ob.plan==='m'?' on':''}" data-ob="plan" data-p="m"><small>Monthly</small><b>$14.99<span> / month</span></b><small>billed monthly</small></button></div>
      <button class="btn pri lg opgo" data-ob="trial">${ico('star')}Start my 7-day free trial</button>
      <p class="small mute" style="margin-top:10px">Free for 7 days, no card needed. You only pay, with Whish or cash, if you decide to keep Pro.</p>
      <button class="lnk opfree" data-ob="free">Continue with the free plan →</button></div>`}
