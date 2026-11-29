@@ -1074,6 +1074,17 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 .nbub button{display:inline-flex;align-items:center;gap:6px;min-width:34px;height:34px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 14px var(--f);cursor:pointer}.nbub button:hover{background:var(--hov)}.nbub svg{width:16px;height:16px;color:var(--p2)}
 .nbub>span{width:1px;height:20px;background:var(--line2);margin:0 2px}
 .fpop .on{background:var(--hov)}
+.lpai{margin-top:22px}
+.lpaib{display:flex;flex-wrap:wrap;gap:8px}
+.lpaix{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mute);font:600 13px var(--f);cursor:pointer;transition:color .2s,border-color .2s}
+.lpaix:hover,.lpaix[aria-expanded=true]{color:var(--ink);border-color:var(--p)}.lpaix svg{width:15px;height:15px;color:var(--p2)}
+.lpaif{display:flex;gap:8px;align-items:center;margin-top:12px;padding:6px 6px 6px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card)}
+.lpaif:focus-within{border-color:var(--p)}.lpaif input{flex:1;border:0;background:none;box-shadow:none!important;padding:6px 0;font:15px var(--f);color:var(--ink);outline:0;min-height:0}
+.lpaio{margin-top:12px;padding:12px 16px;border-radius:14px;border-inline-start:3px solid #38bdf8;background:rgba(56,189,248,.08);font-size:16px;line-height:1.6;text-align:start;animation:vin .3s}
+.lpaio b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#38bdf8;margin-bottom:4px}
+.lpq.center .lpai{display:none}
+.lpaio.q b{text-transform:none;letter-spacing:0;font-size:14px}
+
 .genb::before,.genb::after{display:none}
 .csug{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0 0 14px}.csug button{min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--ink);font:500 14px var(--f);cursor:pointer;text-align:start}.csug button:hover{border-color:var(--p)}
 .chello{margin:0;padding:6px 2px 10px}.chello img{width:52px;margin-bottom:6px}.chello h3{font-size:21px}.chello p{margin:4px auto 14px;font-size:14px}
@@ -2543,6 +2554,11 @@ function drawLP(anim){const el=$('#lp'),L=LP,pg=L.part.pages[L.k],n=L.part.pages
     foot=a?`<div class="lpfb ${a.ok?'ok':'no'}"><span class="lpfi">${ico(a.ok?'check':'x')}</span><div><b>${a.ok?['Nice!','Correct!','You got it!','Exactly!'][L.k%4]:'Not this time'}</b><span dir="auto">${a.ok?esc(pg.why||''):'Answer: '+esc(pg.options[pg.answer])+(pg.why?' · '+esc(pg.why):'')}</span></div>${cont()}</div>`:'<p class="lphint">Pick an answer · press 1 to 4</p>'}
   if(pg.t==='type'){const a=L.ans;body=`<div class="lpq"><small class="lpk">Type the answer</small><h2 dir="auto">${esc(pg.q)}</h2><form class="lptype" id="lpTF"><input id="lpTI" dir="auto" autocomplete="off" placeholder="Your answer" ${a?'disabled':''} value="${a?esc(a.val):''}"><button class="btn pri" ${a?'disabled':''}>Check</button></form></div>`;
     foot=a?`<div class="lpfb ${a.ok?'ok':'no'}"><span class="lpfi">${ico(a.ok?'check':'x')}</span><div><b>${a.ok?'Correct!':'Not this time'}</b><span dir="auto">${a.ok?'':'Answer: '+esc(pg.answer)}</span></div>${cont()}</div>`:''}
+  const teach=['read','formula','tip'].includes(pg.t),answered=(pg.t==='mcq'||pg.t==='type')&&L.ans;
+  if(teach||answered){const A=(L.ai||{})[L.k]||{};
+    body+=`<div class="lpai"><div class="lpaib">${answered?`<button type="button" class="lpaix" data-lpai="why">${ico('bolt')}Explain the answer</button>`:`<button type="button" class="lpaix" data-lpai="simpler">${ico('bolt')}Explain simpler</button><button type="button" class="lpaix" data-lpai="example">${ico('star')}Give me an example</button>`}<button type="button" class="lpaix" data-lpai="ask" aria-expanded="${!!A.asking}">${ico('chat')}Ask AI</button></div>
+     ${A.asking?`<form class="lpaif" id="lpAF"><input id="lpAI" dir="auto" autocomplete="off" placeholder="Ask anything about this…" aria-label="Your question"><button class="dsend" aria-label="Ask">${ico('send')}</button></form>`:''}
+     <div id="lpAO">${(A.out||[]).map(o=>`<div class="lpaio${o.k==='ask'?' q':''}" dir="auto"><b>${esc(o.l)}</b><span>${esc(o.t)}</span></div>`).join('')}</div></div>`}
   if(pg.t==='score'){const ok=L.right>=L.part.pass,pct=L.total?Math.round(L.right/L.total*100):0,C2=2*Math.PI*52;
     body=`<div class="lpq center"><svg class="ring" width="150" height="150" viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" style="stroke:rgba(var(--wrgb),.08)" stroke-width="12"/><circle id="lpRing" cx="70" cy="70" r="52" fill="none" stroke="${ok?'#4ade80':'#ffd166'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2}" transform="rotate(-90 70 70)" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)"/><text x="70" y="80" text-anchor="middle" style="fill:var(--ink)" font-size="30" font-weight="800" font-family="Outfit">${L.right}/${L.total}</text></svg>
      <h2 style="margin-top:14px">${ok?(L.part.kind==='final'?'Lesson mastered!':'Checkpoint passed!'):'Almost there'}</h2><p class="mute">${ok?`${pct}% correct. ${L.part.kind==='final'?'You finished the whole lesson.':'The next part is unlocked.'}`:`You need ${L.part.pass} correct to pass. Review the parts before it, then try again.`}</p></div>`;
@@ -2552,8 +2568,23 @@ function drawLP(anim){const el=$('#lp'),L=LP,pg=L.part.pages[L.k],n=L.part.pages
    <div class="lpbar"><i style="width:${(L.k)/n*100}%"></i></div>
    <div class="lpbody"><div class="lpg${anim?' anim':''}" ${pg.t==='start'?'data-lpn':''}>${body}</div></div><div class="lpfoot">${foot}</div>`;
   requestAnimationFrame(()=>{const b=el.querySelector('.lpbar i');if(b)b.style.width=((L.k+1)/n*100)+'%'});
+  const af=$('#lpAF');if(af){const i=$('#lpAI');setTimeout(()=>i.focus(),40);af.addEventListener('submit',ev=>{ev.preventDefault();const q=i.value.trim();if(q){i.value='';lpAsk('ask',q)}})}
   const tf=$('#lpTF');if(tf){const i=$('#lpTI');if(!L.ans)setTimeout(()=>i.focus(),50);tf.addEventListener('submit',ev=>{ev.preventDefault();if(L.ans)return;const v=norm(i.value),a=norm(pg.answer);if(!v)return;const ok=v===a||(v.length>=3&&(a.includes(v)||v.includes(a)));answerLP(ok,{val:i.value})})}
   else{const c=el.querySelector('.lpc');if(c)setTimeout(()=>c.focus({preventScroll:true}),60)}}
+/* AI help inside a lesson page: explain simpler, an example, why the answer is right, or any question */
+async function lpAsk(kind,q){const L=LP;if(!L)return;const k=L.k,pg=L.part.pages[k];L.ai=L.ai||{};const A=L.ai[k]=L.ai[k]||{};A.out=A.out||[];
+  const LBL={simpler:'Explained simply',example:'Example',why:'Why this is the answer',ask:q}[kind];
+  if(kind!=='ask'&&A.out.some(o=>o.k===kind)){toast('Already explained below.');return}
+  const ctx=pg.t==='mcq'?`Question: ${pg.q}\nOptions: ${pg.options.join(' | ')}\nCorrect answer: ${pg.options[pg.answer]}${pg.why?'\nReason: '+pg.why:''}${L.ans&&!L.ans.ok?'\nThe student picked: '+pg.options[L.ans.pick]:''}`
+   :pg.t==='type'?`Question: ${pg.q}\nCorrect answer: ${pg.answer}${L.ans&&!L.ans.ok?'\nThe student wrote: '+L.ans.val:''}`
+   :`${pg.h?'Section: '+pg.h+'\n':''}${pg.t==='formula'?'Formula: ':pg.t==='tip'?'Exam tip: ':''}${plain(pg.body||'')}`;
+  const Q={simpler:'Explain this again much more simply, like to a 12-year-old, with one everyday comparison. 2 to 4 short sentences.',example:'Give one clear, concrete worked example of this. Keep it short.',why:'Explain step by step why the correct answer is right'+(L.ans&&!L.ans.ok?' and why the student\'s answer is wrong':'')+'. 2 to 4 short sentences.',ask:'Answer the student\'s question about this: "'+(q||'')+'". Be brief.'}[kind];
+  const box=$('#lpAO');if(!box)return;const el=document.createElement('div');el.className='lpaio'+(kind==='ask'?' q':'');el.dir='auto';el.innerHTML=`<b>${esc(LBL)}</b><span>${thinkingHTML()}</span>`;box.appendChild(el);el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const sp=el.querySelector('span'),save=t0=>{A.out.push({k:kind,l:LBL,t:t0})};
+  if(!ai){sp.textContent='Live AI is off in this preview. With AI on, Darresni answers here.';return}if(!spend()){el.remove();return}
+  try{const r=await ai(`You are Darresni, a patient tutor for ${WHO()}. The lesson is "${cur.title}", written in ${cur.lang}. ${Q} Answer in ${cur.lang} unless the student wrote in another language. Plain text, no markdown.\n\n${ctx}`,{modelTier:'quick',onText:({text})=>{if(LP===L&&L.k===k)streamTo(sp,plain(text))}});
+    const t0=plain(r.text).trim();save(t0);if(LP===L&&L.k===k)doneTo(sp,t0)}
+  catch(e){doneTo(sp,aiErr(e))}}
 function xpPop(n){const x=$('#lpXp');if(!x)return;const b=x.querySelector('b');if(b)b.textContent=prog().xp;x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');
   const f=document.createElement('span');f.className='xpf';f.textContent='+'+n;x.appendChild(f);setTimeout(()=>f.remove(),900)}
 function answerLP(ok,extra){const L=LP,pg=L.part.pages[L.k];L.ans={ok,...extra};L.total++;logEv('quiz',ok);
@@ -2576,6 +2607,7 @@ function lpClick(e){if(!LP)return;const L=LP;
   const tb=e.target.closest('[data-lptab]');if(tb){const t=tb.dataset.lptab;closeLP();tab=t;renderTab();return}
   if(e.target.closest('[data-lpr]')){openPart(L.i,L.testOut);return}
   const a=e.target.closest('[data-lpa]');if(a){const pg=L.part.pages[L.k];cur.course[pg.key]=pg.opts[+a.dataset.lpa];saveLib();$$('#lp .lpopt').forEach(x=>x.classList.toggle('sel',x===a));L.tm=setTimeout(nextLP,260);return}
+  const ax=e.target.closest('[data-lpai]');if(ax){const k=ax.dataset.lpai;if(k==='ask'){L.ai=L.ai||{};const A=L.ai[L.k]=L.ai[L.k]||{};A.asking=!A.asking;drawLP(false);return}lpAsk(k);return}
   const m=e.target.closest('[data-lpm]');if(m&&!L.ans){const pg=L.part.pages[L.k],j=+m.dataset.lpm;answerLP(j===pg.answer,{pick:j});return}
   if(e.target.closest('[data-lpn]'))nextLP()}
 document.addEventListener('keydown',e=>{if(!LP||$('#lp').hidden)return;if(e.key==='Escape'){closeLP();return}if(e.target.matches('input,textarea'))return;
