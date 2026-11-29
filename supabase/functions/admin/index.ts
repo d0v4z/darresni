@@ -135,6 +135,13 @@ Deno.serve(async (req) => {
         if (error) return json({ error: /unique|duplicate/i.test(error.message) ? "That username is taken." : error.message }, 400);
         await log("set_username", id, { username: u }); return json({ ok: true });
       }
+      case "set_role": {
+        const r = body.role == null || body.role === "" ? null : String(body.role);
+        if (r !== null && !["admin", "developer", "founder", "cofounder"].includes(r)) return json({ error: "Unknown role." }, 400);
+        const { error } = await db.from("profiles").update({ role: r }).eq("id", need());
+        if (error) throw error;
+        await log("set_role", id, { role: r }); return json({ ok: true });
+      }
       case "blog_list": { const { data, error } = await db.from("blog_posts").select("*").order("created_at", { ascending: false }); if (error) throw error; return json(data); }
       case "blog_save": {
         const p = body.post ?? {};

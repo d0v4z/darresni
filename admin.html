@@ -35,6 +35,8 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#d3d3ee;
 .rvl{display:grid;gap:12px;margin-top:16px}.rvc{margin-top:0}.rvh{display:flex;justify-content:space-between;align-items:center;gap:10px}.rvb{margin:10px 0 6px;font-size:16px;line-height:1.6;white-space:pre-wrap}.rva{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .t-pro{background:rgba(255,209,102,.15);color:var(--hi)}.t-free{background:rgba(255,255,255,.07);color:var(--mute)}.t-off{background:rgba(251,113,133,.15);color:#ffc2cc}.t-on{background:rgba(74,222,128,.14);color:var(--ok)}
+.t-role{background:linear-gradient(135deg,rgba(125,93,243,.35),rgba(169,147,255,.18));color:#e4dcff;margin-inline-start:6px;vertical-align:1px}.t-role.r-founder,.t-role.r-cofounder{background:linear-gradient(135deg,rgba(255,209,102,.3),rgba(255,160,90,.18));color:#ffe3a3}.t-role.r-developer{background:rgba(56,189,248,.18);color:#bae6fd}
+.roles .btn{min-width:0}
 /* login */
 .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,rgba(125,93,243,.3),transparent 55%)}
 .lbox{width:min(400px,100%);background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:30px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
@@ -138,6 +140,8 @@ const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'shor
 const ago=d=>{if(!d)return 'never';const s=(Date.now()-new Date(d))/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<86400*30)return Math.floor(s/86400)+' days ago';return day(d)};
 const isPro=u=>u.plan==='pro'&&(!u.pro_until||new Date(u.pro_until)>new Date());
 const onTrial=u=>isPro(u)&&u.trial_used&&u.trial_ends_at&&u.pro_until&&Math.abs(new Date(u.trial_ends_at)-new Date(u.pro_until))<60000;
+const ROLES={admin:'Admin',developer:'Developer',founder:'Founder',cofounder:'Co-Founder'};
+const roleTag=r=>r&&ROLES[r]?`<span class="tag t-role r-${r}">${ROLES[r]}</span>`:'';
 const GR={g9:'Grade 9',g12:'Grade 12',g1011:'Grade 10–11',g78:'Grade 7–8',uni:'University'};
 async function api(action,extra){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:PW,action,...(extra||{})})});
   const d=await r.json().catch(()=>({}));if(r.status===401){logout('Your session ended. Enter the password again.');throw new Error('auth')}
@@ -170,11 +174,11 @@ async function vDash(){const [s,u]=await Promise.all([api('stats'),api('users')]
 
 /* students */
 async function vUsers(){USERS=await api('users');drawUsers()}
-function drawUsers(){const q=uq.toLowerCase(),L=USERS.filter(u=>(!q||(u.email+' '+(u.name||'')).toLowerCase().includes(q))&&(uf==='all'||(uf==='pro'&&isPro(u)&&!onTrial(u))||(uf==='trial'&&onTrial(u))||(uf==='free'&&!isPro(u))||(uf==='uni'&&(u.level==='uni'||u.grade==='uni'))||(uf==='off'&&u.disabled)));
+function drawUsers(){const q=uq.toLowerCase(),L=USERS.filter(u=>(!q||(u.email+' '+(u.name||'')).toLowerCase().includes(q))&&(uf==='all'||(uf==='pro'&&isPro(u)&&!onTrial(u))||(uf==='trial'&&onTrial(u))||(uf==='free'&&!isPro(u))||(uf==='uni'&&(u.level==='uni'||u.grade==='uni'))||(uf==='staff'&&u.role)||(uf==='off'&&u.disabled)));
   $('#main').innerHTML=`<div class="top"><div><h1>Students</h1><p class="mute">${USERS.length} account${USERS.length===1?'':'s'}. Tap Manage to change a student.</p></div><button class="btn gho sm" data-csv>Copy as CSV</button></div>
-  <div class="tools"><input id="uq" placeholder="Search by name or email" value="${esc(uq)}" aria-label="Search students"><div class="chips">${[['all','All'],['pro','Pro'],['trial','On trial'],['free','Free'],['uni','University'],['off','Disabled']].map(c=>`<button class="chip${uf===c[0]?' on':''}" data-uf="${c[0]}">${c[1]}</button>`).join('')}</div></div>
+  <div class="tools"><input id="uq" placeholder="Search by name or email" value="${esc(uq)}" aria-label="Search students"><div class="chips">${[['all','All'],['pro','Pro'],['trial','On trial'],['free','Free'],['uni','University'],['staff','Staff'],['off','Disabled']].map(c=>`<button class="chip${uf===c[0]?' on':''}" data-uf="${c[0]}">${c[1]}</button>`).join('')}</div></div>
   ${L.length?`<div class="box scroll" style="padding:6px 14px;margin-top:0"><table class="tbl"><thead><tr><th>Student</th><th>Level</th><th>Joined</th><th>Last active</th><th>Plan</th><th class="num">AI today</th><th class="num">Sets</th><th class="num">XP</th><th></th></tr></thead><tbody>
-  ${L.map(u=>`<tr><td class="who"><b>${esc(u.name||'No name')}</b><span>${esc(u.email)}</span></td><td data-l="Level">${esc(u.level==='uni'||u.grade==='uni'?'University'+(u.uni&&u.uni!=='Other'?' · '+u.uni:''):GR[u.grade]||'–')}</td><td data-l="Joined">${day(u.created_at)}</td><td data-l="Active">${ago(u.last_active||u.last_sign_in_at)}</td>
+  ${L.map(u=>`<tr><td class="who"><b>${esc(u.name||'No name')} ${roleTag(u.role)}</b><span>${esc(u.email)}</span></td><td data-l="Level">${esc(u.level==='uni'||u.grade==='uni'?'University'+(u.uni&&u.uni!=='Other'?' · '+u.uni:''):GR[u.grade]||'–')}</td><td data-l="Joined">${day(u.created_at)}</td><td data-l="Active">${ago(u.last_active||u.last_sign_in_at)}</td>
    <td>${u.disabled?'<span class="tag t-off">Disabled</span>':onTrial(u)?`<span class="tag t-pro">Trial · ends ${day(u.pro_until)}</span>`:isPro(u)?`<span class="tag t-pro">Pro${u.pro_until?' · until '+day(u.pro_until):''}</span>`:`<span class="tag t-free">Free${u.trial_used?' · trial used':''}</span>`}</td>
    <td class="num" data-l="AI today">${u.ai_today}</td><td class="num" data-l="Sets">${u.sets||0}</td><td class="num" data-l="XP">${u.xp||0}</td><td class="act"><button class="btn gho sm" data-manage="${esc(u.id)}">Manage</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No students match.</div>'}`;
   const i=$('#uq');i.addEventListener('input',()=>{uq=i.value;const pos=i.selectionStart;drawUsers();const j=$('#uq');j.focus();j.setSelectionRange(pos,pos)})}
@@ -188,7 +192,7 @@ async function manage(id){const u=USERS.find(x=>x.id===id)||{id};$('#layer').inn
   let d;try{d=await api('user',{id})}catch(err){if(err.message!=='auth')$('.drawer').innerHTML=`<div class="empty">${esc(err.message)}</div>`;return}
   const p=d.profile||{},a=d.auth||{},info=d.info||{},prog=d.prog||{},pro=p.plan==='pro'&&(!p.pro_until||new Date(p.pro_until)>new Date());
   $('.drawer').innerHTML=`<div class="dh"><div><h2>${esc(p.name||info.name||'No name')}</h2><p class="mute small" style="overflow-wrap:anywhere">${esc(a.email)}</p>
-    <div class="row" style="margin-top:8px">${p.disabled?'<span class="tag t-off">Disabled</span>':'<span class="tag t-on">Active</span>'}${pro?`<span class="tag t-pro">Pro${p.pro_until?' until '+day(p.pro_until):' · lifetime'}</span>`:'<span class="tag t-free">Free</span>'}</div></div><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="row" style="margin-top:8px">${roleTag(u.role)}${p.disabled?'<span class="tag t-off">Disabled</span>':'<span class="tag t-on">Active</span>'}${pro?`<span class="tag t-pro">Pro${p.pro_until?' until '+day(p.pro_until):' · lifetime'}</span>`:'<span class="tag t-free">Free</span>'}</div></div><button class="x" data-close aria-label="Close">×</button></div>
   <div class="kv"><span>Joined</span><b>${day(a.created_at)}</b><span>Last sign-in</span><b>${ago(a.last_sign_in_at)}</b><span>Grade</span><b>${esc(GR[info.grade]||'–')}${info.track?' · '+esc(info.track):''}</b>
    <span>Subjects</span><b>${esc((info.subjects||[]).join(', ')||'–')}</b><span>Daily goal</span><b>${info.mins?info.mins+' min':'–'}</b><span>XP</span><b>${prog.xp||0} · streak ${prog.streak||0}</b>
    <span>AI uses</span><b>${u.ai_today??0} today · ${u.ai_total??0} total</b><span>Answers logged</span><b>${d.answers||0}</b><span>Mistakes saved</span><b>${d.mistakes||0}</b></div>
@@ -197,6 +201,8 @@ async function manage(id){const u=USERS.find(x=>x.id===id)||{id};$('#layer').inn
    <div class="row"><button class="btn good sm" data-act="pro" data-m="1">Give Pro · 1 month</button><button class="btn good sm" data-act="pro" data-m="3">3 months</button><button class="btn good sm" data-act="pro" data-m="12">1 year</button><button class="btn good sm" data-act="pro" data-m="0">Lifetime</button>${pro?'<button class="btn bad sm" data-act="free">Remove Pro</button>':''}</div></div>
   <div class="sec"><h3>AI limit</h3><div class="row"><button class="btn gho sm" data-act="reset">Reset today's AI uses</button></div>
    ${(d.usage||[]).length?`<p class="mute small" style="margin-top:10px">Last days: ${d.usage.map(x=>esc(new Date(x.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+': '+x.n).join(' · ')}</p>`:''}</div>
+  <div class="sec"><h3>Role</h3><p class="mute small" style="margin-bottom:10px">Staff get a badge on their profile and can write posts on the blog with the Post button. Admins and Founders can also edit and delete anyone's posts.</p>
+   <div class="row roles">${[['','No role'],...Object.entries(ROLES)].map(([k,v])=>`<button class="btn ${(u.role||'')===k?'pri':'gho'} sm" data-act="role" data-role="${k}" aria-pressed="${(u.role||'')===k}">${v}</button>`).join('')}</div></div>
   <div class="sec"><h3>Name</h3><div class="row"><input id="nName" value="${esc(p.name||'')}" aria-label="Student name"><button class="btn gho sm" data-act="rename">Save name</button></div></div>
   <div class="sec"><h3>Profile</h3><div class="row" style="align-items:center">${u.avatar_url?`<img src="${esc(u.avatar_url)}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover">`:''}<div><b>@${esc(u.username||'no username')}</b><p class="mute small" style="margin:2px 0 0">${u.public_profile?'Public profile':'Private profile'}${u.bio?' · “'+esc(u.bio)+'”':''}</p></div></div>
    <div class="row" style="margin-top:10px"><input id="nUser" value="${esc(u.username||'')}" aria-label="Username" placeholder="username"><button class="btn gho sm" data-act="uname">Save username</button></div>
@@ -213,6 +219,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('[data-close]'))
   if(act==='reset'){call=['reset_usage',{id}];msg="Today's AI uses reset."}
   if(act==='rename'){call=['rename',{id,name:$('#nName').value.trim()}];msg='Name saved.'}
   if(act==='uname'){call=['set_username',{id,username:$('#nUser').value.trim()}];msg='Username saved.'}
+  if(act==='role'){const r=b.dataset.role;call=['set_role',{id,role:r||null}];msg=r?'Role set to '+ROLES[r]+'.':'Role removed.'}
   if(act==='clearprof'){call=['clear_profile',{id}];msg='Photo and bio removed.'}
   if(act==='pw'){const v=$('#nPw').value;if(v.length<6){toast('The password needs at least 6 characters.');return}call=['set_password',{id,newPassword:v}];msg='New password set.'}
   if(act==='disable'){call=['disable',{id}];msg='Account disabled.'}
@@ -243,7 +250,7 @@ async function vSettings(){const r=await api('settings');SETTINGS=r.data||{};con
     try{await api('change_admin_password',{newPassword:a});PW=a;ss.set(a);$('#nAdm').value='';$('#nAdm2').value='';toast('Admin password changed.')}catch(err){if(err.message!=='auth')toast(err.message)}})}
 
 /* log */
-const ACT={blog_save:'Saved a blog post',blog_delete:'Deleted a blog post',clear_profile:'Cleared a profile photo and bio',set_username:'Changed a username',review_approved:'Approved a review',review_hidden:'Hid a review',review_pending:'Put a review back to waiting',review_delete:'Deleted a review',login:'Admin logged in',grant_pro:'Gave Pro',revoke_pro:'Removed Pro',reset_usage:'Reset AI uses',disable:'Disabled account',enable:'Enabled account',set_password:'Set a new password',rename:'Renamed student',delete_user:'Deleted account',save_settings:'Saved settings',change_admin_password:'Changed admin password'};
+const ACT={set_role:'Changed a role',blog_save:'Saved a blog post',blog_delete:'Deleted a blog post',clear_profile:'Cleared a profile photo and bio',set_username:'Changed a username',review_approved:'Approved a review',review_hidden:'Hid a review',review_pending:'Put a review back to waiting',review_delete:'Deleted a review',login:'Admin logged in',grant_pro:'Gave Pro',revoke_pro:'Removed Pro',reset_usage:'Reset AI uses',disable:'Disabled account',enable:'Enabled account',set_password:'Set a new password',rename:'Renamed student',delete_user:'Deleted account',save_settings:'Saved settings',change_admin_password:'Changed admin password'};
 let REV=[],rf='pending';
 const stars=n=>'<span class="stars" aria-label="'+n+' out of 5">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></span>';
 async function vReviews(){const [R,U]=await Promise.all([api('reviews'),USERS.length?Promise.resolve(USERS):api('users')]);REV=R;USERS=U;drawReviews()}

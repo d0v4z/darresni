@@ -1,0 +1,2 @@
+:root[data-theme=light]{color-scheme:light;--hit:#9a5700;--bg:#f6f4fc;--card:#ffffff;--line:rgba(30,24,80,.1);--line2:rgba(30,24,80,.17);--ink:#17152e;--mute:#5d5b7d;--p:#6d4ef0;--p2:#5b3fd9}
+:where([data-theme=light]) .pri,:where([data-theme=light]) .btn.pri{color:#fff}
