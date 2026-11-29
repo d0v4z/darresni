@@ -1147,6 +1147,19 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 .skl{display:flex;flex-direction:column;gap:10px;margin-top:14px}.skt.w{height:64px}
 .sks{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:4vh}
 .rvtrack.still{animation:none}
+.skon{position:relative}.skon>:not(.skov){visibility:hidden}
+.skov{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;animation:skovIn .15s ease}
+@keyframes skovIn{from{opacity:0}to{opacity:1}}
+.skin>*{animation:skinUp .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes skinUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.skg.sk3{grid-template-columns:repeat(3,minmax(0,1fr))}.skt.t{height:150px}.skt.n{height:44px;border-radius:12px}.skt.q{height:58px;border-radius:16px}
+.sksg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;margin-top:20px}
+@media(max-width:760px){.skg.sk3{grid-template-columns:minmax(0,1fr)}.sksg{grid-template-columns:minmax(0,1fr)}.sksg .skl{flex-direction:row;overflow:hidden}.sksg .skt.n{width:110px;flex:none}}
+/* custom scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(var(--prgb),.42) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(var(--prgb),.38);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(var(--prgb),.65)}::-webkit-scrollbar-button{display:none;width:0;height:0}
 .cacts button{text-align:start;align-items:flex-start}.csug button{color:var(--ink)}
 @media(max-width:700px){.skg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ===== resize handles ===== */
@@ -1513,7 +1526,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
     <button class="nv" data-tools><svg><use href="#i-grid"/></svg><span>Tools</span><svg class="nvend"><use href="#i-arrow"/></svg></button>
     <h5 data-i="s_rec">Recent</h5><div class="recent" id="recent"></div>
     <div class="sfoot">
-      <div class="usage"><div class="planl" id="planL"></div><b id="useN">5</b> <span data-i="left">of 5 AI uses left today</span><div class="meter"><i id="useBar"></i></div><button class="btn pri sm w100" data-v="up" data-upg data-i="s_up">Upgrade to Pro</button></div>
+      <div class="usage"><div class="planl" id="planL"></div><b id="useN">5</b> <span id="useL">of 5 AI uses left today</span><div class="meter"><i id="useBar"></i></div><button class="btn pri sm w100" data-v="up" data-upg data-i="s_up">Upgrade to Pro</button></div>
       <div class="sidersz" id="sideRsz" role="separator" aria-orientation="vertical" aria-label="Drag to resize the sidebar" title="Drag to resize, double-click to reset"></div>
       <div class="slinks"><a href="#welcome">Homepage</a><a href="blog.html">Blog</a><a href="legal.html">Privacy and terms</a></div>
     </div>
@@ -1674,7 +1687,7 @@ ai_on:"الذكاء الاصطناعي شغّال",ai_off:"وضع تجريبي",
 faq:[["هل درّسني مجاني؟","نعم. الخطة المجانية بتعطيك 5 استخدامات يومياً وكل أدوات الدراسة. برو بيشيل الحدود."],["هل بيتبع المنهج اللبناني؟","نعم. قسم الامتحانات الرسمية مبني على البريفيه والبكالوريا، ومجموعات الدراسة مصنوعة من دروسك، فبتطابق اللي بيعطيك ياه الأستاذ."],["شو اللغات المتوفّرة؟","الإنكليزية والفرنسية والعربية. اعمل ملخّصك بلغة وترجمه للغة تانية بكبسة."],["كيف بدفع لبرو؟","عبر Whish أو نقداً. ما بدّك بطاقة مصرفية."],["بيقرأ خط إيدي؟","الصور الواضحة لدفترك بتشتغل أحسن شي. إذا الخط مش واضح، راجع النص مرّة قبل ما تعمل مجموعة الدراسة."]]}};
 let lang=store.get('lang','en');
 const t=k=>T[lang][k]??T.en[k]??k;
-function applyLang(){const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+function applyLang(){setTimeout(()=>{try{renderUsage()}catch(e){}},0);const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
   $$('[data-i]').forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==='string')el.textContent=v});
   $$('.langbtn').forEach(b=>b.innerHTML=ico('globe')+'<span>'+(LANGS.find(l=>l[0]===lang)||LANGS[0])[1]+'</span>');$$('.lmenu [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   $('#faqList').innerHTML=t('faq').map((q,i)=>`<details${i===0?' open':''}><summary>${esc(q[0])}<i>+</i></summary><p>${esc(q[1])}</p></details>`).join('');
@@ -1717,7 +1730,19 @@ const SK={line:(w,h)=>`<i class="sk" style="width:${w||'100%'};height:${h||14}px
  page:()=>`<div class="skp">${SK.line('55%',28)}${SK.line('100%')}${SK.line('96%')}${SK.line('90%')}${SK.line('70%')}<br>${SK.line('100%')}${SK.line('94%')}${SK.line('62%')}</div>`,
  dash:()=>`<div class="skd">${SK.line('260px',34)}${SK.line('180px',14)}<div class="skg">${'<div class="skt"></div>'.repeat(4)}</div>${SK.line('160px',22)}<div class="skl">${'<div class="skt w"></div>'.repeat(3)}</div></div>`,
  studio:()=>`<div class="sks"><i class="sk" style="width:72px;height:72px;border-radius:20px"></i>${SK.line('min(520px,80%)',38)}${SK.line('min(420px,70%)',16)}<i class="sk" style="width:min(760px,100%);height:120px;border-radius:24px;margin-top:18px"></i></div>`,
+ grid:()=>`<div class="skd">${SK.line('220px',34)}${SK.line('300px',14)}<div class="skg sk3">${'<div class="skt t"></div>'.repeat(6)}</div></div>`,
+ set:()=>`<div class="skd">${SK.line('180px',34)}<div class="sksg"><div class="skl">${'<div class="skt n"></div>'.repeat(6)}</div><div class="skp" style="margin:0;max-width:none">${SK.line('40%',22)}${SK.line('90%')}${SK.line('75%')}<br>${SK.line('100%',44)}${SK.line('100%',44)}</div></div></div>`,
+ sec:()=>`<div class="skp" style="margin:0;max-width:none">${SK.line('40%',22)}${SK.line('90%')}${SK.line('75%')}<br>${SK.line('100%',44)}${SK.line('100%',44)}${SK.line('60%',44)}</div>`,
+ path:()=>`<div class="skd" style="max-width:760px;margin:0 auto">${SK.line('60%',30)}${SK.line('40%',14)}<div class="skl">${'<div class="skt w"></div>'.repeat(5)}</div></div>`,
+ cards:()=>`<div class="skd" style="max-width:760px;margin:0 auto">${SK.line('180px',26)}<i class="sk" style="height:300px;border-radius:24px;margin-top:16px"></i><div class="skr" style="justify-content:center">${SK.line('120px',40)}${SK.line('120px',40)}</div></div>`,
+ quiz:()=>`<div class="skd" style="max-width:760px;margin:0 auto">${SK.line('140px',14)}${SK.line('85%',26)}<div class="skl">${'<div class="skt q"></div>'.repeat(4)}</div></div>`,
  profile:()=>`<div class="skpf"><i class="sk" style="height:140px;border-radius:24px"></i><i class="sk skav" style="width:96px;height:96px;margin:-48px 0 0 24px;border:4px solid var(--bg)"></i>${SK.line('220px',26)}${SK.line('120px',14)}${SK.line('80%',14)}<div class="skg">${'<div class="skt"></div>'.repeat(4)}</div></div>`};
+/* skeleton screen while a page "loads": the real page is built underneath and fades in */
+function skelOver(el,kind,ms){if(!el)return;el.querySelectorAll(':scope > .skov').forEach(x=>x.remove());clearTimeout(el._sk);
+  const o=document.createElement('div');o.className='skov';o.setAttribute('aria-hidden','true');o.innerHTML=(SK[kind]||SK.page)();
+  el.classList.remove('skin');el.classList.add('skon');el.prepend(o);el.setAttribute('aria-busy','true');
+  el._sk=setTimeout(()=>{el.classList.remove('skon');el.removeAttribute('aria-busy');o.remove();el.classList.add('skin');setTimeout(()=>el.classList.remove('skin'),420)},ms||(380+Math.round(Math.random()*160)))}
+const SKV={home:'dash',lib:'grid',exams:'grid',profile:'profile',settings:'set',up:'grid',progress:'dash',insights:'dash',mistakes:'path',plan:'path'};
 const VIEWS=['home','signup','login','app'];
 /* real addresses on the live site (darresni/app, darresni/home, darresni/@name); the # version is kept for the preview and local files */
 const PATHMODE=/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use)&&!/claude|anthropic/i.test(location.hostname);
@@ -1764,6 +1789,15 @@ window.__del=k=>{if(!BACKEND||!session||!SYNC.includes(k))return;sb.from('user_d
 async function cloudPush(k){if(!session)return;let v;try{v=JSON.parse(localStorage.getItem('dr2_'+k))}catch(e){return}if(v==null)return;
   const {error}=await sb.from('user_data').upsert({user_id:session.user.id,key:k,value:v,updated_at:new Date().toISOString()});if(error)console.warn('sync',k,error.message)}
 function wipeLocal(){SYNC.filter(k=>k!=='a11y').forEach(k=>{try{localStorage.removeItem('dr2_'+k)}catch(e){}});try{localStorage.removeItem('dr2_use')}catch(e){}}
+/* a saved login can go stale (laptop asleep, old tab): check it with the auth server, renew it, or ask to log in again */
+async function freshSession(s){const bad=e=>e&&[400,401,403].includes(e.status);
+  try{const {error}=await sb.auth.getUser();if(!error){const {data}=await sb.auth.getSession();return data.session||s}if(!bad(error))return s}catch(e){return s}
+  try{const {data,error}=await sb.auth.refreshSession();if(!error&&data&&data.session)return data.session;if(error&&!bad(error))return s}catch(e){return s}
+  try{await sb.auth.signOut({scope:'local'})}catch(e){}setRoute('login');setTimeout(()=>toast('Your login expired. Please log in again.'),600);return null}
+async function loadProfile(){const q=()=>Promise.all([sb.from('ai_usage').select('count').eq('day',beirutDay()).maybeSingle(),sb.from('profiles').select('plan,pro_until,trial_used,trial_ends_at,username,bio,avatar_url,public_profile,name,role').maybeSingle()]);
+  let r=await q();if(r[1].error&&(r[1].status===401||/jwt/i.test(r[1].error.message||''))){try{const {data}=await sb.auth.refreshSession();if(data&&data.session){session=data.session;r=await q()}}catch(e){}}return r}
+let planAt=0;async function refreshPlan(){if(!BACKEND||!sb||!session)return;planAt=Date.now();try{const [{data:us},{data:pr}]=await loadProfile();planAt=Date.now();if(pr){const was=isPro();setPlan(pr);if(PROF)PROF.role=pr.role||null;renderMe();if(was!==isPro()){if(view==='set'&&cur)vSet();else if(view)go(view)}}if(us)try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:us.count}));renderUsage()}catch(e){}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&session&&Date.now()-planAt>60000)refreshPlan()});
 async function onSession(sess){session=sess;if(!sess)return;const em=sess.user.email;
   if(store.get('owner',null)!==em)wipeLocal();store.set('owner',em);
   const {data}=await sb.from('user_data').select('key,value');const cloud={};(data||[]).forEach(r=>{cloud[r.key]=r.value});
@@ -1772,7 +1806,7 @@ async function onSession(sess){session=sess;if(!sess)return;const em=sess.user.e
     store.set('user',pp&&pp.email===em?pp:lu&&lu.email===em?lu:{name:(sess.user.user_metadata&&sess.user.user_metadata.name)||em.split('@')[0],email:em,onboarded:false})}
   store.del('pendprof');SYNC.forEach(k=>{if(!(k in cloud)&&localStorage.getItem('dr2_'+k)!=null)cloudPush(k)});
   lib=store.get('lib',[]);GR=null;cur=null;
-  const [{data:us},{data:pr}]=await Promise.all([sb.from('ai_usage').select('count').eq('day',beirutDay()).maybeSingle(),sb.from('profiles').select('plan,pro_until,trial_used,trial_ends_at,username,bio,avatar_url,public_profile,name,role').maybeSingle()]);
+  const [{data:us},{data:pr}]=await loadProfile();
   try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:us?us.count:0}))}catch(e){}
   ai=makeBackendAI();aiImg=true;setPlan(pr);if(pr){PROF={username:pr.username||'',bio:pr.bio||'',avatar_url:pr.avatar_url||'',public_profile:!!pr.public_profile,role:pr.role||null}}renderMe();applyLevel();setAiState();applyA11y();renderUsage();
   if(pr&&pr.trial_used&&!PLAN.pro&&!store.get('trialEndSeen',false)){store.set('trialEndSeen',true);setTimeout(()=>toast('Your Pro trial has ended. You are back on the Free plan.'),1500)}}
@@ -1848,7 +1882,7 @@ $$('.google').forEach(b=>b.addEventListener('click',()=>{const o=store.get('user
 $('#logout').addEventListener('click',async()=>{if(BACKEND&&sb){try{await sb.auth.signOut()}catch(e){}session=null;ai=null;wipeLocal();lib=[];cur=null;main().innerHTML='';setPlan(null);setAiState()}else store.del('user');nav('home')});
 if(BACKEND){$$('.google,.form .or,.form .note').forEach(x=>x.hidden=true);$$('[data-i="hero_b2"]').forEach(x=>x.hidden=true);
   (async()=>{try{await sbLoad();try{const {data:sd}=await sb.from('app_settings').select('data').eq('id',1).maybeSingle();applySettings(sd&&sd.data)}catch(e){}loadReviews();
-    const {data:{session:s}}=await sb.auth.getSession();if(s)await onSession(s);
+    let {data:{session:s}}=await sb.auth.getSession();if(s)s=await freshSession(s);if(s)await onSession(s);
     sb.auth.onAuthStateChange((ev,s2)=>{if(ev==='TOKEN_REFRESHED'&&s2)session=s2;if(ev==='SIGNED_OUT'){session=null;ai=null;setAiState()}});
     authReady=true;if(s&&(FROM_LINK||['signup','login'].includes(curRoute()))){setRoute('home')}route()}
   catch(e){authReady=true;console.warn(e)}})()}
@@ -1867,7 +1901,7 @@ function aiErr(e){if(e&&e.code==='pro_only')return 'This is a Pro feature. Try P
   if(e&&e.code==='rate_limited')return "The AI is busy right now. Wait a few seconds and try again. This didn't use any of your AI uses.";return 'Something went wrong. Please try again.'}
 let LIMIT=5;const today=()=>new Date().toISOString().slice(0,10);
 function usage(){let u=store.get('use',null);if(!u||u.d!==today())u={d:today(),n:0};return u}
-function renderUsage(){const u=usage(),l=Math.max(0,LIMIT-u.n);const a=$('#useN');if(!a)return;a.textContent=l;$('#useBar').style.width=l/LIMIT*100+'%';$('#useM').textContent=l+' / '+LIMIT}
+function renderUsage(){const u=usage(),l=Math.max(0,LIMIT-u.n);const a=$('#useN');if(!a)return;const ul=$('#useL');if(ul)ul.textContent=t('left').replace(/\d+/,LIMIT);a.textContent=l;$('#useBar').style.width=l/LIMIT*100+'%';$('#useM').textContent=l+' / '+LIMIT}
 
 /* ===== plans: Free, Pro and the 7-day Pro trial ===== */
 let PLAN={pro:false,until:null,trialUsed:false,trial:false},BTTS=null;
@@ -2017,12 +2051,12 @@ function go(v,opts){if(PRO_VIEWS[v]&&!isPro()){proModal(PRO_VIEWS[v]);return}
   if((v==='cite'||v==='paper')&&LVL().level!=='uni'&&view){v='home'}
   if(v==='set'&&!cur)v='home';
   flushNotes();
-  delete main().dataset.sk;if(view!==v)loadBar();view=v;stopAudio();clearInterval(exTimer);closeUMenu();
+  delete main().dataset.sk;const vchg=view!==v;if(vchg)loadBar();view=v;stopAudio();clearInterval(exTimer);closeUMenu();
   $$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#fab').hidden=true;if(v!=='set'){closeDrawer();undock()}
   $('#v-app').classList.toggle('inset',v==='set');
   ({home:vHome,lib:vLib,exams:vExams,up:vUp,set:vSet,practice:vPractice,plan:vPlan,focus:vFocus,grades:vGrades,profile:vProfile,cite:vCite,paper:vPaper,progress:vProgress,settings:vSettings,solve:vSolve,grade:vGrade,mock:vMock,mistakes:vMistakes,insights:vInsights}[v]||vHome)(opts);
   if(v!=='set'){setRoute('app');setCrumb()}
-  main().classList.remove('view-in');void main().offsetWidth;main().classList.add('view-in');window.scrollTo(0,0);renderRecent();applyLocks()}
+  main().classList.remove('view-in');void main().offsetWidth;main().classList.add('view-in');window.scrollTo(0,0);renderRecent();applyLocks();if(vchg&&v!=='set')skelOver(main(),SKV[v]||'page')}
 $$('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-av]');if(g){e.preventDefault();if(g.closest('#onb'))return;if(PRO_VIEWS[g.dataset.av]&&!isPro())return;openView(g.dataset.av);return}
   if(e.target.closest('[data-tools]')){toolsSheet();return}
@@ -2096,7 +2130,7 @@ function vHome(){const u=store.get('user',null);
 /* ============ STUDIO: #home, just the chat box ============ */
 const stMain=()=>$('#stMain');
 function enterStudio(){applyLevel();applyLocks();renderMe();const u=store.get('user',null);if(BACKEND&&!session&&authReady){nav('login');return}if(BACKEND&&!session&&!authReady){stMain().innerHTML=SK.studio();return}
-  vStudio();if(u&&u.onboarded===false)startOnb()}
+  vStudio();skelOver(stMain(),'studio');if(u&&u.onboarded===false)startOnb()}
 function vStudio(){const u=store.get('user',null)||{},first=u.name?esc(u.name.split(' ')[0]):'',uni=LVL().level==='uni';
   stMain().innerHTML=`<section class="askh"><div class="askm" aria-hidden="true"><img src="mark.png" alt=""></div>
    <h1>What do you want to learn${first?', '+first:''}?</h1><p class="asksub">${greet()}. Type a topic, paste your notes or add files. Darresni turns it into a lesson with checkpoints.</p>
@@ -2346,7 +2380,9 @@ function toggleMore(){const was=$('#morePop');closePops();if(was)return;const b=
 document.addEventListener('click',e=>{if(!e.target.closest('.fpop,#rMore,[data-setmenu]'))closePops()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePops()});addEventListener('resize',closePops);addEventListener('scroll',()=>{if($('#morePop'))closePops()},{passive:true});
 function tabsScroll(){}
-function renderTab(){if(!TABS.some(x=>x[0]===tab))tab='learn';loadBar();if(PRO_TABS[tab]&&!isPro()){proModal(PRO_TABS[tab]);tab='learn'}stopAudio();flushNotes();
+let skTab='';const SKT={learn:'path',notes:'page',src:'page',cards:'cards',quiz:'quiz',test:'quiz',tf:'quiz',mem:'cards',match:'grid',map:'cards',listen:'path',tr:'page'};
+function renderTab(){const k=(cur&&cur.id)+'/'+tab,ch=k!==skTab;renderTab0();skTab=(cur&&cur.id)+'/'+tab;if(ch&&$('#panel'))skelOver($('#panel'),SKT[tab]||'page')}
+function renderTab0(){if(!TABS.some(x=>x[0]===tab))tab='learn';loadBar();if(PRO_TABS[tab]&&!isPro()){proModal(PRO_TABS[tab]);tab='learn'}stopAudio();flushNotes();
   const inMore=MORE.some(x=>x[0]===tab);$$('#rail [data-tab]').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);if(b.getAttribute('role')==='tab')b.setAttribute('aria-selected',on)});
   const rm=$('#rMore');if(rm){rm.classList.toggle('on',inMore);rm.querySelector('span').textContent=inMore?TLABEL[tab]:'More';rm.querySelector('svg use').setAttribute('href','#i-'+(inMore?MORE.find(x=>x[0]===tab)[2]:'more'))}
   setRoute('app/'+cur.id+'/'+tab);setCrumb();renderRecent();
@@ -3139,7 +3175,7 @@ function vSettings(sec){if(typeof sec==='string'||!$('#pfAva'))pfPending=null;if
    <div class="qbox"><h3>About</h3><div class="kv2"><span>App</span><b>Darresni.AI</b><span>Made in</span><b>Lebanon 🇱🇧</b><span>Policies</span><b><a href="legal.html">Privacy and terms</a></b></div></div>`};
   main().innerHTML=`<h1 class="vt">Settings</h1><div class="setg"><nav class="setn" aria-label="Settings sections">${SETS.map(x=>`<button data-sgo="${x[0]}" class="${SETSEC===x[0]?'on':''}" aria-current="${SETSEC===x[0]?'page':'false'}">${ico(x[2])}<span>${x[1]}</span></button>`).join('')}</nav><section class="setp" aria-label="${esc(SETS.find(x=>x[0]===SETSEC)[1])}"><h2>${SETS.find(x=>x[0]===SETSEC)[1]}</h2>${S[SETSEC]}</section></div>`;
   const on=$('.setn button.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
-main().addEventListener('click',async e=>{const g=e.target.closest('[data-sgo]');if(g&&view==='settings'){SETSEC=g.dataset.sgo;vSettings();window.scrollTo({top:0});return}
+main().addEventListener('click',async e=>{const g=e.target.closest('[data-sgo]');if(g&&view==='settings'){const ch=SETSEC!==g.dataset.sgo;SETSEC=g.dataset.sgo;vSettings();window.scrollTo({top:0});if(ch){loadBar();skelOver($('.setp'),'sec',320)}return}
   const nz=e.target.closest('[data-nzs]');if(nz){store.set('nzoom',+nz.dataset.nzs);vSettings();return}
   const mn=e.target.closest('[data-mins]');if(mn){const u=store.get('user',null)||{};u.mins=+mn.dataset.mins;store.set('user',u);vSettings();toast('Daily goal: '+u.mins+' minutes.');return}
   const sl=e.target.closest('[data-slang]');if(sl){const u=store.get('user',null)||{};u.study=sl.dataset.slang;store.set('user',u);vSettings();return}
