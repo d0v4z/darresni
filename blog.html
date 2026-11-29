@@ -91,6 +91,10 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;margin-
 .draftp{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:99px;background:rgba(255,209,102,.15);color:var(--hit);font-size:12px;font-weight:700}
 @media(max-width:560px){.top .brand span{display:none}.bar{gap:8px}}
 @media(max-width:640px){.g3{grid-template-columns:1fr 1fr}.g3 .f:first-child{grid-column:1/-1}}
+.sk{display:block;height:14px;border-radius:8px;margin:0 0 10px;background:linear-gradient(90deg,rgba(128,120,200,.10) 0%,rgba(128,120,200,.22) 40%,rgba(128,120,200,.10) 80%);background-size:300% 100%;animation:skm 1.3s ease-in-out infinite}
+@keyframes skm{from{background-position:100% 0}to{background-position:-100% 0}}
+.skf{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;height:260px;margin:30px 0}.skgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.skcard{padding:14px;border-radius:20px;border:1px solid var(--line)}
+@media(max-width:760px){.skf{grid-template-columns:1fr;height:auto}.skf>.sk{height:180px!important}.skgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ===== LIGHT THEME VARIABLES ===== */
 :root[data-theme=light]{color-scheme:light;--hit:#9a5700;--bg:#f6f4fc;--card:#ffffff;--line:rgba(30,24,80,.1);--line2:rgba(30,24,80,.17);--ink:#17152e;--mute:#5d5b7d;--p:#6d4ef0;--p2:#5b3fd9;--ok:#15803d}
@@ -146,7 +150,9 @@ function chrome(){document.documentElement.lang=lang;document.documentElement.di
   document.querySelectorAll('[data-l]').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)})}
 async function render(){chrome();const slug=decodeURIComponent(location.hash.slice(1)),m=$('#main');$('#prog').style.width='0';
   if(slug.startsWith('!')){if(!ME){m.innerHTML=`<div class="empty">Only the Darresni team can write posts. <a href="index.html#login">Log in</a> first.</div>`;return}const id=slug.startsWith('!edit/')?+slug.slice(6):null;editor(id?(MINE||[]).find(x=>x.id===id):null);return}
-  if(!POSTS)m.innerHTML=`<div class="hero"><div class="skel" style="height:60px;max-width:420px;margin:0 auto"></div></div><div class="skel"></div>`;
+  if(!POSTS)m.innerHTML=`<div class="hero"><i class="sk" style="height:18px;width:140px;margin:0 auto 18px"></i><i class="sk" style="height:52px;max-width:480px;margin:0 auto 14px"></i><i class="sk" style="height:18px;max-width:360px;margin:0 auto"></i></div>
+   <div class="skf"><i class="sk" style="height:100%;border-radius:20px"></i><div><i class="sk" style="width:90px"></i><i class="sk" style="height:34px"></i><i class="sk" style="width:85%"></i><i class="sk" style="width:60%"></i></div></div>
+   <div class="skgrid">${'<div class="skcard"><i class="sk" style="height:150px;border-radius:16px"></i><i class="sk" style="width:70px"></i><i class="sk" style="height:22px"></i><i class="sk" style="width:80%"></i></div>'.repeat(6)}</div>`;
   let P;try{P=await load()}catch(e){m.innerHTML=`<div class="empty">${t('err')}</div>`;return}
   if(slug){const p=P.find(x=>x.slug===slug);if(!p){m.innerHTML=`<div class="art"><a class="back" href="#">← ${t('back')}</a><div class="empty">${t('nf')}</div></div>`;return}
     document.title=p.title+' · Darresni.AI';const more=P.filter(x=>x.slug!==p.slug).slice(0,3);
