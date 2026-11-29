@@ -1208,8 +1208,9 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
   </nav>
   <button class="lnk langbtn">عربي</button>
   <button class="thbtn" data-theme-toggle aria-label="Switch between light and dark"><svg><use href="#i-moon"/></svg></button>
-  <a class="lnk hide-xs" href="#login" data-i="login">Log in</a>
-  <a class="btn pri sm" href="#signup" data-i="start_s">Start free</a>
+  <a class="lnk hide-xs" href="#login" data-i="login" data-out>Log in</a>
+  <a class="btn pri sm" href="#signup" data-i="start_s" data-out>Start free</a>
+  <a class="btn pri sm" href="#home" data-in hidden>My lessons<svg><use href="#i-arrow"/></svg></a>
 </div></header>
 
 <section class="hero">
@@ -1416,7 +1417,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
     <h5 data-i="s_rec">Recent</h5><div class="recent" id="recent"></div>
     <div class="sfoot">
       <div class="usage"><div class="planl" id="planL"></div><b id="useN">5</b> <span data-i="left">of 5 AI uses left today</span><div class="meter"><i id="useBar"></i></div><button class="btn pri sm w100" data-v="up" data-upg data-i="s_up">Upgrade to Pro</button></div>
-      <div class="slinks"><a href="blog.html">Blog</a><a href="legal.html">Privacy and terms</a></div>
+      <div class="slinks"><a href="#welcome">Homepage</a><a href="blog.html">Blog</a><a href="legal.html">Privacy and terms</a></div>
     </div>
   </aside>
   <div class="acol">
@@ -1466,6 +1467,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
   <div class="umt"><span><svg><use href="#i-moon"/></svg>Theme</span><div class="tseg" role="group" aria-label="Theme"><button data-theme-set="light" aria-label="Light"><svg><use href="#i-sun"/></svg></button><button data-theme-set="dark" aria-label="Dark"><svg><use href="#i-moon"/></svg></button><button data-theme-set="system" aria-label="Same as my device"><svg><use href="#i-monitor"/></svg></button></div></div>
   <div class="umt"><span><svg><use href="#i-globe"/></svg>Language</span><div class="tseg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="ar">ع</button></div></div>
   <button role="menuitem" data-av="up" data-upg class="umup"><svg><use href="#i-star"/></svg><span id="umUp">Upgrade to Pro</span></button>
+  <a role="menuitem" href="#welcome"><svg><use href="#i-home"/></svg>Darresni homepage</a>
   <a role="menuitem" href="blog.html"><svg><use href="#i-blog"/></svg>Blog</a>
   <button role="menuitem" data-revw><svg><use href="#i-chat"/></svg>Send feedback</button>
   <hr>
@@ -1613,9 +1615,13 @@ const VIEWS=['home','signup','login','app'];
 const signedIn=()=>BACKEND?!!session||(!authReady&&!!store.get('user',null)):!!store.get('user',null);
 let pendingGo=null;
 function route(){let h=location.hash.slice(1);if(h.startsWith('@')&&h.length>1){$$('.view').forEach(x=>x.hidden=x.id!=='v-user');closeDrawer();closeUMenu();showPublicProfile(decodeURIComponent(h.slice(1)));window.scrollTo(0,0);return}
-  document.title='Darresni.AI';const parts=h.split('/');let v=parts[0];if(!VIEWS.includes(v))v='home';closeUMenu();
+  document.title='Darresni.AI';const parts=h.split('/');let v=parts[0];closeUMenu();
+  /* #welcome is the public homepage, even when you're logged in */
+  const welcome=v==='welcome';if(welcome)v='home';if(!VIEWS.includes(v))v='home';
+  if((v==='signup'||v==='login')&&signedIn()){history.replaceState(null,'',location.pathname+'#home');v='home'}
+  const sIn=signedIn();$$('[data-out]').forEach(x=>x.hidden=sIn);$$('[data-in]').forEach(x=>x.hidden=!sIn);
   if(v==='app'&&parts[1]){const s0=lib.find(x=>x.id===parts[1]);if(s0){pendingGo={v:'set',set:s0,tab:parts[2]||'learn'}}}
-  const studio=v==='home'&&signedIn();
+  const studio=v==='home'&&!welcome&&sIn;
   $$('.view').forEach(x=>x.hidden=x.id!==(studio?'v-studio':'v-'+v));
   if(v==='app')enterApp();else{closeDrawer();undock()}
   if(studio)enterStudio();
