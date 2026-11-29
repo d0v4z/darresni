@@ -122,6 +122,52 @@ Deno.serve(async (req) => {
         if (error) throw error;
         await log("review_delete", null, { review: rid }); return json({ ok: true });
       }
+      case "clear_profile": {
+        const { error } = await db.from("profiles").update({ bio: null, avatar_url: null, public_profile: false }).eq("id", need());
+        if (error) throw error;
+        await db.storage.from("avatars").remove([`${id}/avatar.jpg`]);
+        await log("clear_profile", id); return json({ ok: true });
+      }
+      case "set_username": {
+        const u = String(body.username ?? "").trim().toLowerCase();
+        if (!/^[a-z0-9_.]{3,20}$/.test(u)) return json({ error: "Usernames are 3 to 20 characters: letters, numbers, dots and underscores." }, 400);
+        const { error } = await db.from("profiles").update({ username: u }).eq("id", need());
+        if (error) return json({ error: /unique|duplicate/i.test(error.message) ? "That username is taken." : error.message }, 400);
+        await log("set_username", id, { username: u }); return json({ ok: true });
+      }
+      case "blog_list": { const { data, error } = await db.from("blog_posts").select("*").order("created_at", { ascending: false }); if (error) throw error; return json(data); }
+      case "blog_save": {
+        const p = body.post ?? {};
+        const slug = String(p.slug ?? "").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+        const title = String(p.title ?? "").trim().slice(0, 140);
+        if (slug.length < 3 || title.length < 3) return json({ error: "Add a title and a link name of at least 3 characters." }, 400);
+        const published = !!p.published;
+        const row: Record<string, unknown> = {
+          slug, title, excerpt: String(p.excerpt ?? "").slice(0, 300), body: String(p.body ?? "").slice(0, 40000),
+          tag: String(p.tag ?? "Study tips").slice(0, 30) || "Study tips", emoji: String(p.emoji ?? "📚").slice(0, 8) || "📚",
+          lang: ["en", "fr", "ar"].includes(p.lang) ? p.lang : "en", author: String(p.author ?? "Darresni team").slice(0, 60) || "Darresni team",
+          minutes: clamp(p.minutes, 1, 60, 4), published, updated_at: new Date().toISOString(),
+        };
+        const pid = Number(p.id);
+        if (Number.isInteger(pid) && pid > 0) {
+          const { data: old } = await db.from("blog_posts").select("published_at").eq("id", pid).single();
+          if (published && !old?.published_at) row.published_at = new Date().toISOString();
+          const { error } = await db.from("blog_posts").update(row).eq("id", pid);
+          if (error) return json({ error: /unique|duplicate/i.test(error.message) ? "Another post already uses that link name." : error.message }, 400);
+          await log("blog_save", null, { id: pid, slug, published }); return json({ ok: true, id: pid });
+        }
+        if (published) row.published_at = new Date().toISOString();
+        const { data, error } = await db.from("blog_posts").insert(row).select("id").single();
+        if (error) return json({ error: /unique|duplicate/i.test(error.message) ? "Another post already uses that link name." : error.message }, 400);
+        await log("blog_save", null, { id: data.id, slug, published }); return json({ ok: true, id: data.id });
+      }
+      case "blog_delete": {
+        const pid = Number(body.postId);
+        if (!Number.isInteger(pid)) return json({ error: "bad_request" }, 400);
+        const { error } = await db.from("blog_posts").delete().eq("id", pid);
+        if (error) throw error;
+        await log("blog_delete", null, { id: pid }); return json({ ok: true });
+      }
       case "log": { const { data, error } = await db.from("admin_log").select("*").order("at", { ascending: false }).limit(200); if (error) throw error; return json(data); }
       case "change_admin_password": {
         const pw = String(body.newPassword ?? "");

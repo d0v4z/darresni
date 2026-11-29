@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Darresni.AI</title>
+<meta name="description" content="Study tips for Lebanese students: Brevet, Bac and university. How to revise, focus and get better grades.">
+<link rel="icon" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, practical study advice for Lebanese students, from the Darresni team
+   IDEA: the same night-study desk as the app; each post is a card with a big emoji cover
+   COLOUR and TYPE: logo navy-black with purple and gold; Outfit + IBM Plex Sans Arabic
+   LAYOUT: top bar, hero, tag chips, featured post, grid of posts; article page with a readable column and a call to action */
+:root{color-scheme:dark;--bg:#04050f;--card:#0b0e24;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--ink:#f4f3ff;--mute:#a0a2c8;--p:#7d5df3;--p2:#a993ff;--hi:#ffd166;--ok:#4ade80;--f:"Outfit","IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,rgba(125,93,243,.2),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(255,209,102,.06),transparent 60%),var(--bg);color:var(--ink);font:17px/1.7 var(--f);overflow-x:clip;min-height:100vh}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Outfit",system-ui,sans-serif}
+a{color:var(--p2)}:focus-visible{outline:2px solid var(--p2);outline-offset:2px;border-radius:8px}
+h1,h2,h3{line-height:1.2;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:rgba(4,5,15,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:20px}.brand img{width:36px;height:36px;border-radius:10px}.brand i{font-style:normal;color:var(--p2)}
+.bar .sp{flex:1}
+.langs{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line2)}.langs button{font:600 14px var(--f);color:var(--mute);background:none;border:0;border-radius:9px;min-height:34px;padding:0 10px;cursor:pointer}.langs button.on{background:var(--p);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px var(--f);text-decoration:none;color:#fff;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.pri{background:linear-gradient(180deg,#8d70ff,var(--p) 55%,#5a3fd6);box-shadow:0 10px 26px -10px rgba(125,93,243,.8)}.pri:hover{box-shadow:0 14px 34px -10px rgba(125,93,243,1)}
+.gho{background:rgba(255,255,255,.04);border-color:var(--line2);color:var(--ink)}
+.hero{padding:64px 0 28px;text-align:center}
+.kick{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;background:rgba(125,93,243,.14);border:1px solid rgba(169,147,255,.35);color:#d9d0ff;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(36px,6vw,62px);letter-spacing:-.02em;margin-top:16px}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--p2),var(--hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:34em;margin:14px auto 0;font-size:18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 34px}
+.tag{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--mute);font:600 14px var(--f);cursor:pointer;transition:all .2s}.tag:hover{color:var(--ink);border-color:rgba(169,147,255,.5)}.tag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cov{display:grid;place-items:center;border-radius:20px;background:linear-gradient(150deg,var(--c,#3b2a8a),#14163a);position:relative;overflow:hidden}
+.cov span{font-size:64px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.cov::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.25),transparent 55%)}
+.feat{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:20px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line2);text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s}
+.feat .cov{height:300px}.feat .cov span{font-size:110px}.feat:hover{transform:translateY(-4px);border-color:rgba(169,147,255,.5)}.feat:hover .cov span,.card:hover .cov span{transform:scale(1.12) rotate(-4deg)}
+.feat h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 12px}.feat p{color:#cfd0ea;margin:0}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:14px}.meta b{color:var(--hi);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.card{display:flex;flex-direction:column;border-radius:24px;padding:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s,box-shadow .25s;animation:up .6s both}
+.card:hover{transform:translateY(-5px);border-color:rgba(169,147,255,.45);box-shadow:0 30px 50px -30px rgba(125,93,243,.6)}
+.card .cov{height:170px}.card h3{font-size:21px;margin:14px 4px 8px}.card p{color:var(--mute);margin:0 4px 12px;font-size:15.5px;flex:1}.card .meta{margin:0 4px 4px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.empty{text-align:center;color:var(--mute);padding:60px 0}
+.skel{height:300px;border-radius:28px;background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(255,255,255,.07),rgba(255,255,255,.03));background-size:200% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-200% 0}}
+/* article */
+.art{max-width:740px;margin:0 auto;padding:30px 0 40px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;font-weight:600}.back:hover{color:var(--ink)}
+.art .cov{height:240px;margin:20px 0 26px}.art .cov span{font-size:96px}
+.art h1{font-size:clamp(32px,5vw,48px);margin:12px 0 14px;letter-spacing:-.01em}
+.body{margin-top:26px;font-size:18.5px;color:#e4e4f6}.body h2{font-size:26px;margin:36px 0 10px}.body p{margin:0 0 18px}.body ul,.body ol{padding-inline-start:24px;margin:0 0 18px}.body li{margin:6px 0}.body strong{color:var(--ink)}
+.body .tip{padding:18px 20px;border-radius:18px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.3);margin:24px 0}
+.cta{margin:40px 0 10px;padding:28px;border-radius:26px;text-align:center;background:radial-gradient(500px 200px at 50% 0,rgba(169,147,255,.35),transparent 70%),linear-gradient(160deg,#1c1660,#0b0d27);border:1px solid rgba(169,147,255,.35)}
+.cta h3{font-size:26px}.cta p{color:#d8d2ff;margin:8px 0 18px}
+.more h3{font-size:22px;margin:44px 0 0}
+.prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--p),var(--hi));z-index:6;width:0}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;margin-top:50px}footer .bar{flex-wrap:wrap;padding:24px 0}footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat .cov{height:200px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:40px}.bar .hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="top"><div class="wrap bar"><a class="brand" href="index.html#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a><span class="sp"></span>
+  <div class="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="ar">عربي</button></div>
+  <a class="btn pri hide-s" href="index.html#signup" id="tStart">Start free</a></div></div>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap bar"><span id="fTxt">Darresni.AI · Made in Lebanon by Yalla Website</span><span class="sp"></span><a href="index.html#home" id="fHome">Home</a><a href="legal.html#privacy" id="fPriv">Privacy</a><a href="legal.html#terms" id="fTerms">Terms</a></div></footer>
+<script>
+const SB_URL='https://bytydbducgtmregtxzpc.supabase.co',SB_KEY='sb_publishable_CbxnNIlVn9pqKIfer8O4-g_Mfgmp7kv';
+const T={en:{start:'Start free',kick:'The Darresni blog',h:'Study smarter, <em>stress less</em>',p:'Practical tips for the Brevet, the Bac and university, written for students in Lebanon.',all:'All',min:'min read',back:'All posts',ctaH:'Turn your notes into a lesson',ctaP:'Upload a PDF, snap your copybook or type a topic. Darresni writes the lesson with checkpoints.',ctaB:'Start studying free',more:'Keep reading',none:'No posts yet. Check back soon.',err:"Couldn't load the blog. Check your connection and try again.",nf:"We couldn't find that post.",only:'Posts are in English for now.',foot:'Darresni.AI · Made in Lebanon by Yalla Website',home:'Home',priv:'Privacy',terms:'Terms'},
+ fr:{start:'Commencer',kick:'Le blog Darresni',h:'Révise mieux, <em>stresse moins</em>',p:"Des conseils pratiques pour le Brevet, le Bac et l'université, écrits pour les élèves au Liban.",all:'Tous',min:'min de lecture',back:'Tous les articles',ctaH:'Transforme tes notes en leçon',ctaP:'Importe un PDF, prends ton cahier en photo ou tape un sujet. Darresni écrit la leçon avec des étapes.',ctaB:'Commencer gratuitement',more:'À lire aussi',none:'Pas encore d’articles. Reviens bientôt.',err:"Impossible de charger le blog. Vérifie ta connexion.",nf:"Article introuvable.",only:'Les articles sont en anglais pour le moment.',foot:'Darresni.AI · Fait au Liban par Yalla Website',home:'Accueil',priv:'Confidentialité',terms:'Conditions'},
+ ar:{start:'ابدأ مجاناً',kick:'مدوّنة درّسني',h:'ادرس أذكى، <em>واضغط أقل</em>',p:'نصائح عملية للبريفيه والبكالوريا والجامعة، مكتوبة لطلاب لبنان.',all:'الكل',min:'دقائق قراءة',back:'كل المقالات',ctaH:'حوّل ملاحظاتك لدرس',ctaP:'ارفع PDF، صوّر دفترك أو اكتب موضوع. درّسني بيكتبلك الدرس مع مراحل.',ctaB:'ابدأ الدراسة مجاناً',more:'اقرأ كمان',none:'ما في مقالات بعد. ارجع قريباً.',err:'ما قدرنا نحمّل المدوّنة. تأكّد من الاتصال.',nf:'ما لقينا هيدا المقال.',only:'المقالات بالإنكليزية حالياً.',foot:'Darresni.AI · صُنع في لبنان من Yalla Website',home:'الرئيسية',priv:'الخصوصية',terms:'الشروط'}};
+const COL={'Brevet':'#7d5df3','Bac':'#5a3fd6','Study science':'#2f7d8c','Exam skills':'#b5482a','Focus':'#3f8a4e','University':'#8a5a1f','Darresni':'#6a3fd6'};
+let lang='en';try{const v=JSON.parse(localStorage.getItem('dr2_lang'));if(['en','fr','ar'].includes(v))lang=v}catch(e){}
+const t=k=>T[lang][k];const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let POSTS=null,TAG='';
+async function load(){if(POSTS)return POSTS;const r=await fetch(SB_URL+'/rest/v1/blog_posts?select=slug,title,excerpt,body,tag,emoji,minutes,author,lang,published_at&published=eq.true&order=published_at.desc',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});
+  if(!r.ok)throw new Error('load');POSTS=await r.json();return POSTS}
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+function md(src){const L=String(src||'').replace(/\r/g,'').split('\n');let h='',list=null,para=[];
+  const flush=()=>{if(para.length){const tx=para.join(' ');h+=/^\*\*Tip:?\*\*/.test(tx)?`<div class="tip">${inline(tx)}</div>`:`<p>${inline(tx)}</p>`;para=[]}};
+  const close=()=>{if(list){h+=`</${list}>`;list=null}};
+  for(const raw of L){const l=raw.trim();
+    if(!l){flush();close();continue}
+    let m;if(m=l.match(/^#{2,3}\s+(.*)/)){flush();close();h+=`<h2>${inline(m[1])}</h2>`;continue}
+    if(m=l.match(/^[-*]\s+(.*)/)){flush();if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inline(m[1])}</li>`;continue}
+    if(m=l.match(/^\d+[.)]\s+(.*)/)){flush();if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${inline(m[1])}</li>`;continue}
+    close();para.push(l)}
+  flush();close();return h}
+const day=d=>d?new Date(d).toLocaleDateString(lang==='ar'?'ar-LB':lang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+const meta=p=>`<div class="meta"><b>${esc(p.tag)}</b><span>·</span><span>${p.minutes} ${t('min')}</span><span>·</span><span>${day(p.published_at)}</span></div>`;
+const cov=(p,cls)=>`<div class="cov ${cls||''}" style="--c:${COL[p.tag]||'#3b2a8a'}"><span aria-hidden="true">${esc(p.emoji||'📚')}</span></div>`;
+function chrome(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#tStart').textContent=t('start');$('#fTxt').textContent=t('foot');$('#fHome').textContent=t('home');$('#fPriv').textContent=t('priv');$('#fTerms').textContent=t('terms');
+  document.querySelectorAll('[data-l]').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)})}
+async function render(){chrome();const slug=decodeURIComponent(location.hash.slice(1)),m=$('#main');$('#prog').style.width='0';
+  if(!POSTS)m.innerHTML=`<div class="hero"><div class="skel" style="height:60px;max-width:420px;margin:0 auto"></div></div><div class="skel"></div>`;
+  let P;try{P=await load()}catch(e){m.innerHTML=`<div class="empty">${t('err')}</div>`;return}
+  if(slug){const p=P.find(x=>x.slug===slug);if(!p){m.innerHTML=`<div class="art"><a class="back" href="#">← ${t('back')}</a><div class="empty">${t('nf')}</div></div>`;return}
+    document.title=p.title+' · Darresni.AI';const more=P.filter(x=>x.slug!==p.slug).slice(0,3);
+    m.innerHTML=`<article class="art"><a class="back" href="#">← ${t('back')}</a>${cov(p)}${meta(p)}<h1 dir="auto">${esc(p.title)}</h1><p class="meta" style="font-size:15px">${esc(p.author||'Darresni team')}</p>
+     ${lang!=='en'&&p.lang==='en'?`<p class="meta">${t('only')}</p>`:''}<div class="body" dir="auto">${md(p.body)}</div>
+     <div class="cta"><h3>${t('ctaH')}</h3><p>${t('ctaP')}</p><a class="btn pri" href="index.html#signup">${t('ctaB')} →</a></div>
+     ${more.length?`<div class="more"><h3>${t('more')}</h3><div class="grid">${more.map((x,i)=>card(x,i)).join('')}</div></div>`:''}</article>`;
+    window.scrollTo(0,0);return}
+  document.title='Blog · Darresni.AI';const tags=[...new Set(P.map(x=>x.tag))];const L=TAG?P.filter(x=>x.tag===TAG):P;
+  m.innerHTML=`<section class="hero"><span class="kick">✏️ ${t('kick')}</span><h1>${t('h')}</h1><p>${t('p')}</p></section>
+   ${P.length?`<div class="tags"><button class="tag${TAG?'':' on'}" data-tag="">${t('all')}</button>${tags.map(x=>`<button class="tag${TAG===x?' on':''}" data-tag="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+   ${!L.length?`<div class="empty">${t('none')}</div>`:`<a class="feat" href="#${esc(L[0].slug)}">${cov(L[0])}<div>${meta(L[0])}<h2 dir="auto">${esc(L[0].title)}</h2><p dir="auto">${esc(L[0].excerpt)}</p></div></a>
+   <div class="grid">${L.slice(1).map((x,i)=>card(x,i)).join('')}</div>`}`}
+const card=(p,i)=>`<a class="card" href="#${esc(p.slug)}" style="animation-delay:${i*70}ms">${cov(p)}<h3 dir="auto">${esc(p.title)}</h3><p dir="auto">${esc(p.excerpt)}</p>${meta(p)}</a>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(b){TAG=b.dataset.tag;render();return}const l=e.target.closest('[data-l]');if(l){lang=l.dataset.l;try{localStorage.setItem('dr2_lang',JSON.stringify(lang))}catch(err){}render()}});
+addEventListener('hashchange',render);
+addEventListener('scroll',()=>{const a=$('.art');if(!a){$('#prog').style.width='0';return}const h=document.documentElement,max=h.scrollHeight-h.clientHeight;$('#prog').style.width=(max>0?h.scrollTop/max*100:0)+'%'},{passive:true});
+render();
+</script>
+</body>
+</html>
