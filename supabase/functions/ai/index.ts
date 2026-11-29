@@ -62,7 +62,22 @@ async function ask(key: string, model: string, messages: unknown[], wantJson: bo
   const d = await r.json().catch(() => ({}));
   const text: string = r.ok ? (d?.choices?.[0]?.message?.content ?? "") : "";
   if (!r.ok || !text.trim()) console.error("openrouter", model, r.status, JSON.stringify(d).slice(0, 500));
-  return { ok: r.ok && !!text.trim(), status: r.status, text };
+  // OpenRouter's free plan has a daily limit for the whole account; when it's hit, every free model fails until it resets.
+  const raw = JSON.stringify(d);
+  const daily = r.status === 429 && /free-models-per-day|free_tier_daily/.test(raw);
+  const reset = Number(d?.error?.metadata?.headers?.["X-RateLimit-Reset"]) || 0;
+  return { ok: r.ok && !!text.trim(), status: r.status, text, daily, reset };
+}
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function cappedUntil(): Promise<number> {
+  const { data } = await admin.from("ai_status").select("capped_until").eq("id", 1).maybeSingle();
+  const t = data?.capped_until ? Date.parse(data.capped_until) : 0;
+  return t > Date.now() ? t : 0;
+}
+async function setCapped(resetMs: number) {
+  const until = resetMs > Date.now() ? resetMs : Date.now() + 60 * 60_000;
+  await admin.from("ai_status").update({ capped_until: new Date(until).toISOString(), updated_at: new Date().toISOString() }).eq("id", 1);
+  return until;
 }
 
 Deno.serve(async (req: Request) => {
@@ -98,6 +113,10 @@ Deno.serve(async (req: Request) => {
     const key = await openRouterKey();
     if (!key) return json({ error: "server" }, 500);
 
+    // While the daily limit is hit, answer straight away instead of asking OpenRouter (and don't count a use).
+    const capped = await cappedUntil();
+    if (capped) return json({ error: "daily_cap", reset: capped }, 503);
+
     const { data: use, error: useErr } = await admin.rpc("consume_ai", { p_user: user.id });
     if (useErr) { console.error("consume_ai", useErr); return json({ error: "server" }, 500); }
     if (!use.ok) {
@@ -111,10 +130,18 @@ Deno.serve(async (req: Request) => {
     const full = [{ role: "system", content: SYSTEM + (wantJson ? " Reply with valid JSON only: no markdown fences, no text before or after." : " Reply in plain text without markdown.") }, ...messages];
 
     let res = await ask(key, models[0], full, wantJson, think);
-    if (!res.ok && models[1] && models[1] !== models[0] && (res.status === 429 || res.status >= 500 || res.status === 404 || res.status === 200)) {
+    // Busy for a moment (not the daily limit): wait a little, then try the backup model, then the main one once more.
+    if (!res.ok && !res.daily && models[1] && models[1] !== models[0] && (res.status === 429 || res.status >= 500 || res.status === 404 || res.status === 200)) {
+      if (res.status === 429) await sleep(1200);
       res = await ask(key, models[1], full, wantJson, think);
+      if (!res.ok && !res.daily && res.status === 429) { await sleep(2500); res = await ask(key, models[0], full, wantJson, think); }
     }
-    if (!res.ok) return json({ error: res.status === 429 ? "busy" : "ai_failed" }, 502);
+    if (!res.ok) {
+      // A failed answer doesn't cost the student one of their daily uses.
+      await admin.rpc("refund_ai", { p_user: user.id });
+      if (res.daily) { const until = await setCapped(res.reset); return json({ error: "daily_cap", reset: until }, 503); }
+      return json({ error: res.status === 429 ? "busy" : "ai_failed" }, 502);
+    }
     return json({ text: res.text, used: use.used, limit: use.limit, plan: use.plan });
   } catch (e) {
     console.error("server", e);

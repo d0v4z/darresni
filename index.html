@@ -1702,7 +1702,7 @@ function makeBackendAI(){
     const r=await fetch(FN_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token,'apikey':SB_KEY},body:JSON.stringify(body)});
     const d=await r.json().catch(()=>({}));
     if(r.status===429&&d.error==='limit'){try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:d.limit}))}catch(e){}renderUsage();limitModal();throw{code:'limit_reached'}}
-    if(!r.ok)throw{code:d.error==='busy'?'rate_limited':(d.error||'server')};
+    if(!r.ok)throw{code:d.error==='busy'?'rate_limited':(d.error||'server'),reset:d.reset};
     if(d.limit)LIMIT=d.limit;try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:d.used||0}))}catch(e){}renderUsage();
     if(opts.onText)opts.onText({text:d.text,delta:d.text});return {text:d.text,truncated:false}}
   const f=(input,opts)=>call(input,opts,false);f.json=async(input,opts)=>parseJSON((await call(input,opts,true)).text);f.limits=async()=>({images:true});return f}
@@ -1757,7 +1757,8 @@ function setAiState(){const el=$('#aiState');if(el)el.textContent=ai?t('ai_on'):
   setAiState();if(dict)$('#dMic').hidden=false;if(tts)$('#dSpk').hidden=false})();
 function aiErr(e){if(e&&e.code==='pro_only')return 'This is a Pro feature. Try Pro free for 7 days from Settings.';const c=e&&e.code;if(c==='limit_reached')return "You've used today's free AI uses. They come back tomorrow, or go Pro.";if(c==='not_signed_in')return 'Please log in again to use the AI.';if(c==='no_vision')return 'Reading photos is coming soon. Type or paste the text for now.';if(c==='ai_failed'||c==='server')return 'The AI is busy right now. Try again in a moment.';if(c==='ai_off')return 'AI tools are paused for maintenance. Please try again later.';if(c==='disabled')return 'Your account is disabled. Contact Darresni for help.';
   if(e&&e.code==='not_granted'){ai=null;setAiState();return 'Live AI is turned off for this page, so you are seeing sample content.'}
-  if(e&&e.code==='rate_limited')return 'Too many requests at once. Wait a minute and try again.';return 'Something went wrong. Please try again.'}
+  if(e&&e.code==='daily_cap'){const at=e.reset?new Date(e.reset).toLocaleTimeString(lang==='ar'?'ar-LB':lang,{hour:'numeric',minute:'2-digit'}):'';return `Darresni's AI is taking a break: it reached its limit for today${at?' and is back at '+at:''}. This didn't use any of your AI uses.`}
+  if(e&&e.code==='rate_limited')return "The AI is busy right now. Wait a few seconds and try again. This didn't use any of your AI uses.";return 'Something went wrong. Please try again.'}
 let LIMIT=5;const today=()=>new Date().toISOString().slice(0,10);
 function usage(){let u=store.get('use',null);if(!u||u.d!==today())u={d:today(),n:0};return u}
 function renderUsage(){const u=usage(),l=Math.max(0,LIMIT-u.n);const a=$('#useN');if(!a)return;a.textContent=l;$('#useBar').style.width=l/LIMIT*100+'%';$('#useM').textContent=l+' / '+LIMIT}
@@ -2165,7 +2166,9 @@ async function generate(text,L,useSample,opts){opts=opts||{};closeModal();
 ${opts.topic?'Use only well-established facts. If the topic is unclear, use its most common meaning at this level.':'Use only facts from the lesson.'}
 ${opts.topic?'TOPIC':'LESSON'}:
 """${text.slice(0,MAXC)}"""`;
-    const r=await ai.json(prompt,{modelTier:'default'});clearInterval(ticker);data=valid(r);if(!data)throw{code:'bad'};gstep(4);await wait(400)}}
+    /* one quiet retry if the AI is busy or sends back a broken study set */
+    let err=null;for(let a=0;a<2&&!data;a++){try{data=valid(await ai.json(prompt,{modelTier:'default'}));if(!data)err={code:'bad'}}catch(x){err=x;if(['daily_cap','limit_reached','not_signed_in','ai_off','disabled'].includes(x&&x.code))break}if(!data&&a===0)await wait(1500)}
+    clearInterval(ticker);if(!data)throw err||{code:'bad'};gstep(4);await wait(400)}}
   catch(e){clearInterval(GEN&&GEN.t);GEN=null;closeModal();toast(e&&e.code==='bad'?"The study set didn't come out right. Please try again.":aiErr(e));return}
   clearInterval(GEN&&GEN.t);GEN=null;
   const src=opts.topic?[data.title,data.intro,...data.sections.map(x=>x.h+'\n'+x.points.join('\n')+(x.formula?'\n'+x.formula:'')+(x.tip?'\nTip: '+x.tip:''))].join('\n\n').replace(/\*\*/g,''):text;

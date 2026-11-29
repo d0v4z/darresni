@@ -45,7 +45,16 @@ Deno.serve(async (req) => {
 
     switch (a) {
       case "login": await log("login", null, { ip }); return json({ ok: true });
-      case "stats": { const { data, error } = await db.rpc("admin_stats"); if (error) throw error; return json(data); }
+      case "stats": {
+        const { data, error } = await db.rpc("admin_stats"); if (error) throw error;
+        const { data: st } = await db.from("ai_status").select("capped_until").eq("id", 1).maybeSingle();
+        return json({ ...data, ai_capped_until: st?.capped_until && Date.parse(st.capped_until) > Date.now() ? st.capped_until : null });
+      }
+      case "ai_uncap": {
+        const { error } = await db.from("ai_status").update({ capped_until: null, updated_at: new Date().toISOString() }).eq("id", 1);
+        if (error) throw error;
+        await log("ai_uncap", null); return json({ ok: true });
+      }
       case "users": { const { data, error } = await db.rpc("admin_users"); if (error) throw error; return json(data); }
       case "user": { const { data, error } = await db.rpc("admin_user", { p_user: need() }); if (error) throw error; return json(data); }
       case "set_plan": {
