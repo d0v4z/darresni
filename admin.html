@@ -14,7 +14,7 @@
    IDEA: the Darresni night desk again, now the teacher's side of it
    PICTURE: the dashboard numbers and charts are the picture
    COLOUR and TYPE: logo navy-black, purple accent, green/red for state; Outfit
-   LAYOUT: sidebar (Dashboard, Students, Settings, Activity) + content; stacks on phones */
+   LAYOUT: sidebar (Dashboard, Students, Reviews, Settings, Activity) + content; stacks on phones */
 :root{color-scheme:dark;--bg:#04050f;--card:#0b0e24;--card2:#11143a;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--ink:#f4f3ff;--mute:#a0a2c8;--p:#7d5df3;--p2:#a993ff;--hi:#ffd166;--ok:#4ade80;--bad:#fb7185;--f:"Outfit",system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -31,6 +31,8 @@ input,select,textarea{font:16px var(--f);color:var(--ink);background:var(--card)
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(125,93,243,.25)}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#d3d3ee;font-weight:500}
 .brand{display:flex;align-items:center;gap:10px;font:800 20px var(--f);color:var(--ink);text-decoration:none}.brand img{width:36px;height:36px;border-radius:10px}.brand i{font-style:normal;color:var(--p2)}
+.stars{color:var(--hi);letter-spacing:2px;font-size:18px}.stars i{font-style:normal;color:rgba(255,255,255,.15)}
+.rvl{display:grid;gap:12px;margin-top:16px}.rvc{margin-top:0}.rvh{display:flex;justify-content:space-between;align-items:center;gap:10px}.rvb{margin:10px 0 6px;font-size:16px;line-height:1.6;white-space:pre-wrap}.rva{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .t-pro{background:rgba(255,209,102,.15);color:var(--hi)}.t-free{background:rgba(255,255,255,.07);color:var(--mute)}.t-off{background:rgba(251,113,133,.15);color:#ffc2cc}.t-on{background:rgba(74,222,128,.14);color:var(--ok)}
 /* login */
@@ -98,6 +100,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#d3d3ee;
  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .8 3.2 2.6 3.6 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-site" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -147,10 +150,10 @@ function logout(msg){PW='';ss.set('');$('#appView').hidden=true;$('#loginView').
 document.addEventListener('click',e=>{if(e.target.closest('[data-logout]'))logout()});
 
 /* nav */
-const NAV=[['dash','Dashboard','dash'],['users','Students','users'],['settings','Settings','gear'],['log','Activity log','log']];
+const NAV=[['dash','Dashboard','dash'],['users','Students','users'],['reviews','Reviews','star'],['settings','Settings','gear'],['log','Activity log','log']];
 function renderNav(){const h=NAV.map(n=>`<button class="nv${view===n[0]?' on':''}" data-nav="${n[0]}"><svg><use href="#i-${n[2]}"/></svg>${n[1]}</button>`).join('');$('#navSide').innerHTML=h;$('#navTop').innerHTML=h+'<button class="nv" data-logout>Log out</button>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b)go(b.dataset.nav)});
-function go(v){view=v;renderNav();$('#main').innerHTML='<p class="mute">Loading…</p>';({dash:vDash,users:vUsers,settings:vSettings,log:vLog})[v]().catch(err=>{if(err.message!=='auth')$('#main').innerHTML=`<div class="empty">${esc(err.message)}</div>`})}
+function go(v){view=v;renderNav();$('#main').innerHTML='<p class="mute">Loading…</p>';({dash:vDash,users:vUsers,reviews:vReviews,settings:vSettings,log:vLog})[v]().catch(err=>{if(err.message!=='auth')$('#main').innerHTML=`<div class="empty">${esc(err.message)}</div>`})}
 function start(){$('#loginView').hidden=true;$('#appView').hidden=false;go('dash')}
 
 /* dashboard */
@@ -233,7 +236,23 @@ async function vSettings(){const r=await api('settings');SETTINGS=r.data||{};con
     try{await api('change_admin_password',{newPassword:a});PW=a;ss.set(a);$('#nAdm').value='';$('#nAdm2').value='';toast('Admin password changed.')}catch(err){if(err.message!=='auth')toast(err.message)}})}
 
 /* log */
-const ACT={login:'Admin logged in',grant_pro:'Gave Pro',revoke_pro:'Removed Pro',reset_usage:'Reset AI uses',disable:'Disabled account',enable:'Enabled account',set_password:'Set a new password',rename:'Renamed student',delete_user:'Deleted account',save_settings:'Saved settings',change_admin_password:'Changed admin password'};
+const ACT={review_approved:'Approved a review',review_hidden:'Hid a review',review_pending:'Put a review back to waiting',review_delete:'Deleted a review',login:'Admin logged in',grant_pro:'Gave Pro',revoke_pro:'Removed Pro',reset_usage:'Reset AI uses',disable:'Disabled account',enable:'Enabled account',set_password:'Set a new password',rename:'Renamed student',delete_user:'Deleted account',save_settings:'Saved settings',change_admin_password:'Changed admin password'};
+let REV=[],rf='pending';
+const stars=n=>'<span class="stars" aria-label="'+n+' out of 5">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></span>';
+async function vReviews(){const [R,U]=await Promise.all([api('reviews'),USERS.length?Promise.resolve(USERS):api('users')]);REV=R;USERS=U;drawReviews()}
+function drawReviews(){const c={pending:0,approved:0,hidden:0};REV.forEach(r=>c[r.status]++);const L=REV.filter(r=>rf==='all'||r.status===rf);
+  const ap=REV.filter(r=>r.status==='approved'),avg=ap.length?(ap.reduce((a,r)=>a+r.rating,0)/ap.length).toFixed(1):'–';
+  $('#main').innerHTML=`<div class="top"><div><h1>Reviews</h1><p class="mute">Students write these in the app. Only reviews you approve show on the homepage.</p></div></div>
+  <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div class="st"><b>${c.pending}</b><span>waiting for you</span></div><div class="st"><b>${c.approved}</b><span>on the homepage</span></div><div class="st"><b>${avg}</b><span>average stars shown</span></div></div>
+  <div class="tools" style="margin-top:18px"><div class="chips">${[['pending','Waiting'],['approved','Approved'],['hidden','Hidden'],['all','All']].map(x=>`<button class="chip${rf===x[0]?' on':''}" data-rf="${x[0]}">${x[1]}${x[0]!=='all'?' ('+c[x[0]]+')':''}</button>`).join('')}</div></div>
+  ${L.length?`<div class="rvl">${L.map(r=>{const u=USERS.find(x=>x.id===r.user_id);return `<div class="box rvc"><div class="rvh">${stars(r.rating)}<span class="tag ${r.status==='approved'?'t-on':r.status==='hidden'?'t-off':'t-pro'}">${{pending:'Waiting',approved:'On homepage',hidden:'Hidden'}[r.status]}</span></div>
+    <p dir="auto" class="rvb">${esc(r.body)}</p><p class="small mute">${esc(r.display_name)}${r.grade?' · '+esc(r.grade):''}${u?' · '+esc(u.email):''} · ${esc(new Date(r.updated_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</p>
+    <div class="rva">${r.status!=='approved'?`<button class="btn good sm" data-rs="approved" data-rid="${r.id}">Show on homepage</button>`:''}${r.status!=='hidden'?`<button class="btn gho sm" data-rs="hidden" data-rid="${r.id}">Hide</button>`:''}<button class="btn bad sm" data-rdel="${r.id}">Delete</button></div></div>`}).join('')}</div>`
+    :`<div class="empty">${rf==='pending'?'No reviews waiting. Students can write one from Settings in the app, and the app asks them after a few study sessions.':'Nothing here yet.'}</div>`}`}
+document.addEventListener('click',async e=>{const f=e.target.closest('[data-rf]');if(f){rf=f.dataset.rf;drawReviews();return}
+  const b=e.target.closest('[data-rs]');if(b){b.disabled=true;try{await api('review_status',{reviewId:+b.dataset.rid,status:b.dataset.rs});const r=REV.find(x=>x.id===+b.dataset.rid);if(r)r.status=b.dataset.rs;toast(b.dataset.rs==='approved'?'Now showing on the homepage.':'Review hidden.');drawReviews()}catch(err){toast(err.message);b.disabled=false}return}
+  const d=e.target.closest('[data-rdel]');if(d){if(!confirmDel(d))return;d.disabled=true;try{await api('review_delete',{reviewId:+d.dataset.rdel});REV=REV.filter(x=>x.id!==+d.dataset.rdel);toast('Review deleted.');drawReviews()}catch(err){toast(err.message);d.disabled=false}}});
+function confirmDel(btn){if(btn.dataset.sure)return true;btn.dataset.sure='1';btn.textContent='Tap again to delete';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.textContent='Delete'}},3000);return false}
 async function vLog(){const [L,U]=await Promise.all([api('log'),USERS.length?Promise.resolve(USERS):api('users')]);USERS=U;const em=Object.fromEntries(U.map(u=>[u.id,u.email]));
   $('#main').innerHTML=`<div class="top"><div><h1>Activity log</h1><p class="mute">The last 200 admin actions.</p></div></div>
   ${L.length?`<div class="box scroll" style="padding:6px 14px;margin-top:0"><table class="tbl"><thead><tr><th>When</th><th>Action</th><th>Student</th><th>Details</th></tr></thead><tbody>${L.map(x=>`<tr><td data-l="When">${esc(new Date(x.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</td><td><b>${esc(ACT[x.action]||x.action)}</b></td><td data-l="Student">${esc(x.target?(em[x.target]||(x.detail&&x.detail.email)||'deleted student'):'–')}</td><td class="mute" data-l="Details">${esc(x.detail?(x.action==='grant_pro'?(x.detail.months==='lifetime'?'lifetime':x.detail.months+' months'):x.action==='save_settings'?'AI '+(x.detail.ai_enabled?'on':'off')+', free limit '+x.detail.free_limit:x.action==='login'?'':x.detail.name||''):'')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No activity yet.</div>'}`}

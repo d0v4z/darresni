@@ -107,6 +107,21 @@ Deno.serve(async (req) => {
         if (error) throw error;
         await log("save_settings", null, clean); return json({ ok: true, data: clean });
       }
+      case "reviews": { const { data, error } = await db.from("reviews").select("id, user_id, display_name, grade, rating, body, lang, status, created_at, updated_at").order("updated_at", { ascending: false }).limit(500); if (error) throw error; return json(data); }
+      case "review_status": {
+        const rid = Number(body.reviewId); const st = String(body.status ?? "");
+        if (!Number.isInteger(rid) || !["approved", "hidden", "pending"].includes(st)) return json({ error: "bad_request" }, 400);
+        const { error } = await db.from("reviews").update({ status: st }).eq("id", rid);
+        if (error) throw error;
+        await log("review_" + st, null, { review: rid }); return json({ ok: true });
+      }
+      case "review_delete": {
+        const rid = Number(body.reviewId);
+        if (!Number.isInteger(rid)) return json({ error: "bad_request" }, 400);
+        const { error } = await db.from("reviews").delete().eq("id", rid);
+        if (error) throw error;
+        await log("review_delete", null, { review: rid }); return json({ ok: true });
+      }
       case "log": { const { data, error } = await db.from("admin_log").select("*").order("at", { ascending: false }).limit(200); if (error) throw error; return json(data); }
       case "change_admin_password": {
         const pw = String(body.newPassword ?? "");
