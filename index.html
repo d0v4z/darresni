@@ -1198,7 +1198,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 <!-- ================= HOME ================= -->
 <div class="view" id="v-home">
 <header class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a>
+  <a class="brand" href="#welcome"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a>
   <nav class="navl">
     <button class="lnk" data-go="features" data-i="nav_feat">Features</button>
     <button class="lnk" data-go="exams" data-i="nav_exams">Official exams</button>
@@ -1617,7 +1617,7 @@ let pendingGo=null;
 function route(){let h=location.hash.slice(1);if(h.startsWith('@')&&h.length>1){$$('.view').forEach(x=>x.hidden=x.id!=='v-user');closeDrawer();closeUMenu();showPublicProfile(decodeURIComponent(h.slice(1)));window.scrollTo(0,0);return}
   document.title='Darresni.AI';const parts=h.split('/');let v=parts[0];closeUMenu();
   /* #welcome is the public homepage, even when you're logged in */
-  const welcome=v==='welcome';if(welcome)v='home';if(!VIEWS.includes(v))v='home';
+  const welcome=v==='welcome'||v==='';if(welcome)v='home';if(!VIEWS.includes(v))v='home';
   if((v==='signup'||v==='login')&&signedIn()){history.replaceState(null,'',location.pathname+'#home');v='home'}
   const sIn=signedIn();$$('[data-out]').forEach(x=>x.hidden=sIn);$$('[data-in]').forEach(x=>x.hidden=!sIn);
   if(v==='app'&&parts[1]){const s0=lib.find(x=>x.id===parts[1]);if(s0){pendingGo={v:'set',set:s0,tab:parts[2]||'learn'}}}
@@ -1727,7 +1727,7 @@ if(BACKEND){$$('.google,.form .or,.form .note').forEach(x=>x.hidden=true);$$('[d
   (async()=>{try{await sbLoad();try{const {data:sd}=await sb.from('app_settings').select('data').eq('id',1).maybeSingle();applySettings(sd&&sd.data)}catch(e){}loadReviews();
     const {data:{session:s}}=await sb.auth.getSession();if(s)await onSession(s);
     sb.auth.onAuthStateChange((ev,s2)=>{if(ev==='TOKEN_REFRESHED'&&s2)session=s2;if(ev==='SIGNED_OUT'){session=null;ai=null;setAiState()}});
-    authReady=true;if(s&&(FROM_LINK||['#signup','#login',''].includes(location.hash))){history.replaceState(null,'',location.pathname+'#home')}route()}
+    authReady=true;if(s&&(FROM_LINK||['#signup','#login'].includes(location.hash))){history.replaceState(null,'',location.pathname+'#home')}route()}
   catch(e){authReady=true;console.warn(e)}})()}
 
 
