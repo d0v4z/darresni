@@ -1,5 +1,6 @@
 // Darresni podcast voices: turns one podcast line into speech.
-// Checks the student is signed in, counts the characters they use per day,
+// Podcast voices are a Pro feature (the 7-day trial counts). Checks the student is signed in,
+// counts the characters they use per day,
 // then asks a free text-to-speech model through OpenRouter. The key stays on the server.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -95,6 +96,7 @@ Deno.serve(async (req: Request) => {
       if (use.reason === "off") return json({ error: "ai_off" }, 503);
       if (use.reason === "feature_off") return json({ error: "feature_off" }, 403);
       if (use.reason === "disabled") return json({ error: "disabled" }, 403);
+      if (use.reason === "pro_only") return json({ error: "pro_only" }, 403);
       return json({ error: "voice_limit", limit: use.limit }, 429);
     }
     const extra = { "x-tts-used": String(use.used), "x-tts-limit": String(use.limit) };
