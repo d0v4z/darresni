@@ -11,6 +11,6 @@
 :where([data-theme=light]) .upg{color:#2b1a00}
 :where([data-theme=light]) mark{background:rgba(255,209,102,.55);color:inherit}
 :where([data-theme=light]) .plk{background:rgba(245,165,36,.18);color:#8a4f00}
-:where([data-theme=light]) .btn.pri,:where([data-theme=light]) .face.f1,:where([data-theme=light]) .srctx summary,:where([data-theme=light]) .dni,:where([data-theme=light]) .fab{color:#fff}
+:where([data-theme=light]) .btn.pri,:where([data-theme=light]) .face.f1,:where([data-theme=light]) .srctx summary,:where([data-theme=light]) .dni{color:#fff}
 :where([data-theme=light]) .face.f1 small{color:rgba(255,255,255,.75)}
 :where([data-theme=light]) .btn.bad{color:#be123c}:where([data-theme=light]) .btn.good{color:#15803d}

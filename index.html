@@ -1008,6 +1008,77 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
  .srcb{border-radius:18px;padding:10px}
 }
 @media(max-width:420px){.thc>span:last-child{font-size:12px}.atop .fpill{display:none}}
+
+/* ===== calmer, flatter look: no gradients on buttons, no glows, no emoji tiles ===== */
+.btn.pri{background:var(--p);box-shadow:none}
+.btn.pri:hover{background:var(--p3);box-shadow:none}
+.btn.pri::after{display:none}
+.lgo,.calm .lgo{animation:none}
+.upg{background:#f5b638;box-shadow:none;color:#2b1a00}.upg:hover{background:#ffc552;transform:none}
+.asks{background:var(--p)}
+.fab{background:var(--card2);border:1px solid var(--line2);box-shadow:0 12px 30px -14px rgba(0,0,0,.6)}:where([data-theme=light]) .fab{box-shadow:0 12px 30px -14px rgba(40,30,90,0.18)}
+.ava,.pfava,.pava{background:var(--p);box-shadow:none}
+.studio{background:var(--bg)}
+.genf{background:var(--bg)}.genm{background:none}
+.genbar i{background:var(--p);animation:none}
+.lhero{gap:0}
+.lcard{background:var(--card);border:1px solid var(--line2);box-shadow:none}
+.ls.next .lnum{box-shadow:none;animation:none;border-color:var(--p)}
+.ls.next .lcard{box-shadow:none}
+.tools4.ai .tool{background:var(--card);border-color:var(--line2)}
+.player,.tfcard{background:var(--card);border-color:var(--line2)}
+.face.f1{background:var(--p);box-shadow:none}
+.dnew{background:var(--card);border-color:var(--line2)}.dnew:hover{box-shadow:none;border-color:var(--p)}
+.rtag,.rtag.r-founder,.rtag.r-cofounder{background:var(--hov)}
+.gdk{background:var(--ok);box-shadow:none;width:80px;height:80px}.gdk svg{width:42px;height:42px}
+.gstart{animation:none}
+.lessi{background:var(--hov);font-size:20px}
+.lmk{display:grid;place-items:center;width:100%;height:100%;font:700 15px var(--f);color:var(--p2)}
+.remo,.sjump i{background:var(--hov)}
+.askbox{background:var(--card);box-shadow:none}
+.askbox.hint{border-color:var(--p);box-shadow:0 0 0 4px rgba(125,93,243,.2)}
+.askm::before,.askm::after{display:none}.askm{animation:none;width:72px;height:72px}.askm img{width:72px;height:72px;border-radius:20px;box-shadow:none}
+.mbox .seg{width:100%}
+/* the file picker is a real button now */
+.fpick{border:1px dashed var(--line2);border-radius:18px;padding:22px 18px;text-align:center;transition:border-color .2s,background .2s}
+.fpick.over{border-color:var(--p);background:rgba(125,93,243,.08)}
+.fpb{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.fpb .btn{cursor:pointer}
+.fpick .lim{color:var(--p2);margin-top:4px}
+/* sidebar can be hidden */
+.shead{display:flex;align-items:center;justify-content:space-between;gap:8px}.shead .brand{min-width:0}
+.sidec{width:36px;height:36px;min-height:36px;border-radius:10px;flex:none}.sidec svg{width:18px;height:18px}
+.sidet{display:none}
+.app.side-off{grid-template-columns:minmax(0,1fr)}.app.side-off .side{display:none}.app.side-off .sidet{display:inline-flex}
+/* AI is thinking / typing */
+.thinking{display:inline-flex;align-items:center;gap:10px;color:var(--mute)}
+.tdots{display:inline-flex;gap:4px}.tdots i{width:7px;height:7px;border-radius:50%;background:var(--p2);opacity:.35;animation:tdot 1.2s ease-in-out infinite}
+.tdots i:nth-child(2){animation-delay:.15s}.tdots i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.tlab{background:linear-gradient(90deg,var(--mute) 0%,var(--ink) 50%,var(--mute) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tshim 1.8s linear infinite}
+@keyframes tshim{from{background-position:200% 0}to{background-position:0 0}}
+.typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-inline-start:3px;vertical-align:-2px;background:var(--p2);animation:tcaret .9s steps(1) infinite}
+@keyframes tcaret{50%{opacity:0}}
+.bub.bot .thinking{padding:2px 0}
+.genb{top:4px;right:-26px;width:64px;height:40px;border-radius:20px;background:var(--card2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:none}
+.genb i{width:7px;height:7px;border-radius:50%;background:var(--p2);animation:tdot 1.2s ease-in-out infinite}.genb i:nth-child(2){animation-delay:.15s}.genb i:nth-child(3){animation-delay:.3s}
+.genm img{animation:bob 3s ease-in-out infinite}
+/* explain simpler in notes */
+.nedw{position:relative}
+.nsx{position:absolute;inset:0;pointer-events:none}
+.nsxb{position:absolute;inset-inline-end:clamp(10px,2vw,22px);pointer-events:auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--mute);font:600 13px var(--f);cursor:pointer;opacity:.75;transition:opacity .2s,color .2s,border-color .2s}
+.nsxb:hover{opacity:1;color:var(--ink);border-color:var(--p)}.nsxb svg{width:15px;height:15px;color:var(--p2)}
+.ned h2{padding-inline-end:170px}
+.ntb-x{padding:0 12px;border:1px solid var(--line2);border-radius:999px}.ntb-x svg{color:var(--p2)}
+.ned blockquote.nai b{display:block;font-size:.8em;text-transform:uppercase;letter-spacing:.05em;color:#38bdf8;margin-bottom:4px;font-style:normal}
+.nbub{position:fixed;z-index:60;display:flex;align-items:center;gap:2px;padding:4px;border-radius:14px;background:var(--pop);border:1px solid var(--line2);box-shadow:0 16px 40px -16px rgba(0,0,0,.7);animation:umin .15s}:where([data-theme=light]) .nbub{box-shadow:0 16px 40px -16px rgba(40,30,90,0.21)}
+.nbub button{display:inline-flex;align-items:center;gap:6px;min-width:34px;height:34px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 14px var(--f);cursor:pointer}.nbub button:hover{background:var(--hov)}.nbub svg{width:16px;height:16px;color:var(--p2)}
+.nbub>span{width:1px;height:20px;background:var(--line2);margin:0 2px}
+.fpop .on{background:var(--hov)}
+.genb::before,.genb::after{display:none}
+.csug{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0 0 14px}.csug button{min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--ink);font:500 14px var(--f);cursor:pointer;text-align:start}.csug button:hover{border-color:var(--p)}
+.chello{margin:0;padding:6px 2px 10px}.chello img{width:52px;margin-bottom:6px}.chello h3{font-size:21px}.chello p{margin:4px auto 14px;font-size:14px}
+
+@media(max-width:900px){.sidet,.app.side-off .sidet{display:none}.nsxb span{display:none}.nsxb{padding:0;width:32px;justify-content:center}.ned h2{padding-inline-end:44px}.ntb-x span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.mock{transform:none!important}}
 /* ===== LIGHT THEME VARIABLES ===== */
 :root[data-theme=light]{color-scheme:light;--bg:#f6f4fc;--bg2:#efecf9;--card:#ffffff;--card2:#f3f0fd;--line:rgba(30,24,80,.1);--line2:rgba(30,24,80,.17);--ink:#17152e;--mute:#5d5b7d;--p:#6d4ef0;--p2:#5b3fd9;--p3:#4f35c8;--ok:#15803d;--bad:#e11d48;--side:#fbfaff;--hov:rgba(30,24,80,.05);--top:rgba(246,244,252,.86);--hit:#9a5700;--pop:#ffffff;--wrgb:30,24,80}
@@ -1023,7 +1094,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 :where([data-theme=light]) .upg{color:#2b1a00}
 :where([data-theme=light]) mark{background:rgba(255,209,102,.55);color:inherit}
 :where([data-theme=light]) .plk{background:rgba(245,165,36,.18);color:#8a4f00}
-:where([data-theme=light]) .btn.pri,:where([data-theme=light]) .face.f1,:where([data-theme=light]) .srctx summary,:where([data-theme=light]) .dni,:where([data-theme=light]) .fab{color:#fff}
+:where([data-theme=light]) .btn.pri,:where([data-theme=light]) .face.f1,:where([data-theme=light]) .srctx summary,:where([data-theme=light]) .dni{color:#fff}
 :where([data-theme=light]) .face.f1 small{color:rgba(255,255,255,.75)}
 :where([data-theme=light]) .btn.bad{color:#be123c}:where([data-theme=light]) .btn.good{color:#15803d}
 /* ===== END LIGHT THEME VARIABLES ===== */
@@ -1108,6 +1179,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-blog" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-side" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9.5 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2l2.6 2.2 3.4-.4.9 3.3 3 1.7-1.3 3.2 1.3 3.2-3 1.7-.9 3.3-3.4-.4L12 22l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.4 12 2.1 8.8l3-1.7.9-3.3 3.4.4z" fill="currentColor"/><path d="M8.5 12.3l2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
@@ -1324,7 +1396,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 <!-- ================= APP ================= -->
 <div class="view app" id="v-app" hidden>
   <aside class="side">
-    <a class="brand" href="#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a>
+    <div class="shead"><a class="brand" href="#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a><button class="x sidec" data-sidet aria-label="Hide the sidebar" title="Hide the sidebar"><svg><use href="#i-side"/></svg></button></div>
     <a class="btn pri w100 snew" href="#home"><svg><use href="#i-plus"/></svg><span>New lesson</span></a>
     <button class="nv" data-v="home"><svg><use href="#i-home"/></svg><span>Dashboard</span></button>
     <button class="nv" data-v="lib"><svg><use href="#i-lib"/></svg><span data-i="s_lib">My library</span></button>
@@ -1339,6 +1411,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
   <div class="acol">
     <header class="atop">
       <a class="brand mob" href="#home" aria-label="Darresni home"><img src="mark.png" alt=""></a>
+      <button class="tb ic sidet" id="sideT" aria-label="Hide the sidebar" aria-pressed="false" title="Hide the sidebar (Ctrl+\)"><svg><use href="#i-side"/></svg></button>
       <nav class="crumb" id="crumb" aria-label="You are here"></nav>
       <div class="atr">
         <span class="fpill" hidden></span>
@@ -1397,6 +1470,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<mark>$1</mark>');
 const plain=s=>String(s??'').replace(/\*\*|__|^#{1,6}\s*/gm,'');
+const thinkingHTML=(l)=>`<span class="thinking" role="status"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tlab">${esc(l||'Thinking')}</span></span>`;
+function streamTo(el,t){if(!el)return;el.classList.add('typing');el.textContent=t}
+function doneTo(el,t){if(!el)return;el.classList.remove('typing');if(t!==undefined)el.textContent=t}
 
 /* ============ BACKEND (Supabase) ============ */
 const BACKEND=!(window.claude&&window.claude.use);
@@ -1776,6 +1852,11 @@ function enterApp(){applyLevel();renderPlanBox();applyLocks();renderMe();if(BACK
   if(pendingGo){const p=pendingGo;pendingGo=null;if(p.set){cur=p.set;tab=p.tab||'learn'}go(p.v,p.opts)}else if(!main().innerHTML||(u&&u.onboarded===false))go('home');
   if(u&&u.onboarded===false)startOnb()}
 /* open any app view from anywhere: the studio, the account menu or the tools sheet */
+/* the sidebar can be hidden */
+function applySide(){const off=!!store.get('sideOff',false),a=$('#v-app');a.classList.toggle('side-off',off);const b=$('#sideT');if(b){b.setAttribute('aria-pressed',off);const l=off?'Show the sidebar':'Hide the sidebar';b.setAttribute('aria-label',l);b.title=l+' (Ctrl+\\)'}}
+function toggleSide(){store.set('sideOff',!store.get('sideOff',false));applySide();if(view==='set'&&tab==='notes')setTimeout(placeSecBtns,50)}
+$('#sideT').addEventListener('click',toggleSide);document.addEventListener('click',e=>{if(e.target.closest('[data-sidet]'))toggleSide()});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='\\'&&!$('#v-app').hidden){e.preventDefault();toggleSide()}});applySide();
 function openView(v,opts){closeUMenu();if(location.hash.split('/')[0]==='#app'&&!$('#v-app').hidden){go(v,opts);return}pendingGo={v,opts};if(location.hash==='#app')route();else location.hash='app'}
 function openSet(s,t){cur=s;tab=t||'learn';openView('set')}
 const VLABEL={home:'Dashboard',lib:'My library',exams:'Official exams',up:'Upgrade',practice:'Exam practice',plan:'Study planner',focus:'Focus timer',grades:'Grade calculator',profile:'My profile',cite:'Citation maker',paper:'Paper explainer',progress:'Progress',settings:'Settings',solve:'Solve a question',grade:'Grade my answer',mock:'Mock exam',mistakes:'Mistakes notebook',insights:'Insights'};
@@ -1855,7 +1936,7 @@ const stMain=()=>$('#stMain');
 function enterStudio(){applyLevel();applyLocks();renderMe();const u=store.get('user',null);if(BACKEND&&!session&&authReady){location.hash='login';return}
   vStudio();if(u&&u.onboarded===false)startOnb()}
 function vStudio(){const u=store.get('user',null)||{},first=u.name?esc(u.name.split(' ')[0]):'',uni=LVL().level==='uni';
-  stMain().innerHTML=`<section class="askh"><div class="askm" aria-hidden="true"><img src="mark.png" alt=""><span class="askz">${ico('star')}</span></div>
+  stMain().innerHTML=`<section class="askh"><div class="askm" aria-hidden="true"><img src="mark.png" alt=""></div>
    <h1>What do you want to learn${first?', '+first:''}?</h1><p class="asksub">${greet()}. Type a topic, paste your notes or add files. Darresni turns it into a lesson with checkpoints.</p>
    <form class="askbox" id="askF"><textarea id="askT" rows="1" dir="auto" maxlength="30000" placeholder="${uni?'e.g. Big-O notation, or paste your lecture notes…':"e.g. Newton's second law, or paste your notes…"}" aria-label="What do you want to learn?"></textarea>
     <div class="askbar"><button type="button" class="askc" data-src="rec">${ico('mic')}<span>Record</span></button><button type="button" class="askc" data-src="pdf">${ico('clip')}<span>Upload</span></button><button type="button" class="askc" data-src="photo">${ico('cam')}<span>Photo</span></button>
@@ -1863,7 +1944,7 @@ function vStudio(){const u=store.get('user',null)||{},first=u.name?esc(u.name.sp
     <div class="askdrop" aria-hidden="true">${ico('plus')}Drop your files to add them</div></form>
    <div class="asksug">${homeSugg().map((x,i)=>`<button class="chipb" data-ask="${esc(x)}" style="--i:${i}">${esc(x)}</button>`).join('')}</div>
    <p class="askfmt">PDF · Word · PowerPoint · photos · text · voice</p>
-   ${lib.length?`<div class="sjump"><span>Jump back in</span>${lib.slice(0,3).map(x=>`<button data-open="${esc(x.id)}"><i>${lpEmoji(x)}</i><b dir="auto">${esc(x.title)}</b><small>${pathPct(x)}%</small></button>`).join('')}<button class="sall" data-av="lib">All lessons${ico('arrow')}</button></div>`:`<div class="sample">No lesson on you? <button data-sample>Try a sample lesson: Photosynthesis</button></div>`}</section>`;
+   ${lib.length?`<div class="sjump"><span>Jump back in</span>${lib.slice(0,3).map(x=>`<button data-open="${esc(x.id)}"><i>${lpEmoji(x)}</i><b dir="auto">${esc(x.title)}</b><small>${pathPct(x)}%</small></button>`).join('')}<button class="sall" data-av="lib">All lessons${ico('arrow')}</button></div>`:''}</section>`;
   const t0=$('#askT');if(t0&&matchMedia('(pointer:fine)').matches)setTimeout(()=>t0.focus({preventScroll:true}),80)}
 function askSubmit(){const t=$('#askT');if(!t)return;const v=t.value.trim();if(!v){t.focus();return}const u=store.get('user',null)||{},L=u.study||'English';
   const topic=v.length<400&&v.split(/\n/).length<=3;generate(v,L,false,{topic})}
@@ -1876,10 +1957,8 @@ R.addEventListener('dragover',e=>{const f=e.target.closest&&e.target.closest('#a
 R.addEventListener('dragleave',e=>{const f=e.target.closest&&e.target.closest('#askF');if(f&&!f.contains(e.relatedTarget))f.classList.remove('over')});
 R.addEventListener('drop',e=>{const f=e.target.closest&&e.target.closest('#askF');if(!f)return;e.preventDefault();f.classList.remove('over');const files=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(files.length){createModal('pdf');addFiles(files)}});
 R.addEventListener('click',e=>{const s=e.target.closest('[data-src]');if(s)createModal(s.dataset.src);
-  const sg=e.target.closest('[data-ask]');if(sg){const t=$('#askT');t.value=sg.dataset.ask;t.dispatchEvent(new Event('input',{bubbles:true}));askSubmit();return}
-  if(e.target.closest('[data-sample]'))generate(SAMPLE_TEXT,'English',true)})}
+  const sg=e.target.closest('[data-ask]');if(sg){const t=$('#askT');t.value=sg.dataset.ask;t.dispatchEvent(new Event('input',{bubbles:true}));t.focus();t.setSelectionRange(t.value.length,t.value.length);return}})}
 main().addEventListener('click',e=>{
-  if(e.target.closest('[data-sample]'))generate(SAMPLE_TEXT,'English',true);
   const v2=e.target.closest('[data-v2]');if(v2)go(v2.dataset.v2);
   if(e.target.closest('[data-new2]'))createModal('paste');
   if(e.target.closest('[data-redo]'))startOnb();
@@ -1889,19 +1968,22 @@ main().addEventListener('click',e=>{
 const modalRoot=$('#modalRoot');
 function closeModal(){modalRoot.innerHTML='';if(dict&&recOn){try{dict.stop().catch(()=>{})}catch(e){}}}
 function createModal(src){
-  modalRoot.innerHTML=`<div class="modal" id="cm"><div class="mbox" role="dialog" aria-label="Create a study set">
-   <div class="top"><h2>New study set</h2><button class="x" data-close aria-label="Close">×</button></div>
+  modalRoot.innerHTML=`<div class="modal" id="cm"><div class="mbox" role="dialog" aria-label="New lesson">
+   <div class="top"><h2>New lesson</h2><button class="x" data-close aria-label="Close">×</button></div>
    <div class="seg" id="srcSeg">${[['paste','Paste'],['pdf','Files'],['photo','Photos'],['rec','Record']].map(x=>`<button data-s="${x[0]}">${x[1]}</button>`).join('')}</div>
    <div id="srcBody" style="margin-top:16px"></div>
    <div class="flist" id="fList" aria-live="polite"></div>
    <textarea id="cText" rows="8" placeholder="Your lesson text appears here. You can edit it before creating." dir="auto" style="margin-top:14px"></textarea>
-   <div class="mrow2"><label class="field" style="margin:0"><span>Study set language</span><select id="cLang"><option>English</option><option>French</option><option>Arabic</option></select></label></div>
+   <div class="mrow2"><label class="field" style="margin:0"><span>Lesson language</span><select id="cLang"><option>English</option><option>French</option><option>Arabic</option></select></label></div>
    <p class="msg" id="cMsg" role="status"></p>
-   <div class="lrow" style="justify-content:space-between"><button class="btn gho sm" data-fill>Use sample lesson</button><button class="btn pri" id="cGo">${ico('star')}Create study set</button></div>
+   <div class="lrow" style="justify-content:flex-end"><button class="btn pri" id="cGo">Create lesson${ico('arrow')}</button></div>
   </div></div>`;
   const setSrc=s=>{$$('#srcSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));const body=$('#srcBody');
     if(s==='paste')body.innerHTML='<p class="mute small">Paste your lesson below: from a PDF, WhatsApp, your teacher\'s notes or a website.</p>';
-    if(s==='pdf'||s==='photo')body.innerHTML=`<label class="drop" id="drop">${ico(s==='pdf'?'pdf':'cam')}<b>${s==='pdf'?'Drop files here or tap to choose':'Take or choose photos of your copybook'}</b><small>${s==='pdf'?'PDF, Word, PowerPoint, text or photos. Pick several at once.':'Pick several pages at once. Clear, straight photos work best.'}</small><small class="lim">${s==='pdf'?(LIMIT>5?'Pro reads up to 100 pages per PDF':'Free plan reads 10 pages per PDF'):'Every 3 photos use 1 AI use'}</small><input type="file" id="cFile" multiple accept="${s==='pdf'?'.pdf,.txt,.md,.docx,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*':'image/*'}" hidden></label>`;
+    if(s==='pdf'||s==='photo'){const pdf=s==='pdf',acc=pdf?'.pdf,.txt,.md,.docx,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*':'image/*';
+      body.innerHTML=`<div class="fpick" id="drop"><div class="fpb">${pdf?`<label class="btn pri lg">${ico('clip')}Choose files<input type="file" id="cFile" multiple accept="${acc}" hidden></label>`:`<label class="btn pri lg">${ico('cam')}Take a photo<input type="file" id="cCam" accept="image/*" capture="environment" hidden></label><label class="btn gho lg">${ico('img')}Choose photos<input type="file" id="cFile" multiple accept="image/*" hidden></label>`}</div>
+       <p class="small mute">${pdf?'PDF, Word, PowerPoint, text or photos. You can pick several at once, or drag them here.':'Take a photo of each page, or pick several from your gallery. Clear, straight photos work best.'}</p><p class="small lim">${pdf?(LIMIT>5?'Pro reads up to 100 pages per PDF':'Free plan reads 10 pages per PDF'):'Every 3 photos use 1 AI use'}</p></div>`}
+    const cam=$('#cCam');if(cam)cam.addEventListener('change',e=>{const x=[...e.target.files];e.target.value='';addFiles(x)});
     const f=$('#cFile');if(f){f.addEventListener('change',e=>{const x=[...e.target.files];e.target.value='';addFiles(x)});const d=$('#drop');
       d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over')});d.addEventListener('dragleave',()=>d.classList.remove('over'));
       d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');addFiles(e.dataTransfer.files)})}
@@ -1910,7 +1992,7 @@ function createModal(src){
   fq=[];fN=0;
   $('#cm').addEventListener('click',e=>{if(e.target.id==='cm'||e.target.closest('[data-close]'))closeModal();
     const rm=e.target.closest('[data-rmf]');if(rm)removeFile(rm.dataset.rmf);
-    if(e.target.closest('[data-fill]')){$('#cText').value=SAMPLE_TEXT;cmsg('Sample lesson added.')}});
+});
   $('#cGo').addEventListener('click',()=>{const txt=$('#cText').value.trim();if(txt.length<80){cmsg('Add a bit more of your lesson first, at least a paragraph.',true);return}
     generate(txt,$('#cLang').value,txt===SAMPLE_TEXT.trim()&&$('#cLang').value==='English',{files:fq.filter(x=>x.st==='done'&&x.f).map(x=>({f:x.f,name:x.name,kind:x.kind})),rec:!fq.length&&$$('#srcSeg button.on[data-s="rec"]').length>0})});
   const uu=store.get('user',null);if(uu&&uu.study)$('#cLang').value=uu.study;
@@ -2017,11 +2099,11 @@ async function runFiles(){if(fBusy)return;fBusy=true;
 const GSTEPS=['Reading your lesson','Writing your notes','Making flashcards','Building your quiz'];
 let GEN=null;
 function genScreen(title,topic){const steps=topic?['Researching your topic…','Writing your lesson…','Building your checkpoints…','Making flashcards and quizzes…']:['Reading your material…','Writing your notes…','Building your checkpoints…','Making flashcards and quizzes…'];
-  modalRoot.innerHTML=`<div class="genf" role="status" aria-live="polite"><div class="genm"><img src="mark.png" alt=""><div class="genb" id="genB">💡</div></div><small class="genk">Writing your lesson</small><h1 id="genT" dir="auto">${esc(title||'Your lesson')}</h1>
+  modalRoot.innerHTML=`<div class="genf" role="status" aria-live="polite"><div class="genm"><img src="mark.png" alt=""><div class="genb" aria-hidden="true"><i></i><i></i><i></i></div></div><small class="genk">Writing your lesson</small><h1 id="genT" dir="auto">${esc(title||'Your lesson')}</h1>
    <div class="genrow"><div class="genbar"><i id="genP"></i></div><span id="genPct">0%</span></div><p id="genS">${steps[0]}</p></div>`;
   clearInterval(GEN&&GEN.t);GEN={pct:0,target:8,steps,k:0,t:setInterval(()=>{if(!GEN)return;const g=GEN;if(g.pct<g.target)g.pct=Math.min(g.target,g.pct+Math.max(.4,(g.target-g.pct)*.06));else if(g.target<96)g.pct=Math.min(g.pct+.08,g.target+6>96?96:g.target+6);
     const p=$('#genP'),n=$('#genPct');if(p)p.style.width=g.pct+'%';if(n)n.textContent=Math.floor(g.pct)+'%';
-    if(Math.random()<.02){const B=$('#genB');if(B){const E=['💡','🧪','📚','✏️','🧠','🔭'];g.k=(g.k+1)%E.length;B.textContent=E[g.k];B.classList.remove('pop');void B.offsetWidth;B.classList.add('pop')}}},60)}}
+},60)}}
 function gstep(i){if(!GEN)return;GEN.target=[8,34,62,84,100][Math.min(i,4)];const st=$('#genS');if(st&&i<4){st.textContent=GEN.steps[i];st.classList.remove('in');void st.offsetWidth;st.classList.add('in')}if(i>=4){GEN.pct=100;const p=$('#genP'),n=$('#genPct');if(p)p.style.width='100%';if(n)n.textContent='100%'}}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function valid(p){if(!p||typeof p!=='object')return null;const A=x=>Array.isArray(x)?x:[],S=x=>String(x??'');
@@ -2055,7 +2137,7 @@ function genDone(set){const P=pathOf(set),d=set.data,nc=P.filter(x=>x.kind==='ch
   modalRoot.innerHTML=`<div class="genf gdone" role="dialog" aria-label="Your lesson is ready"><div class="gdk">${ico('check')}</div><small class="genk">I've done it! Your lesson is ready</small><h1 dir="auto">${esc(set.title)}</h1>
    <div class="gdchips"><span>${ico('route')}${P.filter(x=>x.kind==='part').length} parts</span><span>${ico('star')}${nc} checkpoint${nc===1?'':'s'} + final quiz</span><span>${ico('cards')}${d.terms.length} flashcards</span><span>${ico('quiz')}${d.mcq.length+d.typing.length} questions</span></div>
    <button class="btn pri lg gstart" data-gstart>Start${ico('arrow')}</button><button class="lnk" data-gnotes>Open the notes first</button></div>`;
-  confetti(60);const b=$('[data-gstart]');if(b)setTimeout(()=>b.focus(),60);
+  const b=$('[data-gstart]');if(b)setTimeout(()=>b.focus(),60);
   modalRoot.querySelector('.gdone').addEventListener('click',e=>{if(e.target.closest('[data-gstart]')){closeModal();openSet(set,'learn')}if(e.target.closest('[data-gnotes]')){closeModal();openSet(set,'notes')}})}
 function limitModal(){modalRoot.innerHTML=`<div class="modal" id="lm"><div class="mbox center"><img src="mark.png" alt="" style="width:84px;border-radius:22px"><h2 style="margin-top:14px">You've used today's 5 free AI uses</h2>
   <p class="mute" style="margin:10px auto 20px;max-width:30em">Pro gives you unlimited study sets, podcasts and questions for $4 a month, paid with Whish or cash. Your study sets still work.</p>
@@ -2068,12 +2150,21 @@ const MORE=[['test','Practice test','test'],['match','Match','match'],['tf','Tru
 const TABS=[...RAIL,...MORE];
 function vSet(){if(!cur){go('home');return}
   main().innerHTML=`<div class="setv"><nav class="rail" id="rail" role="tablist" aria-label="${esc(cur.title)}">${RAIL.map(x=>`<button class="rb" role="tab" data-tab="${x[0]}">${ico(x[2])}<span>${x[1]}</span></button>`).join('')}
-    <div class="rmore"><button class="rb" id="rMore" aria-haspopup="true" aria-expanded="false">${ico('more')}<span>More</span></button><div class="rpop" id="rpop" hidden role="menu">${MORE.map(x=>`<button role="menuitem" data-tab="${x[0]}">${ico(x[2])}<span>${x[1]}</span></button>`).join('')}</div></div></nav>
+    <div class="rmore"><button class="rb" id="rMore" aria-haspopup="menu" aria-expanded="false">${ico('more')}<span>More</span></button></div></nav>
    <div class="sbody"><div class="panel" id="panel"></div></div></div>`;
-  $('#rail').addEventListener('click',e=>{if(e.target.closest('#rMore')){const p=$('#rpop');p.hidden=!p.hidden;$('#rMore').setAttribute('aria-expanded',!p.hidden);e.stopPropagation();return}
-    const b=e.target.closest('[data-tab]');if(b){$('#rpop').hidden=true;if(PRO_TABS[b.dataset.tab]&&!isPro())return;tab=b.dataset.tab;renderTab()}});
+  $('#rail').addEventListener('click',e=>{if(e.target.closest('#rMore')){toggleMore();return}
+    const b=e.target.closest('[data-tab]');if(b){closePops();if(PRO_TABS[b.dataset.tab]&&!isPro())return;tab=b.dataset.tab;renderTab()}});
   renderTab();applyLocks()}
-document.addEventListener('click',e=>{const p=$('#rpop');if(p&&!p.hidden&&!e.target.closest('.rmore'))p.hidden=true});
+/* floating menus (More, lesson options) live on <body> and close on any outside click */
+function closePops(){$$('.fpop').forEach(x=>x.remove());const r=$('#rMore');if(r)r.setAttribute('aria-expanded','false')}
+function placePop(m,btn,side){const r=btn.getBoundingClientRect(),W=m.offsetWidth,H=m.offsetHeight,rtl=document.documentElement.dir==='rtl';let x,y;
+  if(side&&innerWidth>900){x=rtl?r.left-W-10:r.right+10;y=Math.min(r.top,innerHeight-H-12)}else{x=rtl?r.left:r.right-W;y=r.bottom+8;if(y+H>innerHeight-12)y=Math.max(12,r.top-H-8)}
+  m.style.left=Math.round(Math.max(8,Math.min(innerWidth-W-8,x)))+'px';m.style.top=Math.round(Math.max(8,y))+'px'}
+function toggleMore(){const was=$('#morePop');closePops();if(was)return;const b=$('#rMore'),m=document.createElement('div');m.id='morePop';m.className='umenu fpop';m.setAttribute('role','menu');
+  m.innerHTML=MORE.map(x=>`<button role="menuitem" data-tab="${x[0]}" class="${tab===x[0]?'on':''}">${ico(x[2])}<span>${x[1]}</span></button>`).join('');document.body.appendChild(m);applyLocks();placePop(m,b,true);b.setAttribute('aria-expanded','true');
+  m.addEventListener('click',e=>{const t0=e.target.closest('[data-tab]');if(!t0)return;e.stopPropagation();closePops();if(PRO_TABS[t0.dataset.tab]&&!isPro())return;tab=t0.dataset.tab;renderTab()});const f=m.querySelector('button');if(f)f.focus({preventScroll:true})}
+document.addEventListener('click',e=>{if(!e.target.closest('.fpop,#rMore,[data-setmenu]'))closePops()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closePops()});addEventListener('resize',closePops);addEventListener('scroll',()=>{if($('#morePop'))closePops()},{passive:true});
 function tabsScroll(){}
 function renderTab(){if(!TABS.some(x=>x[0]===tab))tab='learn';if(PRO_TABS[tab]&&!isPro()){proModal(PRO_TABS[tab]);tab='learn'}stopAudio();flushNotes();
   const inMore=MORE.some(x=>x[0]===tab);$$('#rail [data-tab]').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);if(b.getAttribute('role')==='tab')b.setAttribute('aria-selected',on)});
@@ -2098,10 +2189,10 @@ function renderTab(){if(!TABS.some(x=>x[0]===tab))tab='learn';if(PRO_TABS[tab]&&
    $('#trGo').addEventListener('click',translate)}}
 
 /* lesson options: the ⋯ button in the top bar */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-setmenu]');if(!b||!cur)return;e.stopPropagation();let m=$('#smenu');if(m){m.remove();return}
-  m=document.createElement('div');m.id='smenu';m.className='umenu smenu';m.setAttribute('role','menu');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-setmenu]');if(!b||!cur)return;let m=$('#smenu');closePops();if(m)return;
+  m=document.createElement('div');m.id='smenu';m.className='umenu smenu fpop';m.setAttribute('role','menu');
   m.innerHTML=`<button role="menuitem" data-sm="rename">${ico('pen')}Rename lesson</button><button role="menuitem" data-sm="copy">${ico('notes')}Copy the notes</button><button role="menuitem" data-sm="chat">${ico('chat')}Chat about this lesson</button><button role="menuitem" data-sm="restart">${ico('route')}Restart the lesson path</button><hr><button role="menuitem" data-sm="del" class="danger">${ico('x')}Delete lesson</button>`;
-  document.body.appendChild(m);const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.left=Math.round(Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth)))+'px';
+  document.body.appendChild(m);placePop(m,b,false);
   m.addEventListener('click',async ev=>{const x=ev.target.closest('[data-sm]');if(!x)return;ev.stopPropagation();const a=x.dataset.sm;
     if(a==='del'){if(!x.dataset.sure){x.dataset.sure=1;x.innerHTML=ico('x')+'Tap again to delete';return}const sid=cur.id;deleteSources(cur);lib=lib.filter(y=>y.id!==sid);saveLib();cur=null;m.remove();go('lib');toast('Lesson deleted.');return}
     m.remove();
@@ -2109,7 +2200,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-setmenu]')
     if(a==='copy')copyNotes();
     if(a==='chat')openDrawer();
     if(a==='restart'){cur.course={done:{},goal:cur.course&&cur.course.goal,fam:cur.course&&cur.course.fam};saveLib();tab='learn';renderTab();toast('The lesson path starts again from part 1.')}})});
-document.addEventListener('click',e=>{const m=$('#smenu');if(m&&!e.target.closest('#smenu'))m.remove()});
 
 /* small reusable prompt, so we never use the browser's prompt() */
 function miniPrompt(title,label,val,cb,opts){opts=opts||{};const box=document.createElement('div');box.className='modal';box.id='mp';
@@ -2142,7 +2232,7 @@ function cleanHTML(html){const doc=new DOMParser().parseFromString('<body>'+Stri
     if(tg==='A'){c.setAttribute('target','_blank');c.setAttribute('rel','noopener noreferrer')}})};
   walk(doc.body);return doc.body.innerHTML}
 function notesFromData(s){const d=s.data,k=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b class="kt">$1</b>');
-  return `<h1>${lpEmoji(s)} ${esc(s.title)}</h1>${d.intro?`<p>${k(d.intro)}</p>`:''}<hr>`+d.sections.map(x=>`<h2>${esc(x.h)}</h2><ul>${x.points.map(y=>`<li>${k(y)}</li>`).join('')}</ul>${x.formula?`<div class="formula">${esc(x.formula)}</div>`:''}${x.tip?`<blockquote class="ntip"><b>Exam tip:</b> ${k(x.tip)}</blockquote>`:''}`).join('<hr>')
+  return `<h1>${esc(s.title)}</h1>${d.intro?`<p>${k(d.intro)}</p>`:''}<hr>`+d.sections.map(x=>`<h2>${esc(x.h)}</h2><ul>${x.points.map(y=>`<li>${k(y)}</li>`).join('')}</ul>${x.formula?`<div class="formula">${esc(x.formula)}</div>`:''}${x.tip?`<blockquote class="ntip"><b>Exam tip:</b> ${k(x.tip)}</blockquote>`:''}`).join('<hr>')
    +(d.table&&d.table.rows.length?`<hr><h2>${esc(d.table.caption||'Table')}</h2><table><thead><tr>${d.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${d.table.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'')
    +`<hr><h2>Key terms</h2><ul class="kterms">${d.terms.map(x=>`<li><b class="kt">${esc(x.term)}</b>: ${esc(x.def)}</li>`).join('')}</ul>`
    +(d.summary&&d.summary.length?`<h2>Summary</h2><ul class="nsum">${d.summary.map(x=>`<li>${k(x)}</li>`).join('')}</ul>`:'')+'<p><br></p>'}
@@ -2162,17 +2252,31 @@ function drawNotes(){const s=cur,html=s.notesHTML?cleanHTML(s.notesHTML):notesFr
     <span class="ntb-pop">${tb('hl',ico('hl'),'Highlight','data-pop="hl"')}<span class="npop" data-popbox="hl" hidden>${NHL.map(c=>`<button type="button" data-nhl="${c[0]}" title="${c[1]}" style="--sw:${c[0]}"></button>`).join('')}<button type="button" data-nhl="" title="No highlight" class="sw0">×</button></span></span>${sep}
     ${tb('insertUnorderedList',ico('ul'),'Bullet list')}${tb('insertOrderedList',ico('ol'),'Numbered list')}${tb('justifyLeft',ico('al'),'Align left')}${tb('justifyCenter',ico('ac'),'Centre')}${sep}
     ${tb('formula',ico('sigma'),'Insert a formula')}${tb('image',ico('img'),'Insert a picture')}${tb('table',ico('table'),'Insert a table')}${tb('link',ico('link'),'Add a link')}${tb('removeFormat',ico('clear'),'Clear formatting')}${sep}
-    <span class="ntb-pop">${tb('ai',ico('star')+'<span>AI</span>','AI help with the selected text','data-pop="ai" data-pro-off')}<span class="npop nai-m" data-popbox="ai" hidden><button type="button" data-nai="simpler">Explain it simpler</button><button type="button" data-nai="example">Give me an example</button><button type="button" data-nai="question">Make an exam question</button><button type="button" data-nai="arabic">Explain it in Arabic</button><button type="button" data-nai="french">Explain it in French</button></span></span>
+    <button type="button" class="ntb-b ntb-x" data-nai="simpler" title="Explain the selected text or this part more simply">${ico('bolt')}<span>Explain simpler</span></button>
+    <span class="ntb-pop">${tb('ai',ico('dots')+'<span>More AI</span>','More AI help','data-pop="ai"')}<span class="npop nai-m" data-popbox="ai" hidden><button type="button" data-nai="simpler">Explain it simpler</button><button type="button" data-nai="example">Give me an example</button><button type="button" data-nai="question">Make an exam question</button><button type="button" data-nai="arabic">Explain it in Arabic</button><button type="button" data-nai="french">Explain it in French</button></span></span>
     <span class="ntb-pop">${tb('more',ico('dots'),'More','data-pop="more"')}<span class="npop nai-m" data-popbox="more" hidden><button type="button" data-nmore="copy">Copy all the notes</button><button type="button" data-nmore="map">Open the mind map</button><button type="button" data-nmore="reset">Go back to the original notes</button></span></span>
     <span class="nsave" id="nSave">${s.notesHTML?'Saved':''}</span><input type="file" id="nImg" accept="image/*" hidden></div>
-   <article class="ned notes" id="ned" contenteditable="true" spellcheck="true" dir="auto" aria-label="Your notes" style="--nz:${nzoom()}px">${html}</article></div><div class="spr" id="dockSlot"></div></div>`;
+   <div class="nedw"><article class="ned notes" id="ned" contenteditable="true" spellcheck="true" dir="auto" aria-label="Your notes" style="--nz:${nzoom()}px">${html}</article><div class="nsx" id="nsx" aria-label="Explain a part"></div></div></div><div class="spr" id="dockSlot"></div></div>`;
   const ed=$('#ned');try{document.execCommand('styleWithCSS',false,true);document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
-  ed.addEventListener('input',()=>{noteDirty()});
+  ed.addEventListener('input',()=>{noteDirty();clearTimeout(ed._sx);ed._sx=setTimeout(placeSecBtns,250)});setTimeout(placeSecBtns,60);
   ed.addEventListener('paste',e=>{const dt=e.clipboardData;if(!dt)return;e.preventDefault();const h=dt.getData('text/html');if(h)document.execCommand('insertHTML',false,cleanHTML(h));else document.execCommand('insertText',false,dt.getData('text/plain'))});
   ed.addEventListener('drop',e=>{const f=e.dataTransfer&&[...e.dataTransfer.files].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();insertNoteImg(f)}});
   ed.addEventListener('keyup',syncNtb);ed.addEventListener('mouseup',syncNtb);
   $('#nImg').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)insertNoteImg(f)})}
 let nSel=null;
+function placeSecBtns(){const ed=$('#ned'),L=$('#nsx');if(!ed||!L)return;const H=[...ed.querySelectorAll(':scope > h2')];
+  L.innerHTML=H.map((h,i)=>`<button type="button" class="nsxb" data-sx="${i}" style="top:${h.offsetTop+Math.max(0,(h.offsetHeight-32)/2)}px" title="Explain “${esc(h.textContent.slice(0,60))}” more simply">${ico('bolt')}<span>Explain simpler</span></button>`).join('')}
+addEventListener('resize',()=>{if(view==='set'&&tab==='notes')placeSecBtns()});
+/* selection bubble: quick actions on the text you select */
+function hideBub(){const b=$('#nbub');if(b)b.hidden=true}
+function showBub(){const sel=getSelection(),ed=$('#ned');if(!ed||!sel.rangeCount||sel.isCollapsed||!ed.contains(sel.anchorNode)){hideBub();return}const r=sel.getRangeAt(0).getBoundingClientRect();if(!r.width){hideBub();return}
+  let b=$('#nbub');if(!b){b=document.createElement('div');b.id='nbub';b.className='nbub';b.setAttribute('role','toolbar');b.setAttribute('aria-label','Selected text');
+    b.innerHTML=`<button type="button" data-bc="bold" aria-label="Bold"><b>B</b></button><button type="button" data-bc="italic" aria-label="Italic"><i>I</i></button><button type="button" data-bc="hl" aria-label="Highlight">${ico('hl')}</button><span></span><button type="button" data-bn="simpler">${ico('bolt')}Explain simpler</button><button type="button" data-bn="example">Example</button>`;
+    document.body.appendChild(b);b.addEventListener('mousedown',e=>e.preventDefault());
+    b.addEventListener('click',e=>{const c=e.target.closest('[data-bc]'),n=e.target.closest('[data-bn]');if(c){const k=c.dataset.bc;if(k==='hl')exec('hiliteColor',NHL[0][0]);else exec(k);hideBub()}if(n)noteAI(n.dataset.bn)})}
+  b.hidden=false;const W=b.offsetWidth;b.style.left=Math.round(Math.max(8,Math.min(innerWidth-W-8,r.left+r.width/2-W/2)))+'px';b.style.top=Math.round(r.top>70?r.top-b.offsetHeight-10:r.bottom+10)+'px'}
+let bubT=null;document.addEventListener('selectionchange',()=>{if(view!=='set'||tab!=='notes'){hideBub();return}clearTimeout(bubT);bubT=setTimeout(showBub,160)});
+addEventListener('scroll',hideBub,{passive:true});
 function saveSel(){const sel=getSelection();if(sel.rangeCount&&$('#ned')&&$('#ned').contains(sel.anchorNode))nSel=sel.getRangeAt(0).cloneRange()}
 function restoreSel(){const ed=$('#ned');if(!ed)return;ed.focus({preventScroll:true});if(nSel){const sel=getSelection();sel.removeAllRanges();sel.addRange(nSel)}}
 document.addEventListener('selectionchange',()=>{if(view==='set'&&tab==='notes')saveSel()});
@@ -2187,15 +2291,21 @@ function stripStyle(prop){restoreSel();const sel=getSelection();if(!sel.rangeCou
 async function insertNoteImg(f){if(f.size>15e6){toast('That picture is too big.');return}try{const url=await fileToURL(f);const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
   const k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
   exec('insertHTML',`<img src="${c.toDataURL('image/jpeg',.78)}" alt=""><p><br></p>`)}catch(e){toast("Couldn't add that picture.")}}
-async function noteAI(kind){const sel=getSelection();let txt=nSel?nSel.toString().trim():'';let anchor=nSel?nSel.endContainer:null;
-  if(!txt&&anchor){let n=anchor;while(n&&n.nodeType!==1)n=n.parentNode;const b=n&&n.closest('li,p,h2,h3,div.formula,blockquote');if(b)txt=b.textContent.trim()}
-  if(!txt){toast('Select a sentence in your notes first.');return}if(!ai){toast('Live AI is off in this preview.');return}if(!spend())return;
+/* the text of a whole section: its heading and everything until the next heading */
+function sectionOf(h){const out=[h.textContent];let last=h,n=h.nextElementSibling;while(n&&!/^H[12]$/.test(n.tagName)&&!n.classList.contains('nai')){if(n.tagName!=='HR')out.push(n.innerText||n.textContent);last=n;n=n.nextElementSibling}return {txt:out.join('\n').trim(),last}}
+async function noteAI(kind,opt){opt=opt||{};let txt=opt.txt||(nSel?nSel.toString().trim():''),anchor=opt.after||(nSel?nSel.endContainer:null);
+  if(!txt&&anchor){let n=anchor;while(n&&n.nodeType!==1)n=n.parentNode;const ed0=$('#ned');let top=n;while(top&&top.parentNode!==ed0)top=top.parentNode;
+    if(top&&ed0.contains(top)){let h=top;while(h&&!/^H[12]$/.test(h.tagName))h=h.previousElementSibling;if(h&&h.tagName==='H2'){const S=sectionOf(h);txt=S.txt;anchor=S.last}else{txt=top.textContent.trim();anchor=top}}}
+  if(!txt){toast('Click inside a part of your notes, or select some text first.');return}if(!ai){toast('Live AI is off in this preview.');return}if(!spend())return;hideBub();
   const Q={simpler:'Explain this more simply, in 2 to 4 short sentences',example:'Give one clear, concrete example of this',question:'Write one exam-style question about this, then its answer on a new line starting with "Answer:"',arabic:'Explain this in simple Arabic, in 2 to 4 sentences',french:'Explain this in simple French, in 2 to 4 sentences'}[kind];
   const ed=$('#ned');let n=anchor;while(n&&n.parentNode!==ed)n=n.parentNode;if(!n||!ed.contains(n))n=ed.lastElementChild;
-  const box=document.createElement('blockquote');box.className='nai';box.setAttribute('dir','auto');box.textContent='✨ Thinking…';n.after(box);
-  try{const r=await ai(`You help ${WHO()} with their notes on "${cur.title}". ${Q}. Plain text, no markdown.\n\nTEXT:\n"""${txt.slice(0,2000)}"""`,{modelTier:'quick',onText:({text})=>{box.textContent='✨ '+plain(text)}});box.textContent='✨ '+plain(r.text)}
-  catch(e){box.textContent='✨ '+aiErr(e)}noteDirty()}
-$('#main').addEventListener('mousedown',e=>{if(e.target.closest('.ntb button'))e.preventDefault()});
+  const LBL={simpler:'Explained simply',example:'Example',question:'Exam question',arabic:'بالعربي',french:'En français'}[kind];
+  const box=document.createElement('blockquote');box.className='nai';box.setAttribute('dir','auto');box.setAttribute('contenteditable','false');box.innerHTML=`<b>${LBL}</b> ${thinkingHTML()}`;n.after(box);placeSecBtns();box.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const fill=(t0,done)=>{box.innerHTML=`<b>${LBL}</b> <span class="${done?'':'typing'}">${esc(t0)}</span>`};
+  try{const r=await ai(`You help ${WHO()} with their notes on "${cur.title}". ${Q}. Plain text, no markdown.\n\nTEXT:\n"""${txt.slice(0,2000)}"""`,{modelTier:'quick',onText:({text})=>fill(plain(text),false)});fill(plain(r.text),true)}
+  catch(e){fill(aiErr(e),true)}box.removeAttribute('contenteditable');noteDirty();placeSecBtns()}
+$('#main').addEventListener('mousedown',e=>{if(e.target.closest('.ntb button,.nsxb'))e.preventDefault()});
+$('#main').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(!b)return;const h=$$('#ned > h2')[+b.dataset.sx];if(!h)return;const S=sectionOf(h);noteAI('simpler',{txt:S.txt,after:S.last})});
 $('#main').addEventListener('click',e=>{const tbx=e.target.closest('.ntb');if(!tbx)return;
   const pop=e.target.closest('[data-pop]');if(pop){const bx=tbx.querySelector(`[data-popbox="${pop.dataset.pop}"]`),o=bx.hidden;$$('.npop').forEach(x=>x.hidden=true);bx.hidden=!o;return}
   const c=e.target.closest('[data-ncol]');if(c){$$('.npop').forEach(x=>x.hidden=true);if(c.dataset.ncol)exec('foreColor',c.dataset.ncol);else stripStyle('color');return}
@@ -2333,7 +2443,7 @@ function drawListen(){const p=$('#panel'),d=cur.data;
    <div class="tscript">${d.podcast.map((l,i)=>`<div class="tl ${l.who==='S'?'S':'T'}" id="tl${i}" dir="auto"><b>${l.who==='S'?'Student':'Teacher'}</b><span>${esc(l.text)}</span></div>`).join('')}</div>`;
   $('#playBtn').addEventListener('click',()=>playing?stopAudio():playPod())}
 async function makePod(){if(!ai){$('#podMsg').textContent='Live AI is off in this preview. Open the sample lesson to hear a podcast.';return}
-  if(!spend())return;const b=$('#mkPod');b.disabled=true;b.textContent='Writing the podcast…';
+  if(!spend())return;const b=$('#mkPod');b.disabled=true;b.innerHTML=thinkingHTML('Writing the podcast');
   try{const r=await ai.json(`Write a short, friendly podcast script (8-12 lines, about 3 minutes) where a Teacher and a Student talk through this lesson for ${WHO()}. Write it in ${cur.lang}. Cover the key ideas and end with an exam tip. Return ONLY JSON: {"lines":[{"who":"T" or "S","text":string}]}.
 LESSON NOTES:
 ${JSON.stringify({intro:cur.data.intro,sections:cur.data.sections})}`,{modelTier:'default'});
@@ -2356,9 +2466,9 @@ function stopAudio(){if(!playing)return;try{tts&&tts.stop()}catch(e){}try{window
 
 async function translate(){const L=$('#trL').value,out=$('#trOut'),d=cur.data;
   if(!ai){out.textContent=d.ar&&L==='Arabic'?d.ar:'Live AI is off in this preview. With AI on, your summary appears here in '+L+'.';return}
-  if(!spend())return;const b=$('#trGo');b.disabled=true;out.textContent='Translating…';
-  try{const r=await ai(`Translate these study notes into ${L} for ${WHO()}. Keep scientific terms correct and put the original term in brackets after each key term. Output only bullet points, one per line, starting with •.\n\n${d.summary.join('\n')}`,{modelTier:'quick',onText:({text})=>{out.textContent=plain(text)}});out.textContent=plain(r.text)}
-  catch(e){out.textContent=aiErr(e)}b.disabled=false}
+  if(!spend())return;const b=$('#trGo');b.disabled=true;out.innerHTML=thinkingHTML('Translating');
+  try{const r=await ai(`Translate these study notes into ${L} for ${WHO()}. Keep scientific terms correct and put the original term in brackets after each key term. Output only bullet points, one per line, starting with •.\n\n${d.summary.join('\n')}`,{modelTier:'quick',onText:({text})=>streamTo(out,plain(text))});doneTo(out,plain(r.text))}
+  catch(e){doneTo(out,aiErr(e))}b.disabled=false}
 
 /* ============ LESSON PATH: parts, checkpoints, final quiz ============ */
 const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -2389,13 +2499,13 @@ const pathOf=s=>{if(!s.path||s.path.v!==1){s.path=buildPath(s);saveLib()}if(!s.c
 const partOpen=(s,i)=>{const P=pathOf(s);return i===0||!!s.course.done[P[i-1].id]||!!s.course.done[P[i].id]};
 const partMeta=p=>p.kind==='check'||p.kind==='final'?`${p.pages.filter(x=>x.t==='mcq'||x.t==='type').length} questions · pass with ${p.pass}`:`${p.pages.length-1} pages`;
 const LP_EMO={Math:'📐',Physics:'⚛️',Chemistry:'⚗️',SVT:'🧬',Biology:'🧬',History:'🏛️',Geography:'🌍',Arabic:'📜',French:'🥐',English:'📘',Philosophy:'💭',Economics:'📈',Sociology:'👥',Civics:'⚖️'};
-const lpEmoji=s=>LP_EMO[s.subject]||(/(cod|program|data|algorithm|comput|cmps|eece)/i.test(s.subject+s.title)?'💻':/(law|legal)/i.test(s.subject)?'⚖️':/(account|financ|market|business|manag)/i.test(s.subject)?'📊':/(anat|physio|bio|med|pharm)/i.test(s.subject)?'🩺':'📚');
+const lpEmoji=s=>`<span class="lmk" aria-hidden="true">${esc(((s.subject||s.title||'L').trim()[0]||'L').toUpperCase())}</span>`;
+const lpEmojiOld=s=>LP_EMO[s.subject]||(/(cod|program|data|algorithm|comput|cmps|eece)/i.test(s.subject+s.title)?'💻':/(law|legal)/i.test(s.subject)?'⚖️':/(account|financ|market|business|manag)/i.test(s.subject)?'📊':/(anat|physio|bio|med|pharm)/i.test(s.subject)?'🩺':'📚');
 function drawLearn(){const s=cur,P=pathOf(s),C=s.course,p=$('#panel'),c=scol(s.subject);
   const done=P.filter(x=>C.done[x.id]).length,next=P.findIndex(x=>!C.done[x.id]),all=next<0,mins=Math.max(5,Math.round(P.reduce((a,x)=>a+x.pages.length,0)*0.35));
   const knows=C.fam==='I know it pretty well'||C.fam==="I'm an expert in it";
   p.innerHTML=`<div class="lpath">
-   <div class="lhero"><div class="lcover" style="--c1:${c[0]}"><span>${lpEmoji(s)}</span><i></i><i></i><i></i></div>
-    <div class="lhi"><span class="small mute">${P.length} parts · about ${mins} min${C.goal?' · '+esc(C.goal):''}</span><h2 dir="auto">${esc(s.title)}</h2>
+   <div class="lhero"><div class="lhi"><span class="small mute">${P.length} parts · about ${mins} min${C.goal?' · '+esc(C.goal):''}</span><h2 dir="auto">${esc(s.title)}</h2>
      <div class="lprog"><i style="width:${done/P.length*100}%"></i></div><span class="small mute">${done} of ${P.length} complete</span>
      <div class="lrow" style="margin-top:16px;align-items:center;gap:16px">${all?`<button class="btn pri lg" data-lp="review">${ico('check')}Lesson complete · review</button>`:`<button class="btn pri lg lgo" data-lp="go">${done?'Continue':'Start lesson'}${ico('arrow')}</button><div class="upn"><small>UP NEXT</small><b dir="auto">${esc(P[next].title)}</b></div>`}</div></div></div>
    ${knows&&!all&&!C.done.f?`<div class="lknow">${ico('bolt')}<span>You said you know this well. Want to test out? Pass the final quiz and the whole lesson counts as done.</span><button class="btn gho sm" data-lp="test-out">Take the final quiz</button></div>`:''}
@@ -2403,7 +2513,7 @@ function drawLearn(){const s=cur,P=pathOf(s),C=s.course,p=$('#panel'),c=scol(s.s
    <ol class="lsteps">${P.map((x,i)=>{const d0=!!C.done[x.id],open=partOpen(s,i),isNext=i===next,star=x.kind==='check'||x.kind==='final';
      return `<li class="ls${d0?' done':''}${open?' open':' lock'}${isNext?' next':''}${star?' star':''}" style="--d:${i*45}ms">
       <span class="lnum">${d0?ico('check'):star?ico('star'):i+1}</span>
-      ${isNext?`<div class="lcard"><div><b dir="auto">${esc(x.title)}</b><small>${partMeta(x)}</small></div><button class="btn pri" data-lp="part:${i}">Start</button></div>`
+      ${isNext?`<div class="lcard"><div><b dir="auto">${esc(x.title)}</b><small>${partMeta(x)}</small></div><button class="btn pri sm" data-lp="part:${i}">${C.done&&Object.keys(C.done).length?'Continue':'Start'}</button></div>`
        :`<button class="lrowb" data-lp="part:${i}" ${open?'':'aria-disabled="true"'}><span dir="auto">${esc(x.title)}</span><small>${star&&!open?(x.kind==='final'?'Final quiz':'Checkpoint'):d0?'Review':open?partMeta(x):''}</small>${open?(d0?ico('arrow'):ico('play')):ico('lock')}</button>`}</li>`}).join('')}</ol>
    <p class="lfoot">${ico('notes')}<span>Your <button class="lnk" data-gotab="notes">notes</button>, <button class="lnk" data-gotab="cards">flashcards</button>, <button class="lnk" data-gotab="quiz">quiz</button> and <button class="lnk" data-gotab="src">source</button> are always open in the tabs on the side.</span></p></div>`}
 $('#main').addEventListener('click',e=>{const b=e.target.closest('[data-lp]');if(!b||view!=='set'||!cur)return;const a=b.dataset.lp,P=pathOf(cur),C=cur.course;
@@ -2453,7 +2563,7 @@ function finishPart(){const L=LP,P=pathOf(cur),C=cur.course,firstTime=!C.done[L.
   if(L.testOut&&L.part.kind==='final')P.forEach(x=>{if(!C.done[x.id])C.done[x.id]=Date.now()});
   saveLib();if(firstTime){addXP(L.part.kind==='final'?30:L.part.kind==='check'?15:10)}
   const i=P.indexOf(L.part),nx=P[i+1],allDone=P.every(x=>C.done[x.id]);const el=$('#lp');
-  if(L.part.kind==='part'||L.part.kind==='intro')confetti(50);
+
   el.innerHTML=`<div class="lptop"><button class="lpclose" data-lpx aria-label="Close">×</button><span class="lpt"></span><span class="lpxp" id="lpXp">${ico('bolt')}<b>${prog().xp}</b></span></div><div class="lpbar"><i style="width:100%"></i></div>
    <div class="lpbody"><div class="lpg anim"><div class="lpq center"><div class="lpdone">${ico('check')}</div><h1 style="margin:22px 0 10px;font-size:clamp(34px,5vw,50px)">${allDone?'Lesson complete!':L.part.kind==='final'?'Final quiz done':'Part complete!'}</h1>
     <p class="mute" dir="auto">${esc(L.part.title)}${L.total?` · ${L.right} of ${L.total} right`:''} · +${L.xp+(firstTime?(L.part.kind==='final'?30:L.part.kind==='check'?15:10):0)} XP</p>
@@ -2487,10 +2597,11 @@ const SUG=["Explain it like I'm 12","Give me a Brevet-style question","What's mo
 function drawMsgs(){if(!cur)return;const m=$('#msgs'),c=cur.chat||(cur.chat=[]);
   m.innerHTML=c.length?c.map(x=>`<div class="bub ${x.r}" dir="auto">${x.img?`<span class="batt">${ico('cam')}${esc(x.img)}</span>`:''}${x.file?`<span class="batt">${ico('clip')}${esc(x.file)}</span>`:''}${esc(x.t)}</div>`).join('')
    :`<div class="chello"><img src="mark.png" alt=""><h3>Hey, I'm Darresni</h3><p>${tab==='src'?'Ask me anything about the source material.':'I can work with you on your lesson and answer any questions.'}</p>
+     <div class="csug">${(LVL().level==='uni'?["Explain it like I'm new to this","Give me an exam-style question","What should I focus on?"]:["Explain it like I'm 12","Give me a Brevet-style question","What's most likely to come in the exam?"]).map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
      <div class="cacts"><button type="button" data-cgo="quiz"><b>${ico('quiz')}Quizzes</b><small>Test your knowledge</small><em>Popular</em></button><button type="button" data-cgo="listen"><b>${ico('head')}Podcast</b><small>Listen and learn on the go</small></button><button type="button" data-cgo="cards"><b>${ico('cards')}Flashcards</b><small>Study with active recall</small></button></div></div>`;
   const sg=LVL().level==='uni'?["Explain it like I'm new to this","Give me an exam-style question","What should I focus on?","Explain it in Arabic"]:SUG;
-  $('#sugg').innerHTML=c.length?'':sg.map(x=>`<button type="button">${esc(x)}</button>`).join('');m.scrollTop=c.length?m.scrollHeight:0;applyLocks()}
-drawer.addEventListener('click',e=>{const g=e.target.closest('[data-cgo]');if(!g||!cur)return;const t0=g.dataset.cgo;if(PRO_TABS[t0]&&!isPro()){proModal(PRO_TABS[t0]);return}closeDrawer();tab=t0;renderTab()});
+  $('#sugg').innerHTML='';m.scrollTop=c.length?m.scrollHeight:0;applyLocks()}
+drawer.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){ask(q.dataset.q);return}const g=e.target.closest('[data-cgo]');if(!g||!cur)return;const t0=g.dataset.cgo;if(PRO_TABS[t0]&&!isPro()){proModal(PRO_TABS[t0]);return}closeDrawer();tab=t0;renderTab()});
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
 $('#dForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#dIn').value.trim();if(v||DATT){$('#dIn').value='';$('#dIn').style.height='';ask(v||'Explain this to me.')}});
 $('#dIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#dForm').requestSubmit()}});
@@ -2514,11 +2625,11 @@ async function ask(q){const c=cur.chat||(cur.chat=[]);$('#sugg').innerHTML='';co
   const a=document.createElement('div');a.className='bub assistant';a.dir='auto';m.appendChild(a);m.scrollTop=m.scrollHeight;
   if(!ai){a.textContent='Live AI is off in this preview. With AI on, I answer here using your lesson.';return}
   if(!spend()){a.remove();u.remove();return}
-  c.push({r:'user',t:q,...(att?{[att.kind==='img'?'img':'file']:att.name}:{})});a.textContent='Thinking…';
+  c.push({r:'user',t:q,...(att?{[att.kind==='img'?'img':'file']:att.name}:{})});a.innerHTML=thinkingHTML();
   const extra=att&&att.kind==='txt'?`\n\nThe student attached a file called "${att.name}". Its text:\n"""${att.text.slice(0,8000)}"""`:att?'\n\nThe student attached a photo. Look at it carefully.':'';
   const msgs=c.map((x,k)=>({role:x.r,content:k===0?`You are Darresni, a friendly tutor for ${WHO()}. ${CMODE[chatMode]} Answer questions about the lesson below in the language of the question (Lebanese students may write Arabic in Latin letters; answer in the same style). Be brief and simple, plain text, no markdown. If the lesson doesn't cover it, say so and give a short general answer.\n\nLESSON:\n"""${(cur.source||'').slice(0,12000)}"""\n\nQuestion: ${x.t}`:x.t}));if(extra)msgs[msgs.length-1].content+=extra;
-  try{const r=await ai(msgs,{cache:false,modelTier:'default',images:att&&att.kind==='img'?[att.f]:undefined,onText:({text})=>{a.textContent=plain(text);m.scrollTop=m.scrollHeight}});a.textContent=plain(r.text);c.push({r:'assistant',t:a.textContent});saveLib();if(spk&&tts)tts.speak(a.textContent.slice(0,2000)).catch(()=>{})}
-  catch(e){a.textContent=aiErr(e);c.pop()}}
+  try{const r=await ai(msgs,{cache:false,modelTier:'default',images:att&&att.kind==='img'?[att.f]:undefined,onText:({text})=>{streamTo(a,plain(text));m.scrollTop=m.scrollHeight}});doneTo(a,plain(r.text));c.push({r:'assistant',t:a.textContent});saveLib();if(spk&&tts)tts.speak(a.textContent.slice(0,2000)).catch(()=>{})}
+  catch(e){doneTo(a,aiErr(e));c.pop()}}
 
 /* ============ OFFICIAL EXAMS ============ */
 let exExam=(store.get('user',{})||{}).grade==='g12'?'bac':'brevet';
@@ -2547,9 +2658,9 @@ function vPractice(){const E=EX[exS.exam],list=E.subjects[exS.subj],x=list[exS.i
     if(exS.step>=x.s.length){$('#exFinal').innerHTML=`<div class="final">Answer: ${esc(x.a)}</div>`;$('#exStep').disabled=true;addXP(5);$('#exStep').textContent='Solution shown'}else $('#exStep').textContent=`Next step (${exS.step}/${x.s.length})`});
   $('#exAi').addEventListener('click',async()=>{const out=$('#exOut'),L=$('#exL').value;
     if(!ai){out.textContent='Live AI is off in this preview. With AI on, Darresni re-explains this solution in '+L+', in simpler words.';return}
-    if(!spend())return;const b=$('#exAi');b.disabled=true;out.textContent='Thinking…';
-    try{const r=await ai(`You are Darresni, a patient tutor for Lebanese ${E.label} students. Explain this exam question and its solution again in simpler words, in ${L}. Use short numbered steps, plain text, no markdown. End with one tip to avoid a common mistake.\n\nQuestion: ${x.q}\nSolution steps: ${x.s.join(' | ')}\nFinal answer: ${x.a}`,{modelTier:'default',onText:({text})=>{out.textContent=plain(text)}});out.textContent=plain(r.text)}
-    catch(e){out.textContent=aiErr(e)}b.disabled=false});
+    if(!spend())return;const b=$('#exAi');b.disabled=true;out.innerHTML=thinkingHTML();
+    try{const r=await ai(`You are Darresni, a patient tutor for Lebanese ${E.label} students. Explain this exam question and its solution again in simpler words, in ${L}. Use short numbered steps, plain text, no markdown. End with one tip to avoid a common mistake.\n\nQuestion: ${x.q}\nSolution steps: ${x.s.join(' | ')}\nFinal answer: ${x.a}`,{modelTier:'default',onText:({text})=>streamTo(out,plain(text))});doneTo(out,plain(r.text))}
+    catch(e){doneTo(out,aiErr(e))}b.disabled=false});
   $('#exPrev').addEventListener('click',()=>{exS.i--;go('practice')});
   $('#exNext').addEventListener('click',()=>{if(exS.i+1<list.length){exS.i++;go('practice')}else go('exams')})}
 
@@ -2615,9 +2726,9 @@ const SIMPLE=["Think of a leaf as a tiny kitchen. The chloroplasts are the cooks
 "Like a kitchen, it works faster with more light, more carbon dioxide or a warmer temperature, up to a limit. If one of them runs short, it slows everything down."];
 async function simplify(si,btn){const x=cur.data.sections[si],out=$('#simp'+si);if(!out)return;
   if(!ai){out.textContent=(cur.title==='Photosynthesis'&&SIMPLE[si])||'Live AI is off in this preview. With AI on, this part is explained again in simpler words.';return}
-  if(!spend())return;btn.disabled=true;out.textContent='Thinking…';
-  try{const r=await ai(`Explain this part of a lesson again for ${WHO()}, in ${cur.lang}, in much simpler words, as if to a 12-year-old. Use one short everyday example. 3 to 5 short sentences, plain text, no markdown.\n\nHeading: ${x.h}\nPoints: ${x.points.map(plain).join(' | ')}`,{modelTier:'quick',onText:({text})=>{out.textContent=plain(text)}});out.textContent=plain(r.text)}
-  catch(e){out.textContent=aiErr(e)}btn.disabled=false}
+  if(!spend())return;btn.disabled=true;out.innerHTML=thinkingHTML('Making it simpler');
+  try{const r=await ai(`Explain this part of a lesson again for ${WHO()}, in ${cur.lang}, in much simpler words, as if to a 12-year-old. Use one short everyday example. 3 to 5 short sentences, plain text, no markdown.\n\nHeading: ${x.h}\nPoints: ${x.points.map(plain).join(' | ')}`,{modelTier:'quick',onText:({text})=>streamTo(out,plain(text))});doneTo(out,plain(r.text))}
+  catch(e){doneTo(out,aiErr(e))}btn.disabled=false}
 async function copyNotes(){const d=cur.data;const lines=[cur.title,'',plain(d.intro),''];d.sections.forEach(s=>{lines.push(s.h);s.points.forEach(pt=>lines.push('• '+plain(pt)));if(s.formula)lines.push('  '+s.formula);if(s.tip)lines.push('Exam tip: '+plain(s.tip));lines.push('')});
   lines.push('Key terms');d.terms.forEach(x=>lines.push('• '+x.term+': '+x.def));
   try{await navigator.clipboard.writeText(lines.join('\n'));toast('Notes copied.')}catch(e){toast('Copy is blocked here. Select the text instead.')}}
@@ -2757,7 +2868,7 @@ function vProgress(){const p=prog(),k=dayKey(),days=[...Array(7)].map((_,i)=>add
 const SETS=[['account','Account','user'],['profile','Profile','pen'],['privacy','Privacy','shield'],['appearance','Appearance','sun'],['a11y','Accessibility','eye'],['study','Study','school'],['notif','Notifications','bell'],['plan','Plan and billing','card'],['help','Help and about','help']];
 let SETSEC='account';
 const tgl=(id,on,title,sub,extra)=>`<label class="tgl"><input type="checkbox" id="${id}" ${on?'checked':''} ${extra||''}><span><b>${title}</b><small>${sub}</small></span></label>`;
-function vSettings(sec){if(typeof sec==='string'&&SETS.some(x=>x[0]===sec))SETSEC=sec;const u=store.get('user',null)||{},A=A11Y(),em=BACKEND&&session?session.user.email:(u.email||'');
+function vSettings(sec){if(typeof sec==='string'||!$('#pfAva'))pfPending=null;if(typeof sec==='string'&&SETS.some(x=>x[0]===sec))SETSEC=sec;const u=store.get('user',null)||{},A=A11Y(),em=BACKEND&&session?session.user.email:(u.email||'');
   const S={
   account:`<div class="qbox"><h3>Your account</h3><div class="kv2"><span>Name</span><b dir="auto">${esc(u.name||'–')}</b><span>Email</span><b>${esc(em||'–')}</b><span>Username</span><b>${myUser()?'@'+esc(myUser()):'Not set'}</b>${myRole()?`<span>Role</span><b><span class="rtag r-${myRole()}">${ico('badge')}${ROLE_L[myRole()]}</span></b>`:''}<span>Plan</span><b>${PLAN.pro?(PLAN.trial?'Pro trial':'Pro'):'Free'}</b></div>
      <div class="lrow" style="margin-top:14px"><button class="btn gho sm" data-sgo="profile">${ico('pen')}Edit name and profile</button></div></div>
@@ -2897,7 +3008,7 @@ async function solve(){const q=$('#svQ').value.trim(),L=$('#svL').value,msg=$('#
   if(q===SOLVE_SAMPLE.question&&!svPhoto){drawSolution(SOLVE_SAMPLE);return}
   if(BACKEND&&svPhoto&&!aiImg){msg.className='msg bad';msg.textContent='Solving from a photo is coming soon. Type the question for now.';return}
   if(!ai||(svPhoto&&!aiImg)){toast('Live AI is off in this preview, so here is a sample solution.');drawSolution(SOLVE_SAMPLE);return}
-  if(!spend())return;b.disabled=true;msg.className='msg';msg.textContent='Solving…';
+  if(!spend())return;b.disabled=true;msg.className='msg';msg.innerHTML=thinkingHTML('Solving step by step');
   try{const r=await ai.json(`You are Darresni, a patient tutor for ${WHO()}. Solve the student's question step by step, written in ${L}. Write maths in plain text (×, ÷, ², √, π, Δ). Return ONLY JSON: {"subject":string,"topic":string,"question":the question restated clearly,"steps":[{"title":short step title,"work":the working for this step, 1 to 3 short lines separated by \\n}] (3 to 8 steps),"answer":the final answer,"tip":one exam tip or common mistake,"similar":{"q":a similar practice question,"answer":its final answer}}. If it is not a school question, return {"error":"one short sentence"}.\n\nQUESTION:\n${q||'(see the photo)'}`,svPhoto?{images:svPhoto,modelTier:'complex'}:{modelTier:'complex'});
     if(r&&r.error){msg.className='msg bad';msg.textContent=String(r.error)}
     else if(r&&Array.isArray(r.steps)&&r.steps.length&&r.answer){msg.textContent='';drawSolution({subject:String(r.subject||''),topic:String(r.topic||''),question:String(r.question||q),steps:r.steps.filter(x=>x&&(x.title||x.work)).map(x=>({title:String(x.title||''),work:String(x.work||'')})),answer:String(r.answer),tip:String(r.tip||''),similar:r.similar&&r.similar.q?{q:String(r.similar.q),answer:String(r.similar.answer||'')}:null})}
@@ -2929,7 +3040,7 @@ async function gradeAns(){const S=$('#grS').value,L=$('#grL').value,Q=$('#grQ').
   if(A.length<40){msg.className='msg bad';msg.textContent='Write at least a few sentences so there is something to grade.';return}
   if(A===GRADE_SAMPLE.a){drawGrade(GRADE_SAMPLE.fb);return}
   if(!ai){toast('Live AI is off in this preview, so here is sample feedback.');drawGrade(GRADE_SAMPLE.fb);return}
-  if(!spend())return;b.disabled=true;msg.className='msg';msg.textContent='Reading your answer…';
+  if(!spend())return;b.disabled=true;msg.className='msg';msg.innerHTML=thinkingHTML('Reading your answer');
   try{const r=await ai.json(`You are an experienced Lebanese ${S} teacher. Grade this student's answer out of 20, the way a Lebanese school or official exam corrector would. Be fair, specific and encouraging. Write all feedback in ${L}. Return ONLY JSON: {"grade":number from 0 to 20 (halves allowed),"verdict":one sentence,"criteria":[{"name":string,"score":number,"max":number}] (3 to 5 criteria whose max add up to 20),"strengths":[2 or 3 strings],"improve":[2 to 4 specific, actionable strings],"rewrite":an improved version of the weakest sentence or short paragraph, in the language of the answer}.\n\nQUESTION: ${Q||'(not given)'}\n\nSTUDENT ANSWER:\n"""${A.slice(0,8000)}"""`,{modelTier:'complex'});
     const g=r?+r.grade:NaN;if(isNaN(g)||!Array.isArray(r.criteria))throw{code:'bad'};msg.textContent='';
     drawGrade({grade:Math.max(0,Math.min(20,g)),verdict:String(r.verdict||''),criteria:r.criteria.filter(c=>c&&c.name).map(c=>({name:String(c.name),score:+c.score||0,max:+c.max||1})),strengths:(Array.isArray(r.strengths)?r.strengths:[]).map(String),improve:(Array.isArray(r.improve)?r.improve:[]).map(String),rewrite:String(r.rewrite||'')});addXP(10)}
@@ -3053,7 +3164,7 @@ setInterval(()=>{if(document.visibilityState!=='visible'||$('#v-app').hidden||Da
 
 /* today's plan */
 function todayPlan(){const k=dayKey(),done=(store.get('todo',{})[k])||[],T=[],due=lib.reduce((a,x)=>a+dueCount(x),0),mk=mistakes().length,E=store.get('ev',[]);
-  if(!lib.length)T.push({id:'first',t:'Make your first study set',s:'Upload a lesson, or try the sample',a:'new'});
+  if(!lib.length)T.push({id:'first',t:'Make your first lesson',s:'Type a topic or upload your notes',a:'new'});
   if(due)T.push({id:'due',t:`Review ${due} flashcard${due>1?'s':''} due today`,s:'Spaced repetition keeps them in your memory',a:'due'});
   if(mk)T.push({id:'mk',t:`Fix ${Math.min(mk,10)} mistake${Math.min(mk,10)>1?'s':''}`,s:'From your quizzes and tests',a:'mistakes'});
   const weak=lib.map(x=>({x,...setStats(x,E)})).filter(y=>y.m!=null&&y.m<.7).sort((a,b)=>a.m-b.m)[0];
@@ -3117,15 +3228,16 @@ main().addEventListener('click',async e=>{const b=e.target.closest('[data-pf]');
   if(b.dataset.pf!=='save')return;const name=$('#stName').value.trim(),un=$('#pfUser').value.trim().toLowerCase(),bio=$('#pfBio').value.trim(),pub=$('#pfPub')?$('#pfPub').checked:(BACKEND?PROF.public_profile:!!(store.get('user',null)||{}).public_profile);
   if(!name){m.className='msg bad';m.textContent='Add your name.';return}if(!/^[a-z0-9_.]{3,20}$/.test(un)){m.className='msg bad';m.textContent='Usernames are 3 to 20 letters, numbers, dots or underscores.';return}
   b.disabled=true;m.className='msg';m.textContent='Saving…';
+  let photoFail=false;
   try{let av=myAvatar();
-    if(BACKEND){if(pfPending instanceof Blob){const path=session.user.id+'/avatar.jpg';const {error:ue}=await sb.storage.from('avatars').upload(path,pfPending,{upsert:true,contentType:'image/jpeg',cacheControl:'3600'});if(ue)throw{msg:"Couldn't upload the photo. Try again."};
-        av=SB_URL+'/storage/v1/object/public/avatars/'+path+'?v='+Date.now()}else if(pfPending==='remove'){av='';sb.storage.from('avatars').remove([session.user.id+'/avatar.jpg']).catch(()=>{})}
+    if(BACKEND){if(pfPending instanceof Blob){const path=session.user.id+'/avatar.jpg';const {error:ue}=await sb.storage.from('avatars').upload(path,pfPending,{upsert:true,contentType:'image/jpeg',cacheControl:'3600'});
+        if(ue){console.warn('avatar upload',ue);photoFail=true}else av=SB_URL+'/storage/v1/object/public/avatars/'+path+'?v='+Date.now();pfPending=null}else if(pfPending==='remove'){av='';sb.storage.from('avatars').remove([session.user.id+'/avatar.jpg']).catch(()=>{})}
       const {data,error}=await sb.rpc('set_profile',{p_username:un,p_bio:bio,p_public:pub,p_avatar_url:av||null,p_name:name});if(error)throw error;
       if(!data||!data.ok)throw{msg:{taken:'@'+un+' is taken. Try another one.',reserved:'That username is reserved.',format:'Usernames are 3 to 20 letters, numbers, dots or underscores.',bio:'Keep your bio under 160 characters.',avatar:"Couldn't save the photo."}[data&&data.error]||"Couldn't save. Try again."};
       PROF={...PROF,username:un,bio,avatar_url:av||'',public_profile:pub}}
     else{if(pfPending instanceof Blob)av=await fileToURL(pfPending);else if(pfPending==='remove')av='';}
     const u=store.get('user',null)||{};store.set('user',{...u,name,username:un,bio,avatar:BACKEND?u.avatar:av,public_profile:pub});pfPending=null;
-    renderMe();m.className='msg ok';m.textContent='Profile saved.';toast('Profile saved.');vSettings()}
+    renderMe();vSettings();const m2=$('#pfMsg');if(photoFail){if(m2){m2.className='msg bad';m2.textContent="Your name, username and bio are saved, but the photo didn't upload. Pick it again and press Save."}}else{if(m2){m2.className='msg ok';m2.textContent='Profile saved.'}toast('Profile saved.')}}
   catch(err){m.className='msg bad';m.textContent=err&&err.msg||"Couldn't save. Check your connection and try again."}finally{b.disabled=false}});
 function profCard(P,own){const lvl=P.level==='uni'||P.grade==='uni'?levelLabel({level:'uni',uni:P.uni,year:P.year,major:P.major}):levelLabel({grade:P.grade,track:P.track});
   const streak=P.last===dayKey()||P.last===addDays(dayKey(),-1)?P.streak:0,badges=(P.badges||[]).map(id=>BADGES.find(x=>x[0]===id)).filter(Boolean);
@@ -3246,7 +3358,7 @@ function vPaper(){main().innerHTML=`<h1 class="vt">Paper explainer</h1><p class=
     catch(err){m.className='msg bad';m.textContent="Couldn't read text from this PDF. If it's scanned, paste the abstract instead."}});
   $('#ppGo').addEventListener('click',explainPaper);if(PAPER&&PAPER.out)drawPaper(PAPER.out)}
 async function explainPaper(){const t=$('#ppT').value.trim(),m=$('#ppMsg');if(t.length<200){m.className='msg bad';m.textContent='Paste a bit more: at least the full abstract.';return}
-  if(!ai){m.className='msg bad';m.textContent='Live AI is off in this preview.';return}if(!spend())return;const b=$('#ppGo');b.disabled=true;m.className='msg';m.textContent='Reading the paper…';
+  if(!ai){m.className='msg bad';m.textContent='Live AI is off in this preview.';return}if(!spend())return;const b=$('#ppGo');b.disabled=true;m.className='msg';m.innerHTML=thinkingHTML('Reading the paper');
   const L=(store.get('user',null)||{}).study||'English';
   try{const r=await ai.json(`You are Darresni, helping ${WHO()} understand a research paper. Explain it in ${L}, in clear, simple words, without inventing anything that is not in the text. If the text is only part of a paper, say what is missing.
 Return JSON: {"title":"paper title or a short title","oneLine":"what the paper found, in one sentence","question":"the research question","method":"how they studied it, 2-3 sentences","findings":["3-5 key findings"],"limitations":["2-3 limitations"],"terms":[{"term":"","meaning":""}],"discuss":["3 questions to think about or ask in class"]}
@@ -3322,7 +3434,7 @@ function drawOnb(anim){const el=$('#onb'),d=ob.d,uni=d.level==='uni',u=store.get
     <div class="center"><img class="omark" src="mark.png" alt=""><h1>You're all set, ${first}!</h1><p class="sub">${isPro()?(PLAN.trial?`Your Pro trial is on: ${daysLeft()} days of everything.`:"You're on Pro."):"You're on the Free plan. You can try Pro any time."} You can change your setup in Settings.</p></div>
     <div class="osum"><div><span>${uni?'University':'Grade'}</span><b>${esc(levelLabel(d)||'Not set')}</b></div><div><span>Languages</span><b>${uni?'Courses':'Sciences'} in ${esc(d.sci)} · notes in ${esc(d.study)}</b></div>
     <div><span>${uni?'Courses':'Subjects'}</span><b>${esc(d.subjects.join(', ')||'Not set')}</b></div><div><span>Daily goal</span><b>${d.mins} min · ${esc(d.next||'No exam set')}</b></div></div>
-    <div class="lrow" style="justify-content:center;margin-top:26px"><button class="btn pri lg" data-ob="first">${ico('star')}Make my first study set</button><button class="btn gho lg" data-ob="finish">Go to my dashboard</button></div>`}
+    <div class="lrow" style="justify-content:center;margin-top:26px"><button class="btn pri lg" data-ob="first">Make my first lesson${ico('arrow')}</button></div>`}
   const ok=okStep(),foot=ob.i<6;el.classList.toggle('onb-pw',ob.i===6);
   el.innerHTML=`<div class="glows"><div class="dots"></div><div class="glow g1"></div><div class="glow g2"></div></div>
    <div class="otop"><span class="brand"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></span><div class="obars" aria-hidden="true">${[1,2,3,4,5].map(k=>`<i class="${ob.i>=k?'on':''}"></i>`).join('')}</div>${ob.i<6?'<button class="lnk" data-ob="skip">Skip</button>':'<span style="width:44px"></span>'}</div>
@@ -3346,7 +3458,7 @@ function saveOnb(){const u=store.get('user',null)||{name:'Student',email:'guest'
   store.set('user',{...u,...d,onboarded:true})}
 function finishOnb(makeFirst){saveOnb();applyLevel();
   $('#onb').hidden=true;document.body.style.overflow='';if(!$('#v-studio').hidden){vStudio();renderMe()}else{enterApp();go('home')}
-  if(makeFirst)generate(SAMPLE_TEXT,'English',true);else toast('Your setup is saved.')}
+  if(makeFirst){if(location.hash!=='#home')location.hash='home';setTimeout(()=>{const t=$('#askT');if(t){t.focus();t.closest('.askbox').classList.add('hint');setTimeout(()=>t.closest('.askbox')&&t.closest('.askbox').classList.remove('hint'),2400)}},200)}else toast('Your setup is saved.')}
 
 
 if(!BACKEND)setPlan(store.get('tier',null));applyLevel();applyLang();route();
