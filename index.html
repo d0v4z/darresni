@@ -1147,6 +1147,56 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 .skl{display:flex;flex-direction:column;gap:10px;margin-top:14px}.skt.w{height:64px}
 .sks{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:4vh}
 .rvtrack.still{animation:none}
+.amode{display:inline-flex;gap:4px;padding:4px;border-radius:16px;border:1px solid var(--line2);background:var(--card);margin:0 auto 18px}
+.amode button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:0;border-radius:12px;background:none;color:var(--mute);font:600 14.5px var(--f);cursor:pointer}
+.amode button svg{width:18px;height:18px}.amode button.on{background:rgba(var(--prgb),.18);color:var(--ink);box-shadow:0 0 0 1px rgba(var(--prgb),.5) inset}
+.stph{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 6px}
+.hwthumb{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);flex:none}.hwthumb img{width:100%;height:100%;object-fit:cover}
+.hwthumb .x{position:absolute;top:3px;inset-inline-end:3px;width:24px;height:24px;min-height:0;padding:0;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center}:where([data-theme=light]) .hwthumb .x{background:rgba(20,16,50,0.27);color:#17152e}.hwthumb .x svg{width:14px;height:14px}
+.hwv{max-width:860px}.hwc{margin-top:20px}
+.hwmodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hwmodes button{display:flex;flex-direction:column;gap:3px;text-align:start;padding:12px 14px;border-radius:16px;border:1px solid var(--line2);background:none;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.hwmodes button b{font-size:15px}.hwmodes button small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.hwmodes button:hover{border-color:rgba(var(--prgb),.6)}.hwmodes button.on{border-color:var(--p);background:rgba(var(--prgb),.14);box-shadow:0 0 0 1px var(--p) inset}
+.hwph{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hwph:not(:empty){margin:4px 0 10px}
+.hwbar{align-items:center;margin-top:6px}.hwbar #hwGo{margin-inline-start:auto}
+.hwlang{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.hwlang select{width:auto;min-height:40px}
+.hwl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.hwi{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding-inline-end:6px;transition:border-color .15s}.hwi:hover{border-color:rgba(var(--prgb),.5)}
+.hwio{flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;min-width:0}
+.hwio .lmk{width:38px;height:38px;flex:none;border-radius:12px;background:rgba(var(--prgb),.16)}.hwio>svg{width:18px;height:18px;color:var(--mute);flex:none}
+.hwit{flex:1;min-width:0}.hwit b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hwit small{color:var(--mute)}
+.hwempty{margin-top:10px}.hwempty .lrow{margin-top:12px}
+.hwback{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px}.hwback svg{width:16px;height:16px}
+.hwh .chip{margin-bottom:8px}.hwh h1{margin:0}
+.hwp{margin-top:16px}.hwpl{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 13px var(--f);letter-spacing:.04em;text-transform:uppercase;color:var(--p2)}
+.hwok{display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:0;font-size:13px;padding:4px 10px;border-radius:99px}.hwok svg{width:14px;height:14px}
+.hwok.y{background:rgba(34,197,94,.15);color:#4ade80}.hwok.n{background:rgba(248,113,113,.15);color:#f87171}:where([data-theme=light]) .hwok.n{color:#b90505}
+:root[data-theme=light] .hwok.y{color:#15803d}:root[data-theme=light] .hwok.n{color:#b91c1c}
+.hwnote{margin:-6px 0 12px;padding:10px 14px;border-radius:12px;font-size:14.5px}.hwnote.y{background:rgba(34,197,94,.1)}.hwnote.n{background:rgba(248,113,113,.1)}
+.hwknow{padding:12px 14px;border-radius:14px;background:rgba(var(--prgb),.1);border:1px solid rgba(var(--prgb),.25);font-size:14.5px}.hwknow b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--p2);margin-bottom:3px}
+.hwst{list-style:none;margin:12px 0 0;padding:0}
+.hwst li{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.hwsn{flex:none;width:28px;height:28px;border-radius:9px;background:rgba(var(--prgb),.2);color:var(--p2);display:grid;place-items:center;font-weight:700;font-size:14px}
+.hwsb{flex:1;min-width:0}.hwsb .work{font-family:inherit}
+.hwwhy{margin-top:8px;padding:9px 12px;border-radius:12px;border-inline-start:3px solid var(--p);background:var(--hov);font-size:14.5px}.hwwhy b{color:var(--p2)}
+.hwq{margin-top:6px;font-size:13px}
+.hwver{margin-top:16px}.hwver b{font-size:18px}.hwver p{margin:6px 0 0}.hwver.good{border-color:rgba(34,197,94,.45)}.hwver.mid{border-color:rgba(255,209,102,.45)}.hwver.bad{border-color:rgba(248,113,113,.45)}
+.hwtips{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.hwtips b{font-size:14px}.hwtips p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.hwsim{margin-top:16px}.hwsim h3,.hwchat h3{margin:0}.hwsim .qq{font-size:18px;margin:10px 0 12px}
+.hwchat{margin-top:16px}.hwmsgs{display:flex;flex-direction:column;gap:10px;margin:12px 0}.hwmsgs:empty{margin:6px 0}
+.hwsug{flex-direction:row;flex-wrap:wrap}.hwsug button{flex:0 1 auto}
+.hwin{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--line2);border-radius:18px;padding:6px 6px 6px 14px;background:var(--card)}.hwin textarea{flex:1;border:0;background:none;resize:none;min-height:40px;padding:9px 0;outline:none;box-shadow:none}
+.hwin .asks{flex:none}
+@media(max-width:640px){.hwmodes{grid-template-columns:minmax(0,1fr)}.hwmodes button{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.hwbar #hwGo{width:100%}.amode button{padding:8px 12px;font-size:14px}}
+.lsb{position:relative;width:min(600px,100%)}.lsb>.x{position:absolute;top:14px;inset-inline-end:14px}.lsb h2{margin:6px 0 4px}
+.lsprev{color:var(--mute);font-size:14px;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:var(--hov);overflow-wrap:anywhere}
+.lsq{margin-top:18px}.lsq>b{display:block;font-size:16px}.lsq>small{display:block;color:var(--mute);margin-top:4px;font-size:13.5px}
+.lsr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lsc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:600 15px var(--f);cursor:pointer;transition:border-color .15s,background .15s}
+.lsc:hover{border-color:rgba(var(--prgb),.6)}.lsc.on{border-color:var(--p);background:rgba(var(--prgb),.16);box-shadow:0 0 0 1px var(--p) inset}
+.lsc em{font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(var(--prgb),.22);color:var(--p2)}
+.lsb #lsGo{margin-top:24px}.lsskip{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:13.5px;color:var(--mute);cursor:pointer}.lsskip input{margin-top:2px;width:auto;min-height:0}
 .skon{position:relative}.skon>:not(.skov){visibility:hidden}
 .skov{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;animation:skovIn .15s ease}
 @keyframes skovIn{from{opacity:0}to{opacity:1}}
@@ -1265,7 +1315,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
 
  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L15 9M13 7l4 4M17 3v3M15.5 4.5h3M20 8v2M19 9h2M8 3v2M7 4h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
- <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-hw" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18M12 12.5l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 11l4 4M14 11l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 
  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -1522,6 +1572,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
     <a class="btn pri w100 snew" href="#home"><svg><use href="#i-plus"/></svg><span>New lesson</span></a>
     <button class="nv" data-v="home"><svg><use href="#i-home"/></svg><span>Dashboard</span></button>
     <button class="nv" data-v="lib"><svg><use href="#i-lib"/></svg><span data-i="s_lib">My library</span></button>
+    <button class="nv" data-v="hw"><svg><use href="#i-hw"/></svg><span>Homework helper</span></button>
     <button class="nv exsec" data-v="exams"><svg><use href="#i-exam"/></svg><span data-i="s_ex">Official exams</span></button>
     <button class="nv" data-tools><svg><use href="#i-grid"/></svg><span>Tools</span><svg class="nvend"><use href="#i-arrow"/></svg></button>
     <h5 data-i="s_rec">Recent</h5><div class="recent" id="recent"></div>
@@ -1552,6 +1603,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
     <a href="#home"><svg><use href="#i-plus"/></svg><span>New</span></a>
     <button data-v="home"><svg><use href="#i-home"/></svg><span>Dashboard</span></button>
     <button data-v="lib"><svg><use href="#i-lib"/></svg><span data-i="b_lib">Library</span></button>
+    <button data-v="hw"><svg><use href="#i-hw"/></svg><span>Homework</span></button>
     <button data-tools><svg><use href="#i-grid"/></svg><span>Tools</span></button>
     <button data-v="exams" class="exsec"><svg><use href="#i-exam"/></svg><span data-i="b_ex">Exams</span></button>
     <button data-v="grades" class="uni-only"><svg><use href="#i-calc"/></svg><span>GPA</span></button>
@@ -1601,7 +1653,7 @@ function doneTo(el,t){if(!el)return;el.classList.remove('typing');if(t!==undefin
 /* ============ BACKEND (Supabase) ============ */
 const BACKEND=!(window.claude&&window.claude.use);
 const SB_URL='https://bytydbducgtmregtxzpc.supabase.co',SB_KEY='sb_publishable_CbxnNIlVn9pqKIfer8O4-g_Mfgmp7kv',FN_URL=SB_URL+'/functions/v1/ai',TTS_URL=SB_URL+'/functions/v1/tts';
-const SYNC=['user','lib','prog','plan','grades','ev','mist','time','todo','a11y','refs','gpa'];
+const SYNC=['user','lib','prog','plan','grades','ev','mist','time','todo','a11y','refs','gpa','hw','lsetup'];
 const FROM_LINK=/access_token|type=signup|type=recovery/.test(location.hash);
 let sb=null,session=null,authReady=!BACKEND,SETTINGS={};
 function applySettings(S){SETTINGS=S||{};const F=SETTINGS.features||{},h=document.documentElement.classList;['solve','grade','mock','podcast','chat','exams','translate'].forEach(k=>h.toggle('off-'+k,F[k]===false));
@@ -1742,7 +1794,7 @@ function skelOver(el,kind,ms){if(!el)return;el.querySelectorAll(':scope > .skov'
   const o=document.createElement('div');o.className='skov';o.setAttribute('aria-hidden','true');o.innerHTML=(SK[kind]||SK.page)();
   el.classList.remove('skin');el.classList.add('skon');el.prepend(o);el.setAttribute('aria-busy','true');
   el._sk=setTimeout(()=>{el.classList.remove('skon');el.removeAttribute('aria-busy');o.remove();el.classList.add('skin');setTimeout(()=>el.classList.remove('skin'),420)},ms||(380+Math.round(Math.random()*160)))}
-const SKV={home:'dash',lib:'grid',exams:'grid',profile:'profile',settings:'set',up:'grid',progress:'dash',insights:'dash',mistakes:'path',plan:'path'};
+const SKV={hw:'grid',home:'dash',lib:'grid',exams:'grid',profile:'profile',settings:'set',up:'grid',progress:'dash',insights:'dash',mistakes:'path',plan:'path'};
 const VIEWS=['home','signup','login','app'];
 /* real addresses on the live site (darresni/app, darresni/home, darresni/@name); the # version is kept for the preview and local files */
 const PATHMODE=/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use)&&!/claude|anthropic/i.test(location.hostname);
@@ -2039,14 +2091,15 @@ $('#sideT').addEventListener('click',toggleSide);document.addEventListener('clic
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='\\'&&!$('#v-app').hidden){e.preventDefault();toggleSide()}});applySide();
 function openView(v,opts){closeUMenu();if(curRoute().split('/')[0]==='app'&&!$('#v-app').hidden){go(v,opts);return}pendingGo={v,opts};nav('app')}
 function openSet(s,t){cur=s;tab=t||'learn';openView('set')}
-const VLABEL={home:'Dashboard',lib:'My library',exams:'Official exams',up:'Upgrade',practice:'Exam practice',plan:'Study planner',focus:'Focus timer',grades:'Grade calculator',profile:'My profile',cite:'Citation maker',paper:'Paper explainer',progress:'Progress',settings:'Settings',solve:'Solve a question',grade:'Grade my answer',mock:'Mock exam',mistakes:'Mistakes notebook',insights:'Insights'};
+const VLABEL={hw:'Homework helper',home:'Dashboard',lib:'My library',exams:'Official exams',up:'Upgrade',practice:'Exam practice',plan:'Study planner',focus:'Focus timer',grades:'Grade calculator',profile:'My profile',cite:'Citation maker',paper:'Paper explainer',progress:'Progress',settings:'Settings',solve:'Solve a question',grade:'Grade my answer',mock:'Mock exam',mistakes:'Mistakes notebook',insights:'Insights'};
 const TLABEL={learn:'Learn',notes:'Notes',quiz:'Quiz',cards:'Flashcards',listen:'Podcast',src:'Source',test:'Practice test',match:'Match',tf:'True or false',map:'Mind map',mem:'Memorize',tr:'Translate'};
 function setCrumb(){const c=$('#crumb');if(!c)return;const sep='<span class="csep" aria-hidden="true">›</span>';let h=`<a href="#home" class="chome">${ico('home')}<span>Home</span></a>`;
   if(view==='set'&&cur){h+=sep+`<button class="ccur" data-crumb="learn" dir="auto">${esc(cur.title)}</button>`+(tab!=='learn'?sep+`<b>${esc(TLABEL[tab]||'')}</b>`:'')}
+  else if(view==='hw'&&HW.cur&&hwGet(HW.cur)){h+=sep+`<button class="ccur" data-av="hw">Homework helper</button>`+sep+`<b dir="auto">${esc(hwGet(HW.cur).title)}</b>`}
   else h+=sep+`<b>${esc(view==='grades'&&LVL().level==='uni'?'GPA calculator':VLABEL[view]||'')}</b>`;
   c.innerHTML=h;const sm=$('#setMenuB');if(sm)sm.hidden=view!=='set'}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-crumb]');if(c&&view==='set'){tab='learn';renderTab()}});
-function go(v,opts){if(PRO_VIEWS[v]&&!isPro()){proModal(PRO_VIEWS[v]);return}
+function go(v,opts){if(v==='solve')v='hw';if(PRO_VIEWS[v]&&!isPro()){proModal(PRO_VIEWS[v]);return}
   if((v==='exams'||v==='practice')&&!LVL().exam&&view){toast('Official exam practice is for Grade 9 (Brevet) and Grade 12 (Bac).');return}
   if((v==='cite'||v==='paper')&&LVL().level!=='uni'&&view){v='home'}
   if(v==='set'&&!cur)v='home';
@@ -2054,7 +2107,7 @@ function go(v,opts){if(PRO_VIEWS[v]&&!isPro()){proModal(PRO_VIEWS[v]);return}
   delete main().dataset.sk;const vchg=view!==v;if(vchg)loadBar();view=v;stopAudio();clearInterval(exTimer);closeUMenu();
   $$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#fab').hidden=true;if(v!=='set'){closeDrawer();undock()}
   $('#v-app').classList.toggle('inset',v==='set');
-  ({home:vHome,lib:vLib,exams:vExams,up:vUp,set:vSet,practice:vPractice,plan:vPlan,focus:vFocus,grades:vGrades,profile:vProfile,cite:vCite,paper:vPaper,progress:vProgress,settings:vSettings,solve:vSolve,grade:vGrade,mock:vMock,mistakes:vMistakes,insights:vInsights}[v]||vHome)(opts);
+  ({hw:vHw,home:vHome,lib:vLib,exams:vExams,up:vUp,set:vSet,practice:vPractice,plan:vPlan,focus:vFocus,grades:vGrades,profile:vProfile,cite:vCite,paper:vPaper,progress:vProgress,settings:vSettings,solve:vSolve,grade:vGrade,mock:vMock,mistakes:vMistakes,insights:vInsights}[v]||vHome)(opts);
   if(v!=='set'){setRoute('app');setCrumb()}
   main().classList.remove('view-in');void main().offsetWidth;main().classList.add('view-in');window.scrollTo(0,0);renderRecent();applyLocks();if(vchg&&v!=='set')skelOver(main(),SKV[v]||'page')}
 $$('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
@@ -2108,9 +2161,9 @@ const POOL={Math:['Quadratic equations','Derivatives and their rules','Limits of
  Economics:['Supply and demand','Inflation','GDP and growth','Market structures','Elasticity','Money and banks'],
  Sociology:['Ibn Khaldun and social cohesion','Socialisation','Social classes','Durkheim and anomie']};
 const UNIPOOL=['Big-O notation','Supply and demand','Cell membrane transport','How to write a literature review','Recursion','Linear regression','Opportunity cost','Normal distribution','SQL joins','Accounting: the balance sheet','Organic reaction mechanisms','Kirchhoff\'s laws','Marketing mix (4 Ps)','Hypothesis testing','Data structures: stacks and queues','Corporate finance: NPV','Thermodynamics: first law','Statics: free body diagrams','Neural networks basics','Contract law basics'];
-function topicPool(){const {u,level}=LVL(),sub=(u.subjects||[]).filter(Boolean);if(level==='uni')return [...sub.map(x=>x+': the basics'),...UNIPOOL];
+function topicPool(){if(HWM)return HWEX.slice();const {u,level}=LVL(),sub=(u.subjects||[]).filter(Boolean);if(level==='uni')return [...sub.map(x=>x+': the basics'),...UNIPOOL];
   const out=[];const keys=sub.filter(x=>POOL[x]);(keys.length?keys:Object.keys(POOL)).forEach(k=>out.push(...POOL[k]));return out}
-function homeSugg(){const {u,level}=LVL(),sub=(u.subjects||[]).filter(Boolean);if(level==='uni')return (sub.length?sub.slice(0,4).map(x=>x+': the basics'):['Big-O notation','Supply and demand','Cell membrane transport','How to write a literature review']);
+function homeSugg(){if(HWM)return shuffle(HWEX).slice(0,4);const {u,level}=LVL(),sub=(u.subjects||[]).filter(Boolean);if(level==='uni')return (sub.length?sub.slice(0,4).map(x=>x+': the basics'):['Big-O notation','Supply and demand','Cell membrane transport','How to write a literature review']);
   const L=sub.map(x=>SUGG[x]).filter(Boolean);return (L.length?L:['Photosynthesis',"Newton's laws of motion",'Supply and demand','Le passé composé']).slice(0,4)}
 const setCard=s=>{const c=scol(s.subject);return `<button class="setc" data-open="${esc(s.id)}"><span class="ico" style="background:${c[0]};color:${c[1]}">${esc((s.subject||s.title||'?')[0])}</span><h3 dir="auto">${esc(s.title)}</h3><small>${esc(s.subject||'Lesson')} · ${s.data.terms.length} cards · ${s.data.mcq.length+s.data.typing.length} questions</small></button>`};
 
@@ -2131,16 +2184,19 @@ function vHome(){const u=store.get('user',null);
 const stMain=()=>$('#stMain');
 function enterStudio(){applyLevel();applyLocks();renderMe();const u=store.get('user',null);if(BACKEND&&!session&&authReady){nav('login');return}if(BACKEND&&!session&&!authReady){stMain().innerHTML=SK.studio();return}
   vStudio();skelOver(stMain(),'studio');if(u&&u.onboarded===false)startOnb()}
+let HWM=false;try{HWM=sessionStorage.getItem('dr2_amode')==='hw'}catch(e){}let STPH=[];
 function vStudio(){const u=store.get('user',null)||{},first=u.name?esc(u.name.split(' ')[0]):'',uni=LVL().level==='uni';
   stMain().innerHTML=`<section class="askh"><div class="askm" aria-hidden="true"><img src="mark.png" alt=""></div>
-   <h1>What do you want to learn${first?', '+first:''}?</h1><p class="asksub">${greet()}. Type a topic, paste your notes or add files. Darresni turns it into a lesson with checkpoints.</p>
-   <form class="askbox" id="askF"><textarea id="askT" rows="1" dir="auto" maxlength="30000" placeholder="${uni?'e.g. Big-O notation, or paste your lecture notes…':"e.g. Newton's second law, or paste your notes…"}" aria-label="What do you want to learn?"></textarea>
-    <div class="askbar"><button type="button" class="askc" data-src="rec">${ico('mic')}<span>Record</span></button><button type="button" class="askc" data-src="pdf">${ico('clip')}<span>Upload</span></button><button type="button" class="askc" data-src="photo">${ico('cam')}<span>Photo</span></button>
-     <span class="askn" id="askN"></span><button class="asks" id="askS" aria-label="Make my lesson" disabled>${ico('arrow')}</button></div>
-    <div class="askdrop" aria-hidden="true">${ico('plus')}Drop your files to add them</div></form>
+   <div class="amode" role="radiogroup" aria-label="What do you need?"><button type="button" role="radio" data-amode="lesson" aria-checked="${!HWM}" class="${HWM?'':'on'}">${ico('route')}Make a lesson</button><button type="button" role="radio" data-amode="hw" aria-checked="${HWM}" class="${HWM?'on':''}">${ico('hw')}Homework help</button></div>
+   <h1>${HWM?`What's your homework${first?', '+first:''}?`:`What do you want to learn${first?', '+first:''}?`}</h1><p class="asksub">${greet()}. ${HWM?'Type it or snap a photo. Darresni solves it step by step and explains why each step works.':'Type a topic, paste your notes or add files. Darresni turns it into a lesson with checkpoints.'}</p>
+   <form class="askbox" id="askF"><textarea id="askT" rows="1" dir="auto" maxlength="30000" placeholder="${HWM?'e.g. Solve 2x² − 8x + 6 = 0…':uni?'e.g. Big-O notation, or paste your lecture notes…':"e.g. Newton's second law, or paste your notes…"}" aria-label="${HWM?"What's your homework?":'What do you want to learn?'}"></textarea>
+    ${HWM&&STPH.length?`<div class="stph">${STPH.map((f,i)=>`<span class="hwthumb"><img alt="Photo ${i+1}" src="${URL.createObjectURL(f)}"><button type="button" class="x" data-strm="${i}" aria-label="Remove photo ${i+1}">${ico('x')}</button></span>`).join('')}</div>`:''}
+    <div class="askbar">${HWM?`<label class="askc" tabindex="0" id="stPhB">${ico('cam')}<span>Add photos</span><input type="file" id="stPhF" accept="image/*" multiple hidden></label>`:`<button type="button" class="askc" data-src="rec">${ico('mic')}<span>Record</span></button><button type="button" class="askc" data-src="pdf">${ico('clip')}<span>Upload</span></button><button type="button" class="askc" data-src="photo">${ico('cam')}<span>Photo</span></button>`}
+     <span class="askn" id="askN">${HWM&&STPH.length?STPH.length+' photo'+(STPH.length>1?'s':'')+' added':''}</span><button class="asks" id="askS" aria-label="${HWM?'Help me with my homework':'Make my lesson'}"${HWM&&STPH.length?'':' disabled'}>${ico('arrow')}</button></div>
+    <div class="askdrop" aria-hidden="true">${ico('plus')}${HWM?'Drop photos of your homework':'Drop your files to add them'}</div></form>
    <div class="asksug">${homeSugg().map((x,i)=>`<button class="chipb" data-ask="${esc(x)}" style="--i:${i}">${esc(x)}</button>`).join('')}</div>
-   <p class="askfmt">PDF · Word · PowerPoint · photos · text · voice</p>
-   ${lib.length?`<div class="sjump"><span>Jump back in</span>${lib.slice(0,3).map(x=>`<button data-open="${esc(x.id)}"><i>${lpEmoji(x)}</i><b dir="auto">${esc(x.title)}</b><small>${pathPct(x)}%</small></button>`).join('')}<button class="sall" data-av="lib">All lessons${ico('arrow')}</button></div>`:''}</section>`;
+   <p class="askfmt">${HWM?'Any subject · typed or photos · English, Français, العربية':'PDF · Word · PowerPoint · photos · text · voice'}</p>
+   ${HWM?(hwList().length?`<div class="sjump"><span>Recent homework</span>${hwList().slice(0,3).map(x=>`<button data-sthw="${esc(x.id)}"><i class="lmk">${esc((x.subject||'H')[0].toUpperCase())}</i><b dir="auto">${esc(x.title)}</b><small>${hwAgo(x.created)}</small></button>`).join('')}<button class="sall" data-av="hw">All homework${ico('arrow')}</button></div>`:''):lib.length?`<div class="sjump"><span>Jump back in</span>${lib.slice(0,3).map(x=>`<button data-open="${esc(x.id)}"><i>${lpEmoji(x)}</i><b dir="auto">${esc(x.title)}</b><small>${pathPct(x)}%</small></button>`).join('')}<button class="sall" data-av="lib">All lessons${ico('arrow')}</button></div>`:''}</section>`;
   const t0=$('#askT');if(t0&&matchMedia('(pointer:fine)').matches)setTimeout(()=>t0.focus({preventScroll:true}),80);startRotators()}
 /* the examples keep changing: typed into the placeholder, and the chips swap every few seconds */
 let ROT={ph:0,ch:0,pool:[],i:0};
@@ -2152,17 +2208,27 @@ function startRotators(){clearInterval(ROT.ph);clearInterval(ROT.ch);clearTimeou
   const sg=$('.asksug');if(!sg)return;let paused=false;sg.addEventListener('mouseenter',()=>paused=true);sg.addEventListener('mouseleave',()=>paused=false);
   ROT.ch=setInterval(()=>{if(paused||$('#v-studio').hidden||!document.body.contains(sg))return;ROT.i=(ROT.i+4)%Math.max(4,ROT.pool.length);const next=[0,1,2,3].map(j=>ROT.pool[(ROT.i+j)%ROT.pool.length]);
     sg.classList.add('swap');setTimeout(()=>{sg.innerHTML=next.map((x,i)=>`<button class="chipb" data-ask="${esc(x)}" style="--i:${i}">${esc(x)}</button>`).join('');sg.classList.remove('swap')},calm?0:260)},6500)}
-function askSubmit(){const t=$('#askT');if(!t)return;const v=t.value.trim();if(!v){t.focus();return}const u=store.get('user',null)||{},L=u.study||'English';
-  const topic=v.length<400&&v.split(/\n/).length<=3;generate(v,L,false,{topic})}
+function askSubmit(){const t=$('#askT');if(!t)return;const v=t.value.trim();
+  if(HWM){if(!v&&!STPH.length){t.focus();return}const ph=STPH.length?STPH.slice():null;STPH=[];openView('hw',{q:v,photos:ph,auto:1});return}
+  if(!v){t.focus();return}const u=store.get('user',null)||{},L=u.study||'English';
+  const topic=v.length<400&&v.split(/\n/).length<=3;lessonSetup(v,{topic},L,(L2,setup)=>generate(v,L2,false,{topic,setup}))}
 {const R=$('#v-studio');
 R.addEventListener('input',e=>{if(e.target.id!=='askT')return;const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,260)+'px';const v=t.value.trim();$('#askS').disabled=!v;
+  if(HWM){$('#askS').disabled=!v&&!STPH.length;$('#askN').textContent=STPH.length?STPH.length+' photo'+(STPH.length>1?'s':'')+' added':v?'Homework · step by step':'';return}
   $('#askN').textContent=!v?'':v.length<400&&v.split(/\n/).length<=3?'Lesson about this topic':v.length.toLocaleString()+' characters · lesson from your notes'});
 R.addEventListener('keydown',e=>{if(e.target.id==='askT'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();askSubmit()}});
 R.addEventListener('submit',e=>{if(e.target.id==='askF'){e.preventDefault();askSubmit()}});
 R.addEventListener('dragover',e=>{const f=e.target.closest&&e.target.closest('#askF');if(f){e.preventDefault();f.classList.add('over')}});
 R.addEventListener('dragleave',e=>{const f=e.target.closest&&e.target.closest('#askF');if(f&&!f.contains(e.relatedTarget))f.classList.remove('over')});
-R.addEventListener('drop',e=>{const f=e.target.closest&&e.target.closest('#askF');if(!f)return;e.preventDefault();f.classList.remove('over');const files=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(files.length){createModal('pdf');addFiles(files)}});
-R.addEventListener('click',e=>{const s=e.target.closest('[data-src]');if(s)createModal(s.dataset.src);
+R.addEventListener('drop',e=>{const f=e.target.closest&&e.target.closest('#askF');if(!f)return;e.preventDefault();f.classList.remove('over');const files=[...(e.dataTransfer&&e.dataTransfer.files||[])];if(!files.length)return;
+  if(HWM){stAddPh(files.filter(x=>x.type.startsWith('image/')));return}createModal('pdf');addFiles(files)});
+R.addEventListener('change',e=>{if(e.target.id==='stPhF'){const fs=[...e.target.files];e.target.value='';stAddPh(fs)}});
+R.addEventListener('keydown',e=>{if(e.target.id==='stPhB'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('#stPhF').click()}});
+function stAddPh(fs){fs=fs.filter(x=>x.type.startsWith('image/'));if(!fs.length){toast('Add photos (JPG or PNG) of your homework.');return}STPH=[...STPH,...fs].slice(0,4);const k=($('#askT')||{}).value||'';vStudio();if(k){$('#askT').value=k;$('#askT').dispatchEvent(new Event('input',{bubbles:true}))}}
+R.addEventListener('click',e=>{const am=e.target.closest('[data-amode]');if(am){const w=am.dataset.amode==='hw';if(w!==HWM){const keep=($('#askT')||{}).value||'';HWM=w;try{sessionStorage.setItem('dr2_amode',w?'hw':'lesson')}catch(x){}vStudio();const t=$('#askT');if(t&&keep){t.value=keep;t.dispatchEvent(new Event('input',{bubbles:true}))}}return}
+  const sr=e.target.closest('[data-strm]');if(sr){STPH.splice(+sr.dataset.strm,1);const k=($('#askT')||{}).value||'';vStudio();if(k){$('#askT').value=k;$('#askT').dispatchEvent(new Event('input',{bubbles:true}))}return}
+  const sh=e.target.closest('[data-sthw]');if(sh){openView('hw',{id:sh.dataset.sthw});return}
+  const s=e.target.closest('[data-src]');if(s)createModal(s.dataset.src);
   const sg=e.target.closest('[data-ask]');if(sg){const t=$('#askT');t.value=sg.dataset.ask;t.dispatchEvent(new Event('input',{bubbles:true}));t.focus();t.setSelectionRange(t.value.length,t.value.length);return}})}
 main().addEventListener('click',e=>{
   const v2=e.target.closest('[data-v2]');if(v2)go(v2.dataset.v2);
@@ -2200,7 +2266,9 @@ function createModal(src){
     const rm=e.target.closest('[data-rmf]');if(rm)removeFile(rm.dataset.rmf);
 });
   $('#cGo').addEventListener('click',()=>{const txt=$('#cText').value.trim();if(txt.length<80){cmsg('Add a bit more of your lesson first, at least a paragraph.',true);return}
-    generate(txt,$('#cLang').value,txt===SAMPLE_TEXT.trim()&&$('#cLang').value==='English',{files:fq.filter(x=>x.st==='done'&&x.f).map(x=>({f:x.f,name:x.name,kind:x.kind})),rec:!fq.length&&$$('#srcSeg button.on[data-s="rec"]').length>0})});
+    const o={files:fq.filter(x=>x.st==='done'&&x.f).map(x=>({f:x.f,name:x.name,kind:x.kind})),rec:!fq.length&&$$('#srcSeg button.on[data-s="rec"]').length>0},L0=$('#cLang').value;
+    if(txt===SAMPLE_TEXT.trim()&&L0==='English'){generate(txt,L0,true,o);return}
+    lessonSetup(txt,o,L0,(L2,setup)=>generate(txt,L2,false,Object.assign(o,{setup})))});
   const uu=store.get('user',null);if(uu&&uu.study)$('#cLang').value=uu.study;
   setSrc(src)}
 const cmsg=(m,bad)=>{const el=$('#cMsg');if(el){el.textContent=m||'';el.className='msg'+(bad?' bad':'')}};
@@ -2307,6 +2375,35 @@ async function runFiles(){if(fBusy)return;fBusy=true;
   const ok=fq.filter(y=>y.st==='done').length,bad=fq.filter(y=>y.st==='err').length;
   if(!$('#cm'))return;if(ok)cmsg(`${ok} file${ok>1?'s':''} added${bad?`, ${bad} couldn't be read`:''}. Check the text below, then create.`,!!bad&&!ok);else if(bad)cmsg("These files couldn't be read. Try a PDF, a photo, or paste the text.",true);sizeNote()}
 
+/* ============ GETTING STARTED: language and level for each new lesson ============ */
+const LNAME={English:'English',French:'Français',Arabic:'العربية'};
+function detectLang(t){t=String(t||'');const ar=(t.match(/[\u0600-\u06FF]/g)||[]).length,lat=(t.match(/[A-Za-zÀ-ÿ]/g)||[]).length;
+  if(ar&&ar>=lat*.5)return 'Arabic';if(!lat)return null;const w=t.toLowerCase().match(/[a-zà-ÿ']+/g)||[];
+  const FR=new Set('le la les des est et une un du dans pour que qui sur avec au aux ce cette sont pas par il elle nous vous ou en de d\' l\''.split(' ')),EN=new Set('the and is of to in that for with are this it as on be by an or what how why'.split(' '));
+  let fr=0,en=0;w.forEach(x=>{if(FR.has(x))fr++;if(EN.has(x))en++});fr+=(t.match(/[éèêàçùâîôœ]/gi)||[]).length*.6;
+  if(fr>=2&&fr>en*1.3)return 'French';if(en>=2&&en>fr*1.3)return 'English';if(w.length<=6&&fr>=1&&fr>en)return 'French';return null}
+const SETUP_KNOW=[['new',"It's new to me"],['some','I know a bit'],['rev',"I'm revising it"]];
+function setupGoals(){const x=LVL().exam;return [['class','For class'],['test','A test soon'],...(x?[['exam',(x==='bac'||/12|bac/i.test(String(LVL().u.grade||''))?'The Bac':'The Brevet')+' (official exam)']]:[]),['learn','Just to understand it']]}
+function lessonSetup(text,opts,L0,done){const P=store.get('lsetup',{}),det=detectLang(text);
+  if(P.skip){done(det||L0||'English',{know:P.know||'some',goal:P.goal||'class'});return}
+  const S={L:det||L0||'English',know:P.know||'some',goal:P.goal||'class'};const prev=String(text).trim().replace(/\s+/g,' ');
+  const chips=(k,arr)=>arr.map(x=>`<button type="button" class="lsc${S[k]===x[0]?' on':''}" data-ls="${k}|${x[0]}" aria-pressed="${S[k]===x[0]}"${k==='L'&&x[0]==='Arabic'?' lang="ar"':''}>${esc(x[1])}${k==='L'&&det===x[0]?'<em>Detected</em>':''}</button>`).join('');
+  const draw=()=>{modalRoot.innerHTML=`<div class="modal" id="ls"><div class="mbox lsb" role="dialog" aria-modal="true" aria-labelledby="lsT"><button class="x" data-close aria-label="Close">${ico('x')}</button>
+   <small class="genk">Getting started</small><h2 id="lsT">Before I write your lesson</h2><p class="lsprev" dir="auto">${esc(prev.slice(0,140))}${prev.length>140?'…':''}</p>
+   <div class="lsq"><b>Which language should the lesson be in?</b>${det?`<small>Your ${opts.topic?'topic':'material'} looks like it's in ${det}. Everything, including the quiz and flashcards, will be written in the language you pick.</small>`:'<small>Everything, including the quiz and flashcards, will be written in this language.</small>'}<div class="lsr">${chips('L',[['English','English'],['French','Français'],['Arabic','العربية']])}</div></div>
+   <div class="lsq"><b>How well do you know this?</b><div class="lsr">${chips('know',SETUP_KNOW)}</div></div>
+   <div class="lsq"><b>What is it for?</b><div class="lsr">${chips('goal',setupGoals())}</div></div>
+   <button class="btn pri lg w100" id="lsGo">Create my lesson${ico('arrow')}</button>
+   <label class="lsskip"><input type="checkbox" id="lsSkip"> Don't ask me next time (I'll still match the language of what you give me)</label></div></div>`;
+   $('#lsGo').focus()};
+  draw();
+  modalRoot.onclick=e=>{const m=$('#ls');if(!m)return;if(e.target.id==='ls'||e.target.closest('[data-close]')){closeModal();modalRoot.onclick=null;return}
+    const c=e.target.closest('[data-ls]');if(c){const [k,v]=c.dataset.ls.split('|');S[k]=v;$$('[data-ls^="'+k+'|"]').forEach(b=>{const on=b.dataset.ls===k+'|'+v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
+    if(e.target.closest('#lsGo')){store.set('lsetup',{know:S.know,goal:S.goal,skip:$('#lsSkip').checked});modalRoot.onclick=null;done(S.L,{know:S.know,goal:S.goal})}}}
+function langRule(L,what){return `Write EVERYTHING (${what||'title, headings, points, terms and definitions, questions, answer options and explanations'}) in ${L}${L==='Arabic'?' (clear Modern Standard Arabic, فصحى)':''}, even if the source is in another language. Do not switch to another language, except for formulas, units and symbols.`}
+function setupRule(o){if(!o)return '';const k={new:'The student is NEW to this: start from the basics, explain every term the first time it appears, use simple everyday examples and do not skip steps.',some:'The student already knows a bit: recap the basics quickly, then go deeper.',rev:'The student is REVISING: be concise, focus on what teachers ask in tests, add exam tips in most sections and make the questions exam-style and a little harder.'}[o.know]||'';
+  const x=LVL().exam,g={test:'They have a test soon: put the most testable points first.',exam:`They are preparing for the Lebanese official exam (${x==='bac'?'Bac / Terminale':'Brevet'}): follow the Lebanese curriculum and the official exam style.`,learn:'They want to really understand it: favour intuition, reasons and examples over memorising.',class:''}[o.goal]||'';return (k+' '+g).trim()}
+
 /* ============ GENERATE ============ */
 const GSTEPS=['Reading your lesson','Writing your notes','Making flashcards','Building your quiz'];
 let GEN=null;
@@ -2332,7 +2429,7 @@ async function generate(text,L,useSample,opts){opts=opts||{};closeModal();
   const gtitle=opts.topic?text.slice(0,80):(text.split('\n').map(x=>x.trim()).find(x=>x.length>3)||'Your lesson').slice(0,70);genScreen(useSample?'Photosynthesis':gtitle,!!opts.topic);gstep(0);let data;
   try{if(useSample){for(let i=1;i<=4;i++){await wait(650);gstep(i)}data=JSON.parse(JSON.stringify(PRESET))}
    else{const ticker=setInterval(()=>{const k=$$('.gs.done').length;if(k<3)gstep(k+1)},4500);
-    const prompt=`You are Darresni, a study assistant for ${WHO()}. ${opts.topic?'Teach the TOPIC below as a complete, accurate lesson, the way a good teacher would teach it at this level, and build a study set from it':'From the LESSON below, build a study set'} written in ${L}, in simple words a student understands. Wrap key terms in **double asterisks** inside points and intro. Return ONLY JSON:
+    const prompt=`You are Darresni, a study assistant for ${WHO()}. ${opts.topic?'Teach the TOPIC below as a complete, accurate lesson, the way a good teacher would teach it at this level, and build a study set from it':'From the LESSON below, build a study set'} written in ${L}, in simple words a student understands. ${langRule(L)} The "subject" value is always in English. ${setupRule(opts.setup)} Wrap key terms in **double asterisks** inside points and intro. Return ONLY JSON:
 {"title":string,"subject":${subjRule()},"intro":1-2 sentences,"sections":[{"h":heading,"points":[2-5 short points],"formula":optional equation string or "","tip":optional exam tip or ""}] (3-6 sections),"table":{"caption":string,"head":[column names],"rows":[[cells]]} or null if no table fits,"summary":[5-8 bullet strings],"terms":[{"term":string,"def":string}] (5-12),"mcq":[{"q":string,"options":[4 strings],"answer":index 0-3,"why":one sentence}] (6, vary the correct position),"typing":[{"q":string,"answer":1-3 words}] (3-4),"memorize":[4-6 key sentences to learn by heart, each containing at least one term written exactly as in terms]}
 ${opts.topic?'Use only well-established facts. If the topic is unclear, use its most common meaning at this level.':'Use only facts from the lesson.'}
 ${opts.topic?'TOPIC':'LESSON'}:
@@ -2344,7 +2441,7 @@ ${opts.topic?'TOPIC':'LESSON'}:
   clearInterval(GEN&&GEN.t);GEN=null;
   const src=opts.topic?[data.title,data.intro,...data.sections.map(x=>x.h+'\n'+x.points.join('\n')+(x.formula?'\n'+x.formula:'')+(x.tip?'\nTip: '+x.tip:''))].join('\n\n').replace(/\*\*/g,''):text;
   const set={id:'s'+Date.now(),title:data.title,subject:data.subject,lang:L,created:Date.now(),data,source:src.slice(0,MAXC),chat:[],topic:!!opts.topic};
-  if(opts.topic)set.prompt=text.slice(0,400);if(opts.rec)set.rec=true;
+  if(opts.topic)set.prompt=text.slice(0,400);if(opts.rec)set.rec=true;if(opts.setup)set.setup=opts.setup;
   if(opts.files&&opts.files.length){set.files=opts.files.map((x,i)=>({i,name:x.name,kind:x.kind,size:x.f.size,mime:x.f.type||''}));saveSources(set,opts.files)}
   lib.unshift(set);saveLib();addXP(20,'sets');genDone(set)}
 function genDone(set){const P=pathOf(set),d=set.data,nc=P.filter(x=>x.kind==='check').length;
@@ -2365,7 +2462,7 @@ const TABS=[...RAIL,...MORE];
 function vSet(){if(!cur){go('home');return}
   main().innerHTML=`<div class="setv"><nav class="rail" id="rail" role="tablist" aria-label="${esc(cur.title)}">${RAIL.map(x=>`<button class="rb" role="tab" data-tab="${x[0]}">${ico(x[2])}<span>${x[1]}</span></button>`).join('')}
     <div class="rmore"><button class="rb" id="rMore" aria-haspopup="menu" aria-expanded="false">${ico('more')}<span>More</span></button></div></nav>
-   <div class="sbody"><div class="panel" id="panel"></div></div></div>`;
+   <div class="sbody"><div class="panel" id="panel"${cur.lang==='Arabic'?' dir="rtl" lang="ar"':''}></div></div></div>`;
   $('#rail').addEventListener('click',e=>{if(e.target.closest('#rMore')){toggleMore();return}
     const b=e.target.closest('[data-tab]');if(b){closePops();if(PRO_TABS[b.dataset.tab]&&!isPro())return;tab=b.dataset.tab;renderTab()}});
   renderTab();applyLocks()}
@@ -2518,7 +2615,7 @@ async function noteAI(kind,opt){opt=opt||{};let txt=opt.txt||(nSel?nSel.toString
   const LBL={simpler:'Explained simply',example:'Example',question:'Exam question',arabic:'بالعربي',french:'En français'}[kind];
   const box=document.createElement('blockquote');box.className='nai';box.setAttribute('dir','auto');box.setAttribute('contenteditable','false');box.innerHTML=`<b>${LBL}</b> ${thinkingHTML()}`;n.after(box);placeSecBtns();box.scrollIntoView({block:'nearest',behavior:'smooth'});
   const fill=(t0,done)=>{box.innerHTML=`<b>${LBL}</b> <span class="${done?'':'typing'}">${esc(t0)}</span>`};
-  try{const r=await ai(`You help ${WHO()} with their notes on "${cur.title}". ${Q}. Plain text, no markdown.\n\nTEXT:\n"""${txt.slice(0,2000)}"""`,{modelTier:'quick',onText:({text})=>fill(plain(text),false)});fill(plain(r.text),true)}
+  try{const r=await ai(`You help ${WHO()} with their notes on "${cur.title}", a lesson written in ${cur.lang}. ${Q}. Write your answer in ${cur.lang}. Plain text, no markdown.\n\nTEXT:\n"""${txt.slice(0,2000)}"""`,{modelTier:'quick',onText:({text})=>fill(plain(text),false)});fill(plain(r.text),true)}
   catch(e){fill(aiErr(e),true)}box.removeAttribute('contenteditable');noteDirty();placeSecBtns()}
 $('#main').addEventListener('mousedown',e=>{if(e.target.closest('.ntb button,.nsxb'))e.preventDefault()});
 $('#main').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(!b)return;const h=$$('#ned > h2')[+b.dataset.sx];if(!h)return;const S=sectionOf(h);noteAI('simpler',{txt:S.txt,after:S.last})});
@@ -3162,7 +3259,7 @@ function vSettings(sec){if(typeof sec==='string'||!$('#pfAva'))pfPending=null;if
   study:`<div class="qbox"><h3>${LVL().level==='uni'?'University':'School'}</h3><div class="osum" style="margin-top:6px"><div><span>${LVL().level==='uni'?'University':'Grade'}</span><b>${esc(levelLabel(u)||'Not set')}</b></div><div><span>${LVL().level==='uni'?'Courses':'Subjects'}</span><b>${esc((u.subjects||[]).join(', ')||'Not set')}</b></div></div>
     <div class="lrow" style="margin-top:14px"><button class="btn gho sm" data-redo>Change ${LVL().level==='uni'?'university, year and courses':'grade, track and subjects'}</button></div></div>
    <div class="qbox"><h3>Daily goal</h3><p class="mute small">How long you want to study each day. Your daily XP goal follows it.</p><div class="seg" style="margin-top:12px">${[10,20,30,45,60].map(m=>`<button data-mins="${m}" class="${(u.mins||30)===m?'on':''}">${m} min</button>`).join('')}</div></div>
-   <div class="qbox"><h3>Lesson language</h3><p class="mute small">The language Darresni writes new lessons in when you type a topic.</p><div class="seg" style="margin-top:12px">${['English','French','Arabic'].map(l=>`<button data-slang="${l}" class="${(u.study||'English')===l?'on':''}">${l}</button>`).join('')}</div></div>
+   <div class="qbox"><h3>Lesson language</h3><p class="mute small">The language Darresni writes new lessons in when you type a topic.</p><div class="seg" style="margin-top:12px">${['English','French','Arabic'].map(l=>`<button data-slang="${l}" class="${(u.study||'English')===l?'on':''}">${l}</button>`).join('')}</div><div style="margin-top:14px">${tgl('stSetup',!store.get('lsetup',{}).skip,'Ask before each new lesson','Choose the language, how well you know the topic and what it is for. When this is off, Darresni matches the language of what you give it.')}</div></div>
    <div class="qbox"><h3>Exam date</h3><p class="mute small">Set it in the study planner to get a countdown and a plan.</p><button class="btn gho sm" style="margin-top:10px" data-v2="plan">${ico('cal')}Open the study planner</button></div>`,
   notif:`<div class="qbox"><h3>Reminders</h3>${tgl('stRem',store.get('rem',true),'Daily reminder','A nudge to keep your streak going')}${tgl('stExam',store.get('exrem',true),'Exam countdown','Reminders as your exam date gets close')}
     ${tgl('stFocusN',store.get('focusN',false),'Focus timer alerts',"A notification when a focus session ends, even if you're in another tab")}<p class="msg" id="nfMsg" role="status"></p></div>`,
@@ -3233,15 +3330,123 @@ main().addEventListener('input',e=>{const el=e.target;if(el.dataset.gk){GR.rows[
 main().addEventListener('change',e=>{const el=e.target;
   if(el.id==='plD'){st.pl.date=el.value;drawPlan()}if(el.id==='plM'){st.pl.mins=+el.value;drawPlan()}
   if(el.dataset.pld){st.pl.done[el.dataset.pld]=el.checked;if(el.checked)addXP(10);drawPlan()}
-  if(el.id==='stRem')store.set('rem',el.checked);if(el.id==='stExam')store.set('exrem',el.checked)});
+  if(el.id==='stSetup'){const P=store.get('lsetup',{});P.skip=!el.checked;store.set('lsetup',P)}  if(el.id==='stRem')store.set('rem',el.checked);if(el.id==='stExam')store.set('exrem',el.checked)});
 
 /* ============ AI TOOLS ============ */
 const appTools=()=>{const uni=LVL().level==='uni';return APPTOOLS.map(t=>t[0]==='grades'&&uni?['grades','GPA calculator','calc','Your GPA and what you need']:t).concat(uni?[['cite','Citation maker','quote','APA and MLA references'],['paper','Paper explainer','doc','Understand research papers fast']]:[])};
 const aiTools=()=>LVL().level==='uni'?AITOOLS.map(t=>t[0]==='mock'?['mock','Practice exam','test','Mix your courses into one exam']:t[0]==='grade'?['grade','Grade my answer','pen','Feedback on essays and answers']:t):AITOOLS;
-const AITOOLS=[['solve','Solve a question','wand','Snap or type it, get every step'],['grade','Grade my answer','pen','Feedback out of 20, like a teacher'],['mock','Mock exam','test','Mix your lessons into one exam'],['mistakes','Mistakes notebook','alert','Everything you got wrong, to fix']];
+const AITOOLS=[['hw','Homework helper','hw','Every step, and why it works'],['grade','Grade my answer','pen','Feedback out of 20, like a teacher'],['mock','Mock exam','test','Mix your lessons into one exam'],['mistakes','Mistakes notebook','alert','Everything you got wrong, to fix']];
 const mistakes=()=>store.get('mist',[]);
 function addMistake(m){const L=mistakes(),key=(m.setId||'')+'|'+m.q;if(L.some(x=>(x.setId||'')+'|'+x.q===key))return;L.unshift({id:'m'+Date.now()+Math.random().toString(36).slice(2,6),date:dayKey(),...m});store.set('mist',L.slice(0,200))}
 const aiRow=()=>{const n=mistakes().length;return `<div class="hd"><h2>AI tools</h2></div><div class="tools4 ai">${aiTools().map(t=>`<button class="tool" data-v2="${t[0]}"><span class="sico">${ico(t[2])}</span><span>${t[1]}${t[0]==='mistakes'&&n?`<em class="cnt">${n}</em>`:''}<small>${t[3]}</small></span></button>`).join('')}</div>`};
+
+/* ============ HOMEWORK HELPER: kept apart from lessons ============ */
+const hwList=()=>store.get('hw',[]);
+function hwSave(L){store.set('hw',L.slice(0,120))}
+function hwGet(id){return hwList().find(x=>x.id===id)}
+function hwPut(it){const L=hwList(),i=L.findIndex(x=>x.id===it.id);if(i<0)L.unshift(it);else L[i]=it;hwSave(L)}
+let HW={mode:'explain',lang:'auto',photos:null,busy:false};
+const HWMODES=[['explain','Explain it','Every step solved, with why it works'],['guide','Guide me','Hints first, then one step at a time'],['check','Check my answer','Tell me what I got right and wrong']];
+const HWEX=['Solve 2x² − 8x + 6 = 0','A car goes from 0 to 20 m/s in 5 s. Find its acceleration.','Balance: Fe + O₂ → Fe₂O₃','Explain the causes of World War I in 5 lines','Write the passive voice of: The students wrote the report.','عرّف المواطنة واذكر حقوق المواطن وواجباته','Calculez la dérivée de f(x) = 3x² − 5x + 2','Find the area of a circle with radius 7 cm'];
+function hwAgo(t){const d=Math.floor((Date.now()-t)/864e5);return d<1?'Today':d<2?'Yesterday':d<7?d+' days ago':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function vHw(o){o=o||{};if(o.id&&hwGet(o.id)){hwOpen(o.id);return}HW.cur=null;
+  if(o.photos)HW.photos=o.photos;const L=hwList(),off=(SETTINGS.features||{}).solve===false;
+  main().innerHTML=`<div class="hwv"><h1 class="vt">Homework helper</h1><p class="mute" style="margin-top:6px">Type or snap your homework. Darresni solves it step by step and tells you <b>why</b> each step works, so you can do the next one yourself. Your homework is kept here, apart from your lessons.</p>
+   ${off?'<p class="msg bad" style="margin-top:16px">The homework helper is paused for maintenance right now.</p>':''}
+   <div class="qbox hwc"><div class="hwmodes" role="radiogroup" aria-label="How should I help?">${HWMODES.map(m=>`<button type="button" role="radio" data-hwm="${m[0]}" aria-checked="${HW.mode===m[0]}" class="${HW.mode===m[0]?'on':''}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>
+    <label class="field" style="margin-top:16px"><span>Your homework</span><textarea id="hwQ" rows="5" dir="auto" placeholder="e.g. ${esc(HWEX[Math.floor(Math.random()*HWEX.length)])}">${esc(o.q||'')}</textarea></label>
+    <label class="field" id="hwMineF"${HW.mode==='check'?'':' hidden'}><span>Your answer</span><textarea id="hwA" rows="4" dir="auto" placeholder="Type what you wrote, or snap a photo of your work"></textarea></label>
+    <div class="hwph" id="hwPh"></div>
+    <div class="lrow hwbar"><label class="btn gho sm" tabindex="0" id="hwPhB">${ico('cam')}<span>Add photos</span><input type="file" id="hwFile" accept="image/*" multiple hidden></label>
+     <label class="hwlang"><span>Explain in</span><select id="hwL"><option value="auto">Same as my homework</option><option>English</option><option value="French">Français</option><option value="Arabic">العربية</option></select></label>
+     <button class="btn pri" id="hwGo"${off?' disabled':''}>${ico('wand')}<span id="hwGoL">${HW.mode==='check'?'Check my answer':HW.mode==='guide'?'Guide me':'Solve it'}</span></button></div>
+    <p class="msg" id="hwMsg" role="status"></p></div>
+   <div class="hd" style="margin-top:28px"><h2>Your homework</h2>${L.length?`<span class="mute small">${L.length} saved</span>`:''}</div>
+   ${L.length?`<div class="hwl">${L.map(x=>`<div class="hwi"><button class="hwio" data-hwopen="${esc(x.id)}"><span class="lmk">${esc((x.subject||'H')[0].toUpperCase())}</span><span class="hwit"><b dir="auto">${esc(x.title||'Homework')}</b><small>${esc(x.subject||'')}${x.subject?' · ':''}${hwAgo(x.created)} · ${x.mode==='check'?(x.S&&x.S.verdict?(x.S.parts.filter(p=>p.ok).length+'/'+x.S.parts.length+' right'):'Checked'):x.mode==='guide'?'Guided':'Explained'}</small></span>${ico('arrow')}</button><button class="x" data-hwdel="${esc(x.id)}" aria-label="Delete ${esc(x.title||'this homework')}" title="Delete">${ico('x')}</button></div>`).join('')}</div>`
+   :`<div class="hwempty"><p class="mute">Nothing yet. Your solved homework will show up here so you can come back to it before a test.</p><div class="lrow">${HWEX.slice(0,3).map(x=>`<button class="chipb" data-hwex="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`}</div>`;
+  const sel=$('#hwL');sel.value=HW.lang;sel.addEventListener('change',()=>HW.lang=sel.value);hwDrawPh();
+  $('#hwFile').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('image/'));e.target.value='';if(!fs.length)return;HW.photos=[...(HW.photos||[]),...fs].slice(0,4);hwDrawPh()});
+  $('#hwPhB').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#hwFile').click()}});
+  $('#hwGo').addEventListener('click',hwSolve);
+  $('#hwQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();hwSolve()}});
+  if(o.auto&&(o.q||HW.photos))setTimeout(hwSolve,60)}
+function hwDrawPh(){const b=$('#hwPh');if(!b)return;const P=HW.photos||[];b.innerHTML=P.map((f,i)=>`<span class="hwthumb"><img alt="Homework photo ${i+1}" src="${URL.createObjectURL(f)}"><button class="x" data-hwrm="${i}" aria-label="Remove photo ${i+1}">${ico('x')}</button></span>`).join('')+(P.length?`<small class="mute">${P.length} photo${P.length>1?'s':''} · up to 4</small>`:'')}
+function hwLangOf(q){if(HW.lang!=='auto')return HW.lang;const d=detectLang(q);if(d)return d;if(HW.photos&&HW.photos.length)return '';return (store.get('user',null)||{}).study||'English'}
+async function hwSolve(){if(HW.busy)return;const q=($('#hwQ')||{}).value.trim(),mine=HW.mode==='check'?($('#hwA')||{}).value.trim():'',msg=$('#hwMsg'),b=$('#hwGo'),ph=HW.photos&&HW.photos.length?HW.photos:null;
+  if(!q&&!ph){msg.className='msg bad';msg.textContent='Type your homework or add a photo of it first.';$('#hwQ').focus();return}
+  if(HW.mode==='check'&&!mine&&!ph){msg.className='msg bad';msg.textContent='Add your answer so I can check it, or switch to "Explain it".';$('#hwA').focus();return}
+  if(!ai){toast('Live AI is off in this preview, so here is a sample.');hwFinish(hwSample(q),q,mine);return}
+  if(ph&&!aiImg){msg.className='msg bad';msg.textContent='Reading photos is coming soon. Type the question for now.';return}
+  if(!spend())return;HW.busy=true;b.disabled=true;msg.className='msg';msg.innerHTML=thinkingHTML(HW.mode==='check'?'Checking your answer':'Solving your homework');
+  const L=hwLangOf(q+' '+mine),LL=L||'the same language the homework is written in',chk=HW.mode==='check';
+  const prompt=`You are Darresni, a patient tutor for ${WHO()}. A student needs help with their homework. Solve it correctly and explain WHY each step works, the way a good teacher would, so the student can do the next one alone. ${langRule(LL,'every text field')} If the homework has several exercises or questions, solve each one as a separate part (at most 8 parts). Write maths in plain text (×, ÷, ², √, π, Δ, ≤, ≥). ${chk?'The student also gave THEIR OWN ANSWER below. Compare it with the correct solution part by part: say exactly what is right and where they went wrong, kindly.':''}
+Return ONLY JSON: {"title":a short name for this homework,"subject":one subject name in English,"topic":string,"language":"English" or "French" or "Arabic","parts":[{"label":"Exercise 1" or "a)" or similar,"question":the question restated clearly,"know":the rule, formula or idea this needs, in one sentence,"steps":[{"title":short step title,"work":the working, 1 to 3 short lines separated by \\n,"why":why this step is done or why it works, 1 or 2 sentences}] (2 to 8 steps),"answer":the final answer${chk?',"ok":true if the student got this part right,"note":what they did right or exactly where they went wrong, 1 or 2 sentences':''}}],"check":how to check the answer is right, 1 or 2 sentences,"mistake":one common mistake to avoid,"similar":{"q":a similar practice question,"answer":its final answer}${chk?',"verdict":one encouraging sentence on how they did overall':''}}
+If it is not homework or a school question, return {"error":"one short sentence"}.
+
+HOMEWORK:
+${q||'(see the photos)'}${chk?`\n\nSTUDENT'S ANSWER:\n${mine||'(in the photos)'}`:''}`;
+  try{let r=null,err=null;for(let a=0;a<2&&!r;a++){try{const x=await ai.json(prompt,{modelTier:'complex',...(ph?{images:ph}:{})});if(x&&x.error){err={msg:String(x.error)};break}r=hwValid(x,chk);if(!r)err={code:'bad'}}catch(e){err=e;if(['daily_cap','limit_reached','not_signed_in','ai_off','disabled'].includes(e&&e.code))break}if(!r&&a===0&&!(err&&err.msg))await wait(1200)}
+    if(!r)throw err||{code:'bad'};if(!r.language)r.language=L||'English';hwFinish(r,q,mine)}
+  catch(e){msg.className='msg bad';msg.textContent=e&&e.msg?e.msg:e&&e.code==='bad'?"The solution didn't come out right. Please try again.":aiErr(e)}
+  finally{HW.busy=false;const bb=$('#hwGo');if(bb)bb.disabled=false}}
+function hwValid(x,chk){if(!x||!Array.isArray(x.parts))return null;const S=v=>String(v??'').trim();
+  const parts=x.parts.filter(p=>p&&Array.isArray(p.steps)&&p.steps.length).slice(0,8).map((p,i)=>({label:S(p.label)||('Part '+(i+1)),question:S(p.question),know:S(p.know),steps:p.steps.filter(s=>s&&(s.title||s.work)).slice(0,10).map(s=>({title:S(s.title),work:S(s.work),why:S(s.why)})),answer:S(p.answer),...(chk?{ok:p.ok===true||p.ok==='true',note:S(p.note)}:{})}));
+  if(!parts.length)return null;const L=['English','French','Arabic'].includes(x.language)?x.language:'';
+  return {title:S(x.title)||'Homework',subject:S(x.subject),topic:S(x.topic),language:L,parts,check:S(x.check),mistake:S(x.mistake),similar:x.similar&&x.similar.q?{q:S(x.similar.q),answer:S(x.similar.answer)}:null,verdict:chk?S(x.verdict):''}}
+function hwFinish(S,q,mine){const it={id:'h'+Date.now(),created:Date.now(),title:S.title,subject:S.subject,topic:S.topic,lang:S.language||'English',mode:HW.mode,q:(q||S.parts.map(p=>p.question).join('\n')).slice(0,4000),mine:(mine||'').slice(0,3000),photos:HW.photos?HW.photos.length:0,S,rev:{},chat:[]};
+  hwPut(it);HW.photos=null;addXP(5,'hw');hwOpen(it.id)}
+function hwSample(q){return {title:'Quadratic equation',subject:'Math',topic:'Quadratic equations',language:'English',parts:[{label:'Exercise 1',question:'Solve the equation 2x² − 8x + 6 = 0.',know:'A quadratic ax² + bx + c = 0 is solved with the discriminant Δ = b² − 4ac.',
+  steps:[{title:'Make it simpler',work:'Divide every term by 2:\nx² − 4x + 3 = 0',why:'Dividing both sides by the same number keeps the equation true and makes the numbers smaller, so there are fewer chances to slip.'},{title:'Find the discriminant',work:'Δ = b² − 4ac = (−4)² − 4 × 1 × 3\nΔ = 16 − 12 = 4',why:'Δ tells you how many solutions there are before you look for them.'},{title:'Δ > 0, so there are two solutions',work:'x = (−b ± √Δ) ÷ 2a = (4 ± 2) ÷ 2',why:'When Δ is positive, its square root is a real number, and the ± gives two different values.'},{title:'Work out both solutions',work:'x₁ = (4 + 2) ÷ 2 = 3\nx₂ = (4 − 2) ÷ 2 = 1',why:'Doing + and − separately avoids mixing the two answers.'}],answer:'x = 1 or x = 3'}],
+  check:'Put each answer back into the original equation: 2(3)² − 8(3) + 6 = 0 and 2(1)² − 8(1) + 6 = 0.',mistake:'Forgetting that (−4)² is +16, not −16.',similar:{q:'Solve x² − 5x + 6 = 0.',answer:'x = 2 or x = 3'},verdict:''}}
+function hwOpen(id){const it=hwGet(id);if(!it){go('hw');return}HW.cur=id;const S=it.S,G=it.mode==='guide',ar=it.lang==='Arabic';it.rev=it.rev||{};
+  const nRight=S.parts.filter(p=>p.ok).length;
+  main().innerHTML=`<div class="hwv hwd"${ar?' dir="rtl" lang="ar"':''}><button class="lnk hwback" data-hwback>${ico('back')}All homework</button>
+   <div class="hwh">${S.subject?`<span class="chip">${esc(S.subject)}${S.topic?' · '+esc(S.topic):''}</span>`:''}<h1 class="vt" dir="auto">${esc(it.title)}</h1><p class="mute small">${hwAgo(it.created)} · ${it.mode==='check'?'Checked your answer':G?'Guided, step by step':'Explained step by step'}</p></div>
+   ${it.mode==='check'?`<div class="qbox hwver ${nRight===S.parts.length?'good':nRight?'mid':'bad'}"><b>${nRight} of ${S.parts.length} part${S.parts.length>1?'s':''} right</b>${S.verdict?`<p dir="auto">${esc(S.verdict)}</p>`:''}</div>`:''}
+   ${S.parts.map((p,pi)=>{const n=p.steps.length,k=G?Math.min(it.rev[pi]||0,n):n,all=k>=n;
+     return `<section class="qbox hwp" id="hwp${pi}"><div class="hwpl">${esc(p.label)}${it.mode==='check'?`<span class="hwok ${p.ok?'y':'n'}">${p.ok?ico('check')+'Right':ico('x')+'Not yet'}</span>`:''}</div>
+      <p class="qq" dir="auto">${esc(p.question)}</p>${it.mode==='check'&&p.note?`<div class="hwnote ${p.ok?'y':'n'}" dir="auto">${esc(p.note)}</div>`:''}
+      ${p.know?`<div class="hwknow" dir="auto"><b>What you need</b>${esc(p.know)}</div>`:''}
+      ${G&&k===0?'<p class="mute small">Try the first step yourself, then check it here.</p>':''}
+      <ol class="hwst">${p.steps.slice(0,k).map((s,si)=>`<li dir="auto"><div class="hwsn">${si+1}</div><div class="hwsb"><b>${esc(s.title)}</b>${s.work?`<div class="work">${esc(s.work)}</div>`:''}${s.why?`<div class="hwwhy"><b>Why?</b> ${esc(s.why)}</div>`:''}<button class="lnk hwq" data-hwq="${pi}|${si}">I don't get this step</button></div></li>`).join('')}</ol>
+      ${all?`<div class="final" dir="auto">Answer: ${esc(p.answer)}</div>`:`<div class="lrow" style="margin-top:12px"><button class="btn pri sm" data-hwnext="${pi}">${k?`Next step (${k+1} of ${n})`:'Show the first step'}</button><button class="btn gho sm" data-hwall="${pi}">Show the whole solution</button></div>`}</section>`}).join('')}
+   ${S.check||S.mistake?`<div class="qbox hwtips">${S.check?`<div dir="auto"><b>How to check it</b><p>${esc(S.check)}</p></div>`:''}${S.mistake?`<div dir="auto"><b>Watch out</b><p>${esc(S.mistake)}</p></div>`:''}</div>`:''}
+   ${S.similar?`<div class="qbox hwsim"><h3>Now try one yourself</h3><p class="qq" dir="auto">${esc(S.similar.q)}</p><textarea id="hwSimA" rows="2" dir="auto" placeholder="Your answer"></textarea><div class="lrow" style="margin-top:10px"><button class="btn pri sm" data-hwsim="check">Check my answer</button><button class="btn gho sm" data-hwsim="show">Show the answer</button></div><div id="hwSimR" role="status"></div></div>`:''}
+   <div class="qbox hwchat"><h3>Ask about this homework</h3><div class="hwmsgs" id="hwMsgs">${(it.chat||[]).map(c=>`<div class="bub ${c.r==='user'?'user':'assistant'}" dir="auto">${esc(c.t)}</div>`).join('')}</div>
+    <div class="csug hwsug" id="hwSug">${(it.chat||[]).length?'':["Explain it more simply","Why does this method work?","Give me another example",`Explain it in ${it.lang==='Arabic'?'English':'Arabic'}`].map(x=>`<button data-hwask="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <form class="hwin" id="hwIn"><textarea id="hwT" rows="1" dir="auto" placeholder="Ask anything about it…" aria-label="Ask about this homework"></textarea><button class="asks" aria-label="Send">${ico('send')}</button></form></div></div>`;
+  setCrumb();window.scrollTo(0,0)}
+async function hwAsk(q){const it=hwGet(HW.cur);if(!it||!q)return;const m=$('#hwMsgs');$('#hwSug').innerHTML='';
+  const u=document.createElement('div');u.className='bub user';u.dir='auto';u.textContent=q;m.appendChild(u);const a=document.createElement('div');a.className='bub assistant';a.dir='auto';m.appendChild(a);a.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(!ai){a.textContent='Live AI is off in this preview. With AI on, I answer here using your homework.';return}
+  if(!spend()){a.remove();u.remove();return}a.innerHTML=thinkingHTML();
+  const S=it.S,ctx=S.parts.map(p=>`${p.label}: ${p.question}\nNeeds: ${p.know}\n${p.steps.map((s,i)=>`Step ${i+1} – ${s.title}: ${s.work} (why: ${s.why})`).join('\n')}\nAnswer: ${p.answer}${p.note?'\nOn the student\'s answer: '+p.note:''}`).join('\n\n');
+  const c=it.chat||(it.chat=[]);c.push({r:'user',t:q});
+  const msgs=c.slice(-12).map((x,k,arr)=>({role:x.r,content:k===0?`You are Darresni, a patient tutor helping ${WHO()} understand their homework. Answer in ${it.lang} unless the student writes in another language or asks for one (Lebanese students may write Arabic in Latin letters; answer in the same style). Explain the reasons, not just the answer. Be brief and simple, plain text, no markdown.\n\nHOMEWORK AND ITS SOLUTION:\n"""${ctx.slice(0,9000)}"""\n\nStudent: ${x.t}`:x.t}));
+  try{const r=await ai(msgs,{cache:false,modelTier:'default',onText:({text})=>{streamTo(a,plain(text))}});doneTo(a,plain(r.text));c.push({r:'assistant',t:a.textContent});hwPut(it)}
+  catch(e){a.textContent=aiErr(e);c.pop()}}
+async function hwSimCheck(show){const it=hwGet(HW.cur),r=$('#hwSimR');if(!it||!it.S.similar||!r)return;const sim=it.S.similar,v=($('#hwSimA').value||'').trim();
+  if(show||!v){r.innerHTML=`<div class="final" dir="auto">Answer: ${esc(sim.answer)}</div>`;if(!show)$('#hwSimA').focus();return}
+  const norm=x=>x.toLowerCase().replace(/\s+/g,'').replace(/[.,;]$/,'');if(norm(v)===norm(sim.answer)){r.innerHTML=`<p class="msg">${ico('check')} That's right! The answer is ${esc(sim.answer)}.</p>`;addXP(5,'hw');return}
+  if(!ai){r.innerHTML=`<div class="final" dir="auto">Answer: ${esc(sim.answer)}</div>`;return}
+  if(!spend())return;r.innerHTML=thinkingHTML('Checking');
+  try{const x=await ai.json(`A student answered a practice question. Is their answer correct (same value or meaning, any form)? Reply in ${it.lang}. Return ONLY JSON: {"ok":boolean,"note":one or two sentences: if wrong, where they likely went wrong, without just repeating the answer}.\n\nQUESTION: ${sim.q}\nCORRECT ANSWER: ${sim.answer}\nSTUDENT: ${v}`,{modelTier:'default'});
+    const ok=!!(x&&(x.ok===true||x.ok==='true'));if(ok)addXP(5,'hw');r.innerHTML=`<p class="msg${ok?'':' bad'}" dir="auto">${ok?ico('check')+' Right! ':'Not quite. '}${esc(String(x&&x.note||''))}</p>${ok?'':`<button class="lnk" data-hwsim="show">Show the answer</button>`}`}
+  catch(e){r.innerHTML=`<p class="msg bad">${esc(aiErr(e))}</p>`}}
+main().addEventListener('click',e=>{if(view!=='hw')return;const T=e.target;
+  const m=T.closest('[data-hwm]');if(m){HW.mode=m.dataset.hwm;$$('[data-hwm]').forEach(b=>{const on=b===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});$('#hwMineF').hidden=HW.mode!=='check';$('#hwGoL').textContent=HW.mode==='check'?'Check my answer':HW.mode==='guide'?'Guide me':'Solve it';return}
+  const ex=T.closest('[data-hwex]');if(ex){const t=$('#hwQ');t.value=ex.dataset.hwex;t.focus();return}
+  const rm=T.closest('[data-hwrm]');if(rm){HW.photos.splice(+rm.dataset.hwrm,1);if(!HW.photos.length)HW.photos=null;hwDrawPh();return}
+  const op=T.closest('[data-hwopen]');if(op){loadBar();hwOpen(op.dataset.hwopen);skelOver(main(),'path');return}
+  const dl=T.closest('[data-hwdel]');if(dl){const it=hwGet(dl.dataset.hwdel);if(it&&confirm(`Delete "${it.title}"?`)){hwSave(hwList().filter(x=>x.id!==it.id));vHw()}return}
+  if(T.closest('[data-hwback]')){loadBar();HW.cur=null;vHw();setCrumb();skelOver(main(),'grid');return}
+  const nx=T.closest('[data-hwnext]'),al=T.closest('[data-hwall]');if(nx||al){const it=hwGet(HW.cur),pi=+(nx||al).dataset[nx?'hwnext':'hwall'];it.rev[pi]=al?99:(it.rev[pi]||0)+1;hwPut(it);const y=window.scrollY;hwOpen(it.id);window.scrollTo(0,y);const li=$$(`#hwp${pi} .hwst li`).pop();if(li){li.classList.add('view-in');li.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+  const q=T.closest('[data-hwq]');if(q){const it=hwGet(HW.cur),[pi,si]=q.dataset.hwq.split('|').map(Number),s=it.S.parts[pi].steps[si];$('.hwchat').scrollIntoView({behavior:'smooth',block:'start'});hwAsk(`I don't get step ${si+1} of ${it.S.parts[pi].label} ("${s.title}"). Can you explain it more simply?`);return}
+  const sm=T.closest('[data-hwsim]');if(sm){hwSimCheck(sm.dataset.hwsim==='show');return}
+  const ak=T.closest('[data-hwask]');if(ak){hwAsk(ak.dataset.hwask);return}});
+main().addEventListener('submit',e=>{if(e.target.id!=='hwIn')return;e.preventDefault();const t=$('#hwT'),v=t.value.trim();if(!v)return;t.value='';t.style.height='auto';hwAsk(v)});
+main().addEventListener('keydown',e=>{if(e.target.id==='hwT'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#hwIn').requestSubmit()}});
+main().addEventListener('input',e=>{if(e.target.id==='hwT'){const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px'}});
 
 /* solve a question */
 const SOLVE_SAMPLE={subject:'Math',topic:'Quadratic equations',question:'Solve the equation 2x² − 8x + 6 = 0.',
