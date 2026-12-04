@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Darresni.AI</title>
+<title>Darresni.AI · AI study help for Lebanese students (Brevet, Bac, university)</title>
+<meta name="description" content="Upload your notes, PDFs or copybook photos and Darresni explains them simply, then quizzes you, in English, French or Arabic. Made for Lebanese students: Brevet, Bac and university. Free plan, Pro free for 7 days.">
+<link rel="canonical" href="https://d0v4z.github.io/darresni/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darresni.AI">
+<meta property="og:title" content="Darresni.AI · Upload your lesson. Understand it in minutes.">
+<meta property="og:description" content="Simple explanations, quizzes and flashcards from your own lessons, in English, French or Arabic. Made for the Lebanese Brevet, Bac and university.">
+<meta property="og:url" content="https://d0v4z.github.io/darresni/">
+<meta property="og:image" content="https://d0v4z.github.io/darresni/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.png">
 <meta name="theme-color" content="#04050f">
 <script>document.documentElement.classList.add('js');(function(){var p='dark';try{p=localStorage.getItem('dr2_theme')||'dark'}catch(e){}var d=p==='system'?matchMedia('(prefers-color-scheme: dark)').matches:p!=='light';document.documentElement.dataset.theme=d?'dark':'light';try{var a=localStorage.getItem('dr2_accent');if(a&&a!=='violet')document.documentElement.dataset.accent=a}catch(e){}})()</script>
@@ -1190,6 +1200,25 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 .hwin .asks{flex:none}
 @media(max-width:640px){.hwmodes{grid-template-columns:minmax(0,1fr)}.hwmodes button{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.hwbar #hwGo{width:100%}.amode button{padding:8px 12px;font-size:14px}}
 #panel[dir=rtl] :is(p,small,span,b,h1,h2,h3,h4,li,label,button,a,em,strong){unicode-bidi:plaintext}
+.mvid{position:relative;aspect-ratio:16/9;background:#05060f;overflow:hidden;border-radius:0 0 21px 21px}:where([data-theme=light]) .mvid{background:#f2f3fb}
+.mvid video{display:block;width:100%;height:100%;object-fit:cover}
+.mvp{position:absolute;inset-inline-end:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(5,6,15,.6);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s}:where([data-theme=light]) .mvp{border:1px solid rgba(30,24,80,0.225);background:rgba(242,243,251,0.6);color:#17152e}
+.mvp:hover,.mvp:focus-visible{opacity:1}.mvp svg{width:18px;height:18px}
+@media(max-width:640px){#mock{max-width:300px;border-radius:28px}.mvid{aspect-ratio:9/16;border-radius:0 0 27px 27px}#mock .mbar{padding:9px 14px}}
+.secta{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px}.secta small{color:var(--mute);font-size:14px}
+.exmore{margin:26px auto 0;max-width:36em}
+.endoff{margin:14px 0 0;color:#e4dcff;font-size:14.5px}:where([data-theme=light]) .endoff{color:#130052}
+.vhw{place-items:stretch;align-content:center;padding:14px;gap:7px;font-size:12.5px;text-align:start}
+.vhw .q{font-weight:700;font-size:13.5px;color:var(--ink)}
+.vhw .st{display:grid;grid-template-columns:20px 1fr;column-gap:8px;padding:7px 9px;border-radius:10px;background:rgba(var(--prgb),.08);border:1px solid rgba(var(--prgb),.18);opacity:0;animation:pop 6s infinite}
+.vhw .st+.st{animation-delay:1.2s}.vhw .st b{grid-row:span 2;width:20px;height:20px;border-radius:6px;background:rgba(var(--prgb),.3);display:grid;place-items:center;font-size:11px}
+.vhw .st i{font-style:normal;color:var(--p2);font-size:11.5px}
+.stick{display:none}
+@media(max-width:900px){.stick{display:flex;position:fixed;inset-inline:10px;bottom:10px;z-index:60;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:rgba(10,12,32,.92);border:1px solid rgba(var(--prgb),.35);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);backdrop-filter:blur(12px);transform:translateY(130%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}:where([data-theme=light]) .stick{background:rgba(233,235,248,0.92);box-shadow:0 18px 40px -12px rgba(40,30,90,0.21)}
+ .stick.on{transform:none}.stick>div{flex:1;min-width:0;display:flex;flex-direction:column}.stick b{font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stick small{color:var(--mute);font-size:12.5px}
+ .stick .btn{flex:none;min-height:46px}
+ :root[data-theme=light] .stick{background:rgba(255,255,255,.95)}:root:where([data-theme=light])[data-theme=light] .stick{background:rgba(30,24,80,0.665)}}
+@media(prefers-reduced-motion:reduce){.stick{transition:none}}
 .lsb{position:relative;width:min(600px,100%)}.lsb>.x{position:absolute;top:14px;inset-inline-end:14px}.lsb h2{margin:6px 0 4px}
 .lsprev{color:var(--mute);font-size:14px;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:var(--hov);overflow-wrap:anywhere}
 .lsq{margin-top:18px}.lsq>b{display:block;font-size:16px}.lsq>small{display:block;color:var(--mute);margin-top:4px;font-size:13.5px}
@@ -1316,7 +1345,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
 
  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L15 9M13 7l4 4M17 3v3M15.5 4.5h3M20 8v2M19 9h2M8 3v2M7 4h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
- <symbol id="i-hw" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18M12 12.5l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol><symbol id="i-hw" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18M12 12.5l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 11l4 4M14 11l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 
  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -1369,7 +1398,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
   <button class="lnk langbtn">عربي</button>
   <button class="thbtn" data-theme-toggle aria-label="Switch between light and dark"><svg><use href="#i-moon"/></svg></button>
   <a class="lnk hide-xs" href="#login" data-i="login" data-out>Log in</a>
-  <a class="btn pri sm" href="#signup" data-i="start_s" data-out>Start free</a>
+  <a class="btn pri sm" href="#signup" data-i="start_s" data-track="nav_start" data-out>Start free</a>
   <a class="btn pri sm" href="#home" data-in hidden>My lessons<svg><use href="#i-arrow"/></svg></a>
 </div></header>
 
@@ -1380,43 +1409,16 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
     <h1 class="rv d1" data-i="hero_t">Turn any lesson into notes, quizzes and flashcards in seconds.</h1>
     <p class="lead rv d2" data-i="hero_p">Upload a PDF, snap your copybook or record your class. Darresni writes clear notes, quizzes you, makes flashcards and even explains it as a podcast, in English, French or Arabic.</p>
     <div class="ctas rv d3">
-      <a class="btn pri lg" href="#signup"><span data-i="hero_b1">Start studying free</span><svg><use href="#i-arrow"/></svg></a>
-      <a class="btn gho lg" href="#app" data-i="hero_b2">Try the live demo</a>
+      <a class="btn pri lg" href="#signup" data-track="hero_start" id="heroCta"><span data-i="hero_b1">Start free</span><svg><use href="#i-arrow"/></svg></a>
+      <button class="btn gho lg" data-go="how" data-track="hero_how" data-i="hero_b2">See how it works</button>
     </div>
     <div class="trust rv d3"><span><svg><use href="#i-check"/></svg><span data-i="tr1">Free plan</span></span><span><svg><use href="#i-check"/></svg><span data-i="tr2">No card needed</span></span><span><svg><use href="#i-check"/></svg>English · Français · عربي</span></div>
   </div>
   <div class="wrap stage rv">
     <div class="mock" id="mock">
-      <div class="mbar"><i></i><i></i><i></i><span>darresni.ai/app</span></div>
-      <div class="mbody">
-        <aside class="mside">
-          <div class="new">+ New study set</div>
-          <div class="it">Home</div><div class="it on">Library</div><div class="it">Official exams</div>
-          <small>Recent</small>
-          <div class="it on">Photosynthesis <span>SVT</span></div><div class="it">Newton's laws <span>Phys</span></div><div class="it">الشعر العباسي <span>عربي</span></div><div class="it">La Révolution <span>Hist</span></div>
-        </aside>
-        <div class="mmain">
-          <div class="mtabs" id="mtabs"><button class="on">Notes</button><button>Flashcards</button><button>Quiz</button><button>Podcast</button></div>
-          <div class="mpanes">
-            <div class="mp on">
-              <h4>Photosynthesis <span class="chip">SVT · Grade 9</span></h4>
-              <div class="sh">Where it happens</div>
-              <ul><li>Mainly in the leaves, inside the <mark>chloroplasts</mark>.</li><li><mark>Chlorophyll</mark> absorbs light energy from the sun.</li></ul>
-              <div class="sh">Inputs and outputs</div>
-              <ul><li><mark>Carbon dioxide</mark> enters through the stomata; water comes from the roots.</li><li>Light turns them into <mark>glucose</mark> and oxygen.</li></ul>
-              <div class="tipbox">Exam tip: learn the overall equation word for word. It comes up in the Brevet almost every year.</div>
-            </div>
-            <div class="mp"><div class="mcard"><div><div class="fa">Chlorophyll</div><div class="fa fb">The green pigment in chloroplasts that absorbs light energy.</div></div></div>
-              <div class="mrow"><span>Still learning</span><span>I know it</span></div><div class="mbarp"><i></i></div></div>
-            <div class="mp"><div class="small mute">Question 3 of 8</div><div style="font-size:19px;font-weight:600;margin-top:6px">Which gas do plants release during photosynthesis?</div>
-              <div class="mopt"><b>A</b>Carbon dioxide</div><div class="mopt ok"><b>B</b>Oxygen</div><div class="mopt"><b>C</b>Nitrogen</div><div class="mopt"><b>D</b>Hydrogen</div></div>
-            <div class="mp"><div style="display:flex;align-items:center;gap:14px"><div class="play" style="width:52px;height:52px"><svg><use href="#i-play"/></svg></div><div><b>Photosynthesis, explained</b><div class="small mute">Podcast · 3 min</div></div></div>
-              <div class="wave" id="mwave"></div>
-              <div class="line"><b class="t">Teacher</b>So how does a plant eat if it can't move to find food?</div>
-              <div class="line"><b class="s">Student</b>It makes its own food, using sunlight?</div></div>
-          </div>
-        </div>
-      </div>
+      <div class="mbar"><i></i><i></i><i></i><span>Darresni.AI</span></div>
+      <div class="mvid"><video id="heroV" muted loop playsinline preload="none" poster="hero-wide.jpg" aria-label="Darresni in action: upload your notes, get a simple explanation, take a quiz and get a lesson in Arabic"></video>
+        <button class="mvp" id="heroVP" aria-label="Pause the video" hidden><svg><use href="#i-pause"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -1446,13 +1448,16 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
       <h3 data-i="b3t">Quizzes</h3><p data-i="b3p">Multiple choice and written answers, with the reason for every answer.</p></div>
     <div class="bx s2 rv d1"><div class="vis"><div class="vwave" id="bwave"></div></div>
       <h3 data-i="b4t">Lesson podcast</h3><p data-i="b4p">A teacher and a student talk through your lesson. Listen on the way to school.</p></div>
-    <div class="bx s2 rv d2"><div class="vis vchat"><div class="u">Why is the sky blue?</div><div class="a">Sunlight scatters off air, and blue light scatters most…</div></div>
+    <div class="bx s2 rv d2"><div class="vis vhw"><div class="q">Solve 2x² − 8x + 6 = 0</div><div class="st"><b>1</b>Divide by 2: x² − 4x + 3 = 0<i>Why? Smaller numbers, fewer mistakes.</i></div><div class="st"><b>2</b>Δ = 16 − 12 = 4</div></div>
+      <h3 data-i="b8t">Homework helper</h3><p data-i="b8p">Snap your homework. See every step solved, and why it works, so you can do the next one alone.</p></div>
+    <div class="bx s2 rv"><div class="vis vchat"><div class="u">Why is the sky blue?</div><div class="a">Sunlight scatters off air, and blue light scatters most…</div></div>
       <h3 data-i="b5t">Ask your notes</h3><p data-i="b5p">Stuck on a part? Ask, and the answer comes from your lesson.</p></div>
-    <div class="bx s3 rv"><div class="vis vtr"><span>Photosynthesis</span><span>التركيب الضوئي</span><span>Photosynthèse</span></div>
+    <div class="bx s2 rv d1"><div class="vis vtr"><span>Photosynthesis</span><span>التركيب الضوئي</span><span>Photosynthèse</span></div>
       <h3 data-i="b6t">English, French, Arabic</h3><p data-i="b6p">Study in one language, translate to another. Built for how Lebanese schools teach.</p></div>
-    <div class="bx s3 rv d1"><div class="vis vmem"><div>The <b>mitochondria</b> makes <b>energy</b> for the <b>cell</b>.</div></div>
+    <div class="bx s2 rv d2"><div class="vis vmem"><div>The <b>mitochondria</b> makes <b>energy</b> for the <b>cell</b>.</div></div>
       <h3 data-i="b7t">Memorize mode</h3><p data-i="b7p">Hide the key words or learn by first letters, for the paragraphs you must know by heart.</p></div>
   </div>
+  <div class="center rv secta"><a class="btn pri lg" href="#signup" data-track="features_start"><span data-i="feat_cta">Make my first lesson free</span><svg><use href="#i-arrow"/></svg></a><small data-i="sticky_s">Pro free for 7 days · no card</small></div>
 </div></section>
 
 <section class="sec" id="exams"><div class="wrap">
@@ -1462,25 +1467,27 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
     <div class="excard a rv"><div class="big">Brevet</div><p data-i="ex_b1">Grade 9. Math, physics, chemistry, SVT and more.</p>
       <div class="qprev"><div class="tm"><span>Math · Question 1</span><span>04:12</span></div>Solve the equation 3(x − 2) = 2x + 5.</div></div>
     <div class="excard b rv d1"><div class="big">Bac</div><p data-i="ex_b2">Grade 12. Every track, every main subject.</p>
-      <div class="tracks"><span>SG</span><span>SE</span><span>LS</span><span>LH</span></div>
-      <div class="qprev"><div class="tm"><span>Physics · SG</span><span>Step 2 of 3</span></div>τ = R × C = 1000 × 100 × 10⁻⁶ = 0.1 s</div></div>
+      <div class="qprev"><div class="tm"><span>Math · Question 2</span><span>Step 3 of 4</span></div>z = 2e^(iπ/3), so z³ = 2³·e^(iπ) = −8</div></div>
   </div>
-  <div class="center rv" style="margin-top:30px"><a class="btn gho" href="#app" id="exCta" data-i="ex_cta">Practise official exams</a></div>
+  <p class="center mute rv exmore" data-i="ex_more">Got a past paper? Snap any question and the Homework helper solves it step by step.</p>
+  <div class="center rv secta"><a class="btn pri lg" href="#signup" id="exCta" data-track="exams_start"><span data-i="ex_cta">Start practising free</span><svg><use href="#i-arrow"/></svg></a></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec" id="how"><div class="wrap">
   <div class="center"><h2 class="rv" data-i="how_t">Three steps to exam-ready</h2></div>
   <div class="steps">
     <div class="step rv"><div class="n">1</div><h3 data-i="h1t">Add your lesson</h3><p data-i="h1p">Upload, snap a photo, record or paste.</p></div>
     <div class="step rv d1"><div class="n">2</div><h3 data-i="h2t">Get your study set</h3><p data-i="h2p">Notes, flashcards, quiz and podcast, ready in seconds.</p></div>
     <div class="step rv d2"><div class="n">3</div><h3 data-i="h3t">Practise until it sticks</h3><p data-i="h3p">Quiz yourself, fix your mistakes, ask about anything.</p></div>
   </div>
+  <div class="center rv secta"><a class="btn pri lg" href="#signup" data-track="how_start"><span data-i="how_cta">Try it with today's lesson</span><svg><use href="#i-arrow"/></svg></a></div>
 </div></section>
 
 <section class="sec" id="reviews" hidden><div class="wrap">
   <div class="center"><h2 data-i="rv_t">What students say</h2><p class="lead" id="rvAvg"></p></div>
 </div>
   <div class="rvm" id="rvGrid"></div>
+  <div class="center secta"><a class="btn pri lg" href="#signup" data-track="reviews_start"><span data-i="rv_cta">Join them free</span><svg><use href="#i-arrow"/></svg></a></div>
 </section>
 
 <section class="sec" id="pricing"><div class="wrap center">
@@ -1490,12 +1497,12 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
   <div class="plans">
     <div class="plan rv"><h3 data-i="free">Free</h3><p class="mute" data-i="free_p">To try it out</p><div class="pr">$0</div>
       <ul><li><svg><use href="#i-check"/></svg><span data-i="f1">5 AI uses a day</span></li><li><svg><use href="#i-check"/></svg><span data-i="f2">Notes, flashcards and quizzes</span></li><li><svg><use href="#i-check"/></svg><span data-i="f3">Official exam practice</span></li><li><svg><use href="#i-check"/></svg><span data-i="f4">PDFs up to 10 pages</span></li></ul>
-      <a class="btn gho w100" href="#signup" data-i="pr_cf">Start free</a></div>
+      <a class="btn gho w100" href="#signup" data-track="pricing_free" data-i="pr_cf">Start free</a></div>
     <div class="plan pro rv d1"><span class="badge" data-i="pop">Most popular</span><h3 style="margin-top:10px">Pro</h3><p class="mute" data-i="pro_p">For exam season</p><div class="pr"><span id="proPrice">$14.99</span><small id="proPer" data-i="per_m"> / month</small></div><p class="trialn" data-i="pr_trial">Try it free for 7 days. No card needed.</p>
       <ul><li><svg><use href="#i-check"/></svg><span data-i="p1">Unlimited study sets</span></li><li><svg><use href="#i-check"/></svg><span data-i="p2">Lesson podcasts</span></li><li><svg><use href="#i-check"/></svg><span data-i="p3">Unlimited questions to your notes</span></li><li><svg><use href="#i-check"/></svg><span data-i="p4">PDFs up to 100 pages</span></li><li><svg><use href="#i-check"/></svg><span data-i="p5">Pay with Whish or cash</span></li><li><svg><use href="#i-check"/></svg><span data-i="p6">Pay with Whish or cash</span></li></ul>
-      <a class="btn pri w100" href="#signup" data-i="pr_cp">Go Pro</a></div>
+      <a class="btn pri w100" href="#signup" data-track="pricing_trial" data-i="pr_cp">Start 7-day free trial</a></div>
   </div>
-  <p class="small mute" style="margin-top:18px" data-i="pr_note">Demo prices. Final prices may change.</p>
+  <p class="small mute" style="margin-top:18px" data-i="pr_note">Pay with Whish or cash. No card, and nothing renews by itself.</p>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap">
@@ -1507,9 +1514,11 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
   <div class="endc rv"><div class="dots"></div>
     <div style="position:relative"><h2 data-i="end_t">Your next exam is closer than you think.</h2>
     <p class="lead" style="color:#e4dcff" data-i="end_p">Start with today's lesson. It takes a minute.</p>
-    <div class="ctas"><a class="btn lg" href="#signup"><span data-i="hero_b1">Start studying free</span><svg><use href="#i-arrow"/></svg></a></div></div>
+    <div class="ctas"><a class="btn lg" href="#signup" data-track="end_start" id="endCta"><span data-i="hero_b1">Start free</span><svg><use href="#i-arrow"/></svg></a></div>
+    <p class="endoff" data-i="sticky_s">Pro free for 7 days · no card</p></div>
   </div>
 </div></section>
+<div class="stick" id="stick" data-out aria-hidden="true"><div><b data-i="tr1">Free plan forever</b><small data-i="sticky_s">Pro free for 7 days · no card</small></div><a class="btn pri" href="#signup" data-track="sticky_start" tabindex="-1"><span data-i="hero_b1">Start free</span><svg><use href="#i-arrow"/></svg></a></div>
 <footer><div class="wrap"><a class="brand" href="#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a><span class="flinks"><a href="blog.html" data-i="nav_blog">Blog</a><a href="legal.html#privacy" data-i="l_priv">Privacy</a><a href="legal.html#terms" data-i="l_terms">Terms</a><span data-i="foot">Made in Lebanon. Built by Yalla Website.</span></span></div></footer>
 </div>
 
@@ -1666,10 +1675,10 @@ document.documentElement.classList.add('js');
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 /* ============ LANGUAGE ============ */
-const T={en:{nav_feat:"Features",nav_exams:"Official exams",nav_price:"Pricing",nav_faq:"FAQ",nav_blog:"Blog",login:"Log in",start_s:"Start free",new:"New",
-hero_pill:"Built for Lebanese students · Brevet, Bac and university",hero_t:"Turn any lesson into notes, quizzes and flashcards in seconds.",
-hero_p:"Upload a PDF, snap your copybook or record your class. Darresni writes clear notes, quizzes you, makes flashcards and even explains it as a podcast, in English, French or Arabic.",
-hero_b1:"Start studying free",hero_b2:"Try the live demo",tr1:"Free plan",tr2:"No card needed",
+const T={en:{rv_cta:"Join them free",how_cta:"Try it with today's lesson",ex_more:"Got a past paper? Snap any question and the Homework helper solves it step by step.",sticky_s:"Pro free for 7 days · no card",feat_cta:"Make my first lesson free",b8p:"Snap your homework. See every step solved, and why it works, so you can do the next one alone.",b8t:"Homework helper",nav_feat:"Features",nav_exams:"Official exams",nav_price:"Pricing",nav_faq:"FAQ",nav_blog:"Blog",login:"Log in",start_s:"Start free",new:"New",
+hero_pill:"Built for Lebanese students · Brevet, Bac and university",hero_t:"Upload your lesson. Understand it in minutes.",
+hero_p:"Darresni turns your notes, PDFs and copybook photos into simple explanations, quizzes and flashcards, in English, French or Arabic. Made for the Lebanese Brevet, Bac and university.",
+hero_b1:"Start free",hero_b2:"See how it works",tr1:"Free plan forever",tr2:"Pro free for 7 days, no card",
 up_t:"Bring anything from class",up1:"PDFs and handouts",up2:"Photos of your copybook",up3:"Teacher's slides",up4:"Recording of the class",up5:"Pasted text",
 feat_t:"One lesson in. A full study kit out.",feat_p:"Everything is made from your own lesson, so it matches what your teacher gives you and what comes in the exam.",
 b1t:"Clear notes, not a wall of text",b1p:"Headings, key terms highlighted, formulas, tables and exam tips, written in simple words.",b2t:"Flashcards",b2p:"Flip, mark what you know, repeat what you don't.",
@@ -1677,23 +1686,23 @@ b3t:"Quizzes",b3p:"Multiple choice and written answers, with the reason for ever
 b5t:"Ask your notes",b5p:"Stuck on a part? Ask, and the answer comes from your lesson.",b6t:"English, French, Arabic",b6p:"Study in one language, translate to another. Built for how Lebanese schools teach.",
 b7t:"Memorize mode",b7p:"Hide the key words or learn by first letters, for the paragraphs you must know by heart.",
 ex_t:"Made for the Lebanese official exams",ex_p:"Practise questions by subject, with a hint, the full step-by-step solution and an AI that explains it again in simpler words.",
-ex_b1:"Grade 9. Math, physics, chemistry, SVT and more.",ex_b2:"Grade 12. Every track, every main subject.",ex_cta:"Practise official exams",
+ex_b1:"Grade 9. Math, physics and chemistry.",ex_b2:"Grade 12 (Bac II). Math, physics and chemistry.",ex_cta:"Start practising free",
 how_t:"Three steps to exam-ready",rv_t:"What students say",rv_avg:"{a} out of 5 from {n} student reviews",rv_avg1:"{a} out of 5 from 1 student review",rv_anon:"A Darresni student",h1t:"Add your lesson",h1p:"Upload, snap a photo, record or paste.",h2t:"Get your study set",h2p:"Notes, flashcards, quiz and podcast, ready in seconds.",h3t:"Practise until it sticks",h3p:"Quiz yourself, fix your mistakes, ask about anything.",
 pr_t:"Simple prices for students",pr_p:"Start free. Go Pro when exams get close.",pr_m:"Monthly",pr_y:"Yearly",pr_save:"Save 33%",free:"Free",free_p:"To try it out",
 f1:"5 AI uses a day",f2:"Notes, flashcards, quizzes, match and true or false",f3:"Solve questions, even from a photo",f4:"Brevet or Bac practice, planner, focus timer and grade or GPA calculator",pop:"Most popular",pro_p:"For exam season",per_m:" / month",per_y:" / year",
-p1:"Everything in Free, with 200 AI uses a day",p2:"Lesson podcasts with real voices",p3:"Practice tests, mock exams and answer grading",p4:"Mind maps, memorize mode, translation and insights",p5:"Up to 15 files per set and 100-page PDFs",p6:"Pay with Whish or cash",pr_trial:"Try it free for 7 days. No card needed.",pr_cf:"Start free",pr_cp:"Start 7-day free trial",pr_note:"Demo prices. Final prices may change.",
-faq_t:"Questions students ask",end_t:"Your next exam is closer than you think.",end_p:"Start with today's lesson. It takes a minute.",foot:"Made in Lebanon. Built by Yalla Website.",l_priv:"Privacy",l_terms:"Terms",l_pp:"Privacy Policy",agree1:"By creating an account you agree to the",agree2:"and",
+p1:"Everything in Free, with 200 AI uses a day",p2:"Lesson podcasts with real voices",p3:"Practice tests, mock exams and answer grading",p4:"Mind maps, memorize mode, translation and insights",p5:"Up to 15 files per set and 100-page PDFs",p6:"Pay with Whish or cash",pr_trial:"Try it free for 7 days. No card needed.",pr_cf:"Start free",pr_cp:"Start 7-day free trial",pr_note:"Pay with Whish or cash. No card, and nothing renews by itself.",
+faq_t:"Questions students ask",end_t:"Your next exam is closer than you think.",end_p:"Start with today's lesson. It takes a minute, and it's free.",foot:"Made in Lebanon. Built by Yalla Website.",l_priv:"Privacy",l_terms:"Terms",l_pp:"Privacy Policy",agree1:"By creating an account you agree to the",agree2:"and",
 as_t:"Study smarter. Learn better.",su_t:"Create your account",su_p:"Start studying in under a minute.",google:"Continue with Google",or:"or",f_name:"Full name",f_user:"Username",f_user_h:"Letters, numbers, dots and underscores. Only you can have it.",f_email:"Email or phone",f_pass:"Password",f_grade:"Grade",f_lang:"Sciences taught in",
 g9:"Grade 9 · Brevet",g12:"Grade 12 · Bac",go:"Another grade",l_en:"English",l_fr:"French",su_b:"Create account",have:"Already have an account?",noacc:"New to Darresni?",
 li_t:"Welcome back",li_p:"Log in to keep studying.",li_b:"Log in",demo:"Demo: nothing is sent anywhere. Your details stay in this browser.",
 e_fill:"Please fill in every field.",e_pass:"Your password needs at least 6 characters.",
 s_new:"New study set",s_home:"Home",s_lib:"My library",s_ex:"Official exams",s_up:"Upgrade to Pro",s_rec:"Recent",left:"of 5 AI uses left today",logout:"Log out",b_new:"New",b_lib:"Library",b_ex:"Exams",
 ai_on:"Live AI on",ai_off:"Demo mode",guest:"Guest",
-faq:[["Is Darresni free?","Yes. The free plan gives you 5 AI uses a day and every study tool. Pro removes the limits."],["Does it follow the Lebanese curriculum?","Yes. The official exams section is built around the Brevet and the Bac, and your study sets come from your own lessons, so they match what your teacher gives you."],["Which languages does it support?","English, French and Arabic. Make your notes in one language and translate them to another in one tap."],["How do I pay for Pro?","With Whish or cash. No bank card needed."],["Can it read my handwriting?","Clear photos of your copybook work best. If the writing is messy, check the text once before making your study set."]]},
-fr:{nav_feat:"Fonctionnalités",nav_exams:"Examens officiels",nav_price:"Tarifs",nav_faq:"FAQ",nav_blog:"Blog",login:"Connexion",start_s:"Commencer",new:"Nouveau",
-hero_pill:"Conçu pour les élèves et étudiants au Liban · Brevet, Bac et université",hero_t:"Transforme n'importe quel cours en fiches, quiz et flashcards en quelques secondes.",
-hero_p:"Importe un PDF, prends ton cahier en photo ou enregistre ton cours. Darresni rédige des fiches claires, te fait des quiz, crée des flashcards et t'explique même la leçon en podcast, en anglais, en français ou en arabe.",
-hero_b1:"Commencer gratuitement",hero_b2:"Essayer la démo",tr1:"Formule gratuite",tr2:"Sans carte bancaire",
+faq:[["Is Darresni free?", "Yes. The free plan gives you 5 AI uses a day and every study tool. Pro removes the limits."], ["Does the 7-day trial charge me?", "No. There's no card, so nothing is charged. After 7 days you go back to the free plan unless you choose to pay for Pro."], ["Does it follow the Lebanese curriculum?", "Yes. The official exams section is built around the Brevet and the Bac, and your study sets come from your own lessons, so they match what your teacher gives you."], ["Which languages does it support?", "English, French and Arabic. Make your notes in one language and translate them to another in one tap."], ["How do I pay for Pro?", "With Whish or cash. No bank card needed."], ["Can it read my handwriting?", "Clear photos of your copybook work best. If the writing is messy, check the text once before making your study set."], ["Can it help with my homework?", "Yes. Type it or snap a photo and the Homework helper solves it step by step, explaining why each step works. It can also guide you one step at a time or check your own answer."], ["Are my files private?", "Yes. Your lessons and files are linked to your account only. You can delete your account and everything in it from Settings at any time."]]},
+fr:{rv_cta:"Rejoins-les gratuitement",how_cta:"Essaie avec le cours d'aujourd'hui",ex_more:"Tu as une ancienne épreuve ? Prends n'importe quelle question en photo et l'aide aux devoirs la résout étape par étape.",sticky_s:"Pro offert 7 jours · sans carte",feat_cta:"Créer mon premier cours gratuitement",b8p:"Prends ton devoir en photo. Vois chaque étape résolue, et pourquoi elle marche, pour faire le suivant tout seul.",b8t:"Aide aux devoirs",nav_feat:"Fonctionnalités",nav_exams:"Examens officiels",nav_price:"Tarifs",nav_faq:"FAQ",nav_blog:"Blog",login:"Connexion",start_s:"Commencer",new:"Nouveau",
+hero_pill:"Conçu pour les élèves et étudiants au Liban · Brevet, Bac et université",hero_t:"Ajoute ton cours. Comprends-le en quelques minutes.",
+hero_p:"Darresni transforme tes notes, tes PDF et les photos de ton cahier en explications simples, quiz et flashcards, en anglais, en français ou en arabe. Pensé pour le Brevet, le Bac libanais et l'université.",
+hero_b1:"Commencer gratuitement",hero_b2:"Voir comment ça marche",tr1:"Formule gratuite, pour toujours",tr2:"Pro offert 7 jours, sans carte",
 up_t:"Apporte tout ce que tu as en classe",up1:"PDF et polycopiés",up2:"Photos de ton cahier",up3:"Diapos du prof",up4:"Enregistrement du cours",up5:"Texte copié",
 feat_t:"Un cours en entrée. Un kit de révision complet en sortie.",feat_p:"Tout est créé à partir de ton propre cours, donc ça correspond à ce que ton prof donne et à ce qui tombe à l'examen.",
 b1t:"Des fiches claires, pas un mur de texte",b1p:"Titres, mots-clés surlignés, formules, tableaux et conseils pour l'examen, avec des mots simples.",b2t:"Flashcards",b2p:"Retourne, marque ce que tu sais, répète ce que tu ne sais pas.",
@@ -1701,23 +1710,23 @@ b3t:"Quiz",b3p:"QCM et réponses écrites, avec l'explication de chaque réponse
 b5t:"Pose des questions à tes notes",b5p:"Bloqué sur un passage ? Demande, et la réponse vient de ton cours.",b6t:"Anglais, français, arabe",b6p:"Révise dans une langue, traduis dans une autre. Pensé pour l'enseignement au Liban.",
 b7t:"Mode mémorisation",b7p:"Cache les mots-clés ou apprends avec les premières lettres, pour les paragraphes à savoir par cœur.",
 ex_t:"Conçu pour les examens officiels libanais",ex_p:"Entraîne-toi par matière, avec un indice, la correction complète étape par étape et une IA qui réexplique plus simplement.",
-ex_b1:"Classe de 3e (EB9). Maths, physique, chimie, SVT et plus.",ex_b2:"Terminale. Toutes les séries, toutes les matières principales.",ex_cta:"S'entraîner aux examens officiels",
+ex_b1:"3e. Maths, physique et chimie.",ex_b2:"Terminale (Bac II). Maths, physique et chimie.",ex_cta:"S'entraîner gratuitement",
 how_t:"Trois étapes pour être prêt",rv_t:"Ce que disent les élèves",rv_avg:"{a} sur 5 d'après {n} avis d'élèves",rv_avg1:"{a} sur 5 d'après 1 avis d'élève",rv_anon:"Un élève de Darresni",h1t:"Ajoute ton cours",h1p:"Importe, prends une photo, enregistre ou colle.",h2t:"Reçois ton kit de révision",h2p:"Fiches, flashcards, quiz et podcast, prêts en quelques secondes.",h3t:"Entraîne-toi jusqu'à retenir",h3p:"Teste-toi, corrige tes erreurs, pose tes questions.",
 pr_t:"Des prix simples pour les élèves",pr_p:"Commence gratuitement. Passe à Pro quand les examens approchent.",pr_m:"Mensuel",pr_y:"Annuel",pr_save:"−33 %",free:"Gratuit",free_p:"Pour essayer",
 f1:"5 utilisations de l'IA par jour",f2:"Fiches, flashcards, quiz, association et vrai ou faux",f3:"Résolution d'exercices, même en photo",f4:"Entraînement Brevet ou Bac, planning, minuteur et calcul de moyenne ou de GPA",pop:"Le plus choisi",pro_p:"Pour la période des examens",per_m:" / mois",per_y:" / an",
-p1:"Tout le gratuit, avec 200 utilisations de l'IA par jour",p2:"Podcasts des cours avec de vraies voix",p3:"Examens blancs, contrôles et correction de tes réponses",p4:"Cartes mentales, mémorisation, traduction et analyses",p5:"Jusqu'à 15 fichiers par kit et PDF de 100 pages",p6:"Paiement par Whish ou en espèces",pr_trial:"Essai gratuit de 7 jours, sans carte.",pr_cf:"Commencer gratuitement",pr_cp:"Essayer 7 jours gratuits",pr_note:"Prix de démonstration, susceptibles de changer.",
-faq_t:"Les questions des élèves",end_t:"Ton prochain examen est plus proche que tu ne le penses.",end_p:"Commence par le cours d'aujourd'hui. Ça prend une minute.",foot:"Fait au Liban. Réalisé par Yalla Website.",l_priv:"Confidentialité",l_terms:"Conditions d'utilisation",l_pp:"politique de confidentialité",agree1:"En créant un compte, tu acceptes les",agree2:"et la",
+p1:"Tout le gratuit, avec 200 utilisations de l'IA par jour",p2:"Podcasts des cours avec de vraies voix",p3:"Examens blancs, contrôles et correction de tes réponses",p4:"Cartes mentales, mémorisation, traduction et analyses",p5:"Jusqu'à 15 fichiers par kit et PDF de 100 pages",p6:"Paiement par Whish ou en espèces",pr_trial:"Essai gratuit de 7 jours, sans carte.",pr_cf:"Commencer gratuitement",pr_cp:"Essayer 7 jours gratuits",pr_note:"Paiement par Whish ou en espèces. Sans carte, et rien ne se renouvelle tout seul.",
+faq_t:"Les questions des élèves",end_t:"Ton prochain examen est plus proche que tu ne le penses.",end_p:"Commence par le cours d'aujourd'hui. Ça prend une minute, et c'est gratuit.",foot:"Fait au Liban. Réalisé par Yalla Website.",l_priv:"Confidentialité",l_terms:"Conditions d'utilisation",l_pp:"politique de confidentialité",agree1:"En créant un compte, tu acceptes les",agree2:"et la",
 as_t:"Révise mieux. Apprends mieux.",su_t:"Crée ton compte",su_p:"Commence à réviser en moins d'une minute.",google:"Continuer avec Google",or:"ou",f_name:"Nom complet",f_user:"Nom d'utilisateur",f_user_h:"Lettres, chiffres, points et tirets bas. Il sera unique à toi.",f_email:"E-mail ou téléphone",f_pass:"Mot de passe",f_grade:"Classe",f_lang:"Sciences enseignées en",
 g9:"3e · Brevet",g12:"Terminale · Bac",go:"Autre classe",l_en:"Anglais",l_fr:"Français",su_b:"Créer mon compte",have:"Tu as déjà un compte ?",noacc:"Nouveau sur Darresni ?",
 li_t:"Bon retour",li_p:"Connecte-toi pour continuer à réviser.",li_b:"Se connecter",demo:"Démo : rien n'est envoyé. Tes informations restent dans ce navigateur.",
 e_fill:"Remplis tous les champs, s'il te plaît.",e_pass:"Le mot de passe doit contenir au moins 6 caractères.",
 s_new:"Nouveau kit de révision",s_home:"Accueil",s_lib:"Ma bibliothèque",s_ex:"Examens officiels",s_up:"Passer à Pro",s_rec:"Récents",left:"sur 5 utilisations restantes aujourd'hui",logout:"Déconnexion",b_new:"Nouveau",b_lib:"Biblio",b_ex:"Examens",
 ai_on:"IA en direct",ai_off:"Mode démo",guest:"Invité",
-faq:[["Darresni est-il gratuit ?","Oui. La formule gratuite te donne 5 utilisations de l'IA par jour et tous les outils de révision. Pro enlève les limites."],["Est-ce que ça suit le programme libanais ?","Oui. La partie examens officiels est construite autour du Brevet et du Bac, et tes kits de révision viennent de tes propres cours, donc ils correspondent à ce que ton prof donne."],["Quelles langues sont disponibles ?","L'anglais, le français et l'arabe. Fais tes fiches dans une langue et traduis-les dans une autre en un clic."],["Comment payer Pro ?","Par Whish ou en espèces. Pas besoin de carte bancaire."],["Est-ce qu'il lit mon écriture ?","Les photos nettes de ton cahier marchent le mieux. Si l'écriture est difficile à lire, vérifie le texte une fois avant de créer ton kit de révision."]]},
-ar:{nav_feat:"المزايا",nav_exams:"الامتحانات الرسمية",nav_price:"الأسعار",nav_faq:"أسئلة",nav_blog:"المدوّنة",login:"تسجيل الدخول",start_s:"ابدأ مجاناً",new:"جديد",
-hero_pill:"مصمّم للطلاب في لبنان · بريفيه، بكالوريا وجامعة",hero_t:"حوّل أي درس إلى ملخّصات واختبارات وبطاقات حفظ خلال ثوانٍ.",
-hero_p:"ارفع ملف PDF، صوّر دفترك أو سجّل الحصة. يكتب لك درّسني ملخّصات واضحة، يختبرك، يصنع بطاقات حفظ ويشرح الدرس كبودكاست، بالإنكليزية أو الفرنسية أو العربية.",
-hero_b1:"ابدأ الدراسة مجاناً",hero_b2:"جرّب النسخة المباشرة",tr1:"خطة مجانية",tr2:"بدون بطاقة",
+faq:[["Darresni est-il gratuit ?", "Oui. La formule gratuite te donne 5 utilisations de l'IA par jour et tous les outils de révision. Pro enlève les limites."], ["L'essai de 7 jours est-il payant ?", "Non. Il n'y a pas de carte, donc rien n'est prélevé. Après 7 jours, tu reviens à la formule gratuite, sauf si tu choisis de payer Pro."], ["Est-ce que ça suit le programme libanais ?", "Oui. La partie examens officiels est construite autour du Brevet et du Bac, et tes kits de révision viennent de tes propres cours, donc ils correspondent à ce que ton prof donne."], ["Quelles langues sont disponibles ?", "L'anglais, le français et l'arabe. Fais tes fiches dans une langue et traduis-les dans une autre en un clic."], ["Comment payer Pro ?", "Par Whish ou en espèces. Pas besoin de carte bancaire."], ["Est-ce qu'il lit mon écriture ?", "Les photos nettes de ton cahier marchent le mieux. Si l'écriture est difficile à lire, vérifie le texte une fois avant de créer ton kit de révision."], ["Est-ce que ça aide pour les devoirs ?", "Oui. Écris-le ou prends-le en photo : l'aide aux devoirs le résout étape par étape et explique pourquoi chaque étape marche. Elle peut aussi te guider pas à pas ou corriger ta propre réponse."], ["Mes fichiers sont-ils privés ?", "Oui. Tes cours et tes fichiers sont liés à ton compte uniquement. Tu peux supprimer ton compte et tout son contenu depuis les Paramètres à tout moment."]]},
+ar:{rv_cta:"انضمّ إلهن مجاناً",how_cta:"جرّبه على درس اليوم",ex_more:"عندك امتحان من السنين الماضية؟ صوّر أي سؤال ومساعد الواجبات بيحلّه خطوة بخطوة.",sticky_s:"Pro مجاناً 7 أيام · بدون بطاقة",feat_cta:"اعمل أول درس إلي مجاناً",b8p:"صوّر واجبك. شوف كل خطوة محلولة وليش، لتقدر تحلّ اللي بعدها لحالك.",b8t:"مساعد الواجبات",nav_feat:"المزايا",nav_exams:"الامتحانات الرسمية",nav_price:"الأسعار",nav_faq:"أسئلة",nav_blog:"المدوّنة",login:"تسجيل الدخول",start_s:"ابدأ مجاناً",new:"جديد",
+hero_pill:"مصمّم للطلاب في لبنان · بريفيه، بكالوريا وجامعة",hero_t:"ارفع درسك. وافهمه بدقائق.",
+hero_p:"Darresni بيحوّل ملاحظاتك وملفات PDF وصور دفترك لشرح بسيط واختبارات وبطاقات حفظ، بالإنكليزي أو الفرنسي أو العربي. مصمّم للبريفيه والبكالوريا اللبنانية والجامعة.",
+hero_b1:"ابدأ مجاناً",hero_b2:"شوف كيف بيشتغل",tr1:"خطة مجانية دائماً",tr2:"Pro مجاناً 7 أيام، بدون بطاقة",
 up_t:"جيب أي شي من الصف",up1:"ملفات PDF وأوراق",up2:"صور عن دفترك",up3:"شرائح الأستاذ",up4:"تسجيل الحصة",up5:"نص منسوخ",
 feat_t:"درس واحد يدخل. عدّة دراسة كاملة تطلع.",feat_p:"كل شي مصنوع من درسك أنت، فبيطابق اللي بيعطيك ياه الأستاذ واللي بيجي بالامتحان.",
 b1t:"ملخّصات واضحة، مش كتلة نص",b1p:"عناوين، مصطلحات مهمة مظلّلة، معادلات، جداول ونصائح للامتحان، بكلمات بسيطة.",b2t:"بطاقات حفظ",b2p:"قلّب، علّم اللي بتعرفه، وكرّر اللي ما بتعرفه.",
@@ -1725,19 +1734,19 @@ b3t:"اختبارات",b3p:"اختيار من متعدد وأجوبة مكتوب
 b5t:"اسأل ملاحظاتك",b5p:"علقت بجزء؟ اسأل، والجواب بيجي من درسك.",b6t:"إنكليزي، فرنسي، عربي",b6p:"ادرس بلغة وترجم للغة تانية. مصمّم على طريقة تعليم المدارس اللبنانية.",
 b7t:"وضع الحفظ",b7p:"خبّي الكلمات المهمة أو احفظ من أول حرف، للفقرات اللي لازم تحفظها غيباً.",
 ex_t:"مصمّم للامتحانات الرسمية اللبنانية",ex_p:"تمرّن على أسئلة حسب المادة، مع تلميح، حلّ كامل خطوة بخطوة، وذكاء اصطناعي بيعيد الشرح بكلمات أبسط.",
-ex_b1:"الصف التاسع. رياضيات، فيزياء، كيمياء، علوم وأكتر.",ex_b2:"الصف الثاني عشر. كل الفروع وكل المواد الأساسية.",ex_cta:"تمرّن على الامتحانات الرسمية",
+ex_b1:"الصف التاسع. رياضيات وفيزياء وكيمياء.",ex_b2:"الصف الثاني عشر (القسم الثاني). رياضيات وفيزياء وكيمياء.",ex_cta:"ابدأ التمرين مجاناً",
 how_t:"ثلاث خطوات لتكون جاهز للامتحان",rv_t:"شو بيقولوا الطلاب",rv_avg:"{a} من ٥ حسب {n} تقييم من الطلاب",rv_avg1:"{a} من ٥ حسب تقييم واحد",rv_anon:"طالب من درّسني",h1t:"أضف درسك",h1p:"ارفع، صوّر، سجّل أو الصق.",h2t:"احصل على مجموعة الدراسة",h2p:"ملخّص، بطاقات، اختبار وبودكاست خلال ثوانٍ.",h3t:"تمرّن لحتى تحفظ",h3p:"اختبر حالك، صحّح أخطاءك، واسأل عن أي شي.",
 pr_t:"أسعار بسيطة للطلاب",pr_p:"ابدأ مجاناً. واشترك ببرو لما تقرّب الامتحانات.",pr_m:"شهري",pr_y:"سنوي",pr_save:"وفّر 33%",free:"مجاني",free_p:"لتجرّبه",
 f1:"5 استخدامات ذكاء اصطناعي يومياً",f2:"ملخّصات وبطاقات واختبارات ولعبة توصيل وصح أو غلط",f3:"حلّ التمارين، حتى من صورة",f4:"تمارين البريفيه أو البكالوريا، مخطّط دراسة، مؤقّت تركيز، وحاسبة معدّل أو GPA",pop:"الأكثر طلباً",pro_p:"لموسم الامتحانات",per_m:" / شهرياً",per_y:" / سنوياً",
-p1:"كل شي بالمجاني، مع 200 استخدام يومياً",p2:"بودكاست للدروس بأصوات حقيقية",p3:"امتحانات تجريبية وتصحيح أجوبتك",p4:"خرائط ذهنية، حفظ، ترجمة وتحليلات",p5:"حتى 15 ملف بكل مجموعة وملفات PDF من 100 صفحة",p6:"ادفع عبر Whish أو نقداً",pr_trial:"جرّبه مجاناً 7 أيام، بلا بطاقة.",pr_cf:"ابدأ مجاناً",pr_cp:"جرّب 7 أيام مجاناً",pr_note:"أسعار تجريبية، وقد تتغيّر.",
-faq_t:"أسئلة بيسألها الطلاب",end_t:"امتحانك الجاي أقرب مما بتفكّر.",end_p:"ابدأ بدرس اليوم. بياخد دقيقة.",foot:"صُنع في لبنان. من تصميم Yalla Website.",l_priv:"الخصوصية",l_terms:"الشروط",l_pp:"سياسة الخصوصية",agree1:"لما تعمل حساب، إنت موافق على",agree2:"و",
+p1:"كل شي بالمجاني، مع 200 استخدام يومياً",p2:"بودكاست للدروس بأصوات حقيقية",p3:"امتحانات تجريبية وتصحيح أجوبتك",p4:"خرائط ذهنية، حفظ، ترجمة وتحليلات",p5:"حتى 15 ملف بكل مجموعة وملفات PDF من 100 صفحة",p6:"ادفع عبر Whish أو نقداً",pr_trial:"جرّبه مجاناً 7 أيام، بلا بطاقة.",pr_cf:"ابدأ مجاناً",pr_cp:"جرّب Pro مجاناً 7 أيام",pr_note:"الدفع عبر Whish أو كاش. بدون بطاقة، وما في تجديد تلقائي.",
+faq_t:"أسئلة بيسألها الطلاب",end_t:"امتحانك الجاي أقرب مما بتفكّر.",end_p:"ابدأ بدرس اليوم. بياخد دقيقة، ومجاناً.",foot:"صُنع في لبنان. من تصميم Yalla Website.",l_priv:"الخصوصية",l_terms:"الشروط",l_pp:"سياسة الخصوصية",agree1:"لما تعمل حساب، إنت موافق على",agree2:"و",
 as_t:"ادرس بذكاء. تعلّم أفضل.",su_t:"أنشئ حسابك",su_p:"ابدأ الدراسة بأقل من دقيقة.",google:"المتابعة عبر Google",or:"أو",f_name:"الاسم الكامل",f_user:"اسم المستخدم",f_user_h:"أحرف إنكليزية، أرقام، نقاط وشرطات سفلية. بيكون إلك وحدك.",f_email:"البريد الإلكتروني أو الهاتف",f_pass:"كلمة المرور",f_grade:"الصف",f_lang:"لغة تدريس العلوم",
 g9:"الصف التاسع · بريفيه",g12:"الصف الثاني عشر · بكالوريا",go:"صف آخر",l_en:"الإنكليزية",l_fr:"الفرنسية",su_b:"إنشاء الحساب",have:"عندك حساب؟",noacc:"جديد على درّسني؟",
 li_t:"أهلاً فيك من جديد",li_p:"سجّل دخولك لتكمّل دراستك.",li_b:"تسجيل الدخول",demo:"نسخة تجريبية: ما في شي بينبعت. معلوماتك بتضل بهذا المتصفح.",
 e_fill:"عبّي كل الحقول من فضلك.",e_pass:"كلمة المرور لازم تكون 6 أحرف أو أكتر.",
 s_new:"مجموعة دراسة جديدة",s_home:"الرئيسية",s_lib:"مكتبتي",s_ex:"الامتحانات الرسمية",s_up:"اشترك ببرو",s_rec:"الأحدث",left:"من 5 استخدامات متبقية اليوم",logout:"خروج",b_new:"جديد",b_lib:"مكتبتي",b_ex:"امتحانات",
 ai_on:"الذكاء الاصطناعي شغّال",ai_off:"وضع تجريبي",guest:"ضيف",
-faq:[["هل درّسني مجاني؟","نعم. الخطة المجانية بتعطيك 5 استخدامات يومياً وكل أدوات الدراسة. برو بيشيل الحدود."],["هل بيتبع المنهج اللبناني؟","نعم. قسم الامتحانات الرسمية مبني على البريفيه والبكالوريا، ومجموعات الدراسة مصنوعة من دروسك، فبتطابق اللي بيعطيك ياه الأستاذ."],["شو اللغات المتوفّرة؟","الإنكليزية والفرنسية والعربية. اعمل ملخّصك بلغة وترجمه للغة تانية بكبسة."],["كيف بدفع لبرو؟","عبر Whish أو نقداً. ما بدّك بطاقة مصرفية."],["بيقرأ خط إيدي؟","الصور الواضحة لدفترك بتشتغل أحسن شي. إذا الخط مش واضح، راجع النص مرّة قبل ما تعمل مجموعة الدراسة."]]}};
+faq:[["هل درّسني مجاني؟", "نعم. الخطة المجانية بتعطيك 5 استخدامات يومياً وكل أدوات الدراسة. برو بيشيل الحدود."], ["هل التجربة لمدة 7 أيام بتكلّف شي؟", "لا. ما في بطاقة، فما بينخصم شي. بعد 7 أيام بترجع للخطة المجانية، إلا إذا قرّرت تدفع لـPro."], ["هل بيتبع المنهج اللبناني؟", "نعم. قسم الامتحانات الرسمية مبني على البريفيه والبكالوريا، ومجموعات الدراسة مصنوعة من دروسك، فبتطابق اللي بيعطيك ياه الأستاذ."], ["شو اللغات المتوفّرة؟", "الإنكليزية والفرنسية والعربية. اعمل ملخّصك بلغة وترجمه للغة تانية بكبسة."], ["كيف بدفع لبرو؟", "عبر Whish أو نقداً. ما بدّك بطاقة مصرفية."], ["بيقرأ خط إيدي؟", "الصور الواضحة لدفترك بتشتغل أحسن شي. إذا الخط مش واضح، راجع النص مرّة قبل ما تعمل مجموعة الدراسة."], ["بيساعدني بالواجبات؟", "أكيد. اكتبه أو صوّره، ومساعد الواجبات بيحلّه خطوة بخطوة وبيشرح ليش كل خطوة صح. فيه كمان يرشدك خطوة خطوة أو يصحّح جوابك."], ["ملفاتي خاصة؟", "إيه. دروسك وملفاتك مربوطة بحسابك بس. فيك تمحي حسابك وكل شي فيه من الإعدادات بأي وقت."]]}};
 let lang=store.get('lang','en');
 const t=k=>T[lang][k]??T.en[k]??k;
 function applyLang(){setTimeout(()=>{try{renderUsage()}catch(e){}},0);const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
@@ -1754,23 +1763,38 @@ $$('.langbtn').forEach(b=>{const w=document.createElement('div');w.className='ls
 document.addEventListener('click',e=>{const l=e.target.closest('[data-lang]');if(l){lang=l.dataset.lang;applyLang()}$$('.lmenu').forEach(x=>x.hidden=true)});
 
 /* ============ LANDING ============ */
+const SITE_T='Darresni.AI · AI study help for Lebanese students (Brevet, Bac, university)';
+/* analytics: paste a Microsoft Clarity project ID to see heatmaps, recordings and button clicks */
+const CLARITY_ID='';
+if(CLARITY_ID&&/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',CLARITY_ID)}
+function track(n){try{if(window.clarity)clarity('event',n);if(window.gtag)gtag('event',n)}catch(e){}}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-track]');if(x)track(x.dataset.track)},true);
+/* hero: a loop of real screen recordings, loaded after the page shows */
+(function(){const v=$('#heroV'),btn=$('#heroVP');if(!v)return;const tall=matchMedia('(max-width:640px)'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let user=false;
+  const pick=()=>{v.poster=tall.matches?'hero-tall.jpg':'hero-wide.jpg';if(v.dataset.on){const f=tall.matches?'hero-tall.mp4':'hero-wide.mp4';if(!v.src.endsWith(f)){v.src=f;if(!v.paused||!RM)v.play().catch(()=>{})}}};
+  const icon=()=>{btn.innerHTML=`<svg><use href="#i-${v.paused?'play':'pause'}"/></svg>`;btn.setAttribute('aria-label',v.paused?'Play the video':'Pause the video')};
+  pick();
+  const go=()=>{v.dataset.on=1;v.src=tall.matches?'hero-tall.mp4':'hero-wide.mp4';btn.hidden=false;if(!RM)v.play().catch(()=>{});icon()};
+  if(document.readyState==='complete')setTimeout(go,250);else addEventListener('load',()=>setTimeout(go,250),{once:true});
+  tall.addEventListener('change',pick);v.addEventListener('play',icon);v.addEventListener('pause',icon);
+  btn.addEventListener('click',()=>{user=!v.paused;if(v.paused)v.play().catch(()=>{});else v.pause()});
+  new IntersectionObserver(es=>es.forEach(e=>{if(!v.dataset.on||RM)return;if(e.isIntersecting&&!user)v.play().catch(()=>{});else if(!e.isIntersecting)v.pause()}),{threshold:.15}).observe(v)})();
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})));
 const SUBJ=["Math","Physics","Chemistry","SVT · Biology","العربية","Français","English","History","Geography","Civics","Philosophy","Economics","Sociology","Computer science"];
 $('#marq').innerHTML=[...SUBJ,...SUBJ].map(s=>`<span>${esc(s)}</span>`).join('');
 const bars=n=>Array.from({length:n},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s;height:${18+(i*53%72)}%"></i>`).join('');
-$('#mwave').innerHTML=bars(46);$('#bwave').innerHTML=bars(18);
+$('#bwave').innerHTML=bars(18);
 let per='m';
 function setPer(){$$('.tog button').forEach(b=>b.classList.toggle('on',b.dataset.per===per));$('#proPrice').textContent=per==='m'?'$14.99':'$119.99';$('#proPer').textContent=t(per==='m'?'per_m':'per_y')}
 $$('.tog button').forEach(b=>b.addEventListener('click',()=>{per=b.dataset.per;setPer()}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 $$('.bx').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-let mi=0,mTimer=null;const mtabs=$$('#mtabs button'),mps=$$('.mpanes .mp');
-function mshow(i){mi=i;mtabs.forEach((b,k)=>b.classList.toggle('on',k===i));mps.forEach((p,k)=>p.classList.toggle('on',k===i))}
-function mcycle(){clearInterval(mTimer);mTimer=setInterval(()=>mshow((mi+1)%4),3600)}
-mtabs.forEach((b,i)=>b.addEventListener('click',()=>{mshow(i);mcycle()}));mcycle();
 const mock=$('#mock'),navEl=$('#nav');
-function onScroll(){navEl.classList.toggle('solid',scrollY>10);if($('#v-home').hidden)return;
+const stick=$('#stick');
+function stickUpd(){if(!stick)return;const home=!$('#v-home').hidden,hc=$('#heroCta').getBoundingClientRect(),ec=$('#endCta').getBoundingClientRect(),pr=$('#pricing').getBoundingClientRect();
+  const on=home&&!stick.hidden&&hc.bottom<0&&!(ec.top<innerHeight&&ec.bottom>0)&&!(pr.top<innerHeight*.6&&pr.bottom>innerHeight*.4);stick.classList.toggle('on',on);stick.setAttribute('aria-hidden',String(!on));stick.querySelector('a').tabIndex=on?0:-1}
+function onScroll(){navEl.classList.toggle('solid',scrollY>10);stickUpd();if($('#v-home').hidden)return;
   const r=mock.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));mock.style.setProperty('--tilt',(16*(1-p)).toFixed(2)+'deg')}
 addEventListener('scroll',onScroll,{passive:true});
 
@@ -1816,7 +1840,7 @@ let pendingGo=null;
 /* a thin bar at the top while a page loads */
 let LB=0;function loadBar(){const b=$('#lbar');if(!b)return;clearTimeout(LB);b.classList.remove('done');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');LB=setTimeout(()=>{b.classList.add('done');LB=setTimeout(()=>{b.classList.remove('go','done')},380)},420)}
 function route(){let h=curRoute();loadBar();if(h.startsWith('@')&&h.length>1){$$('.view').forEach(x=>x.hidden=x.id!=='v-user');closeDrawer();closeUMenu();showPublicProfile(decodeURIComponent(h.slice(1)));window.scrollTo(0,0);return}
-  document.title='Darresni.AI';const parts=h.split('/');let v=parts[0];closeUMenu();
+  document.title=SITE_T;const parts=h.split('/');let v=parts[0];closeUMenu();
   /* #welcome is the public homepage, even when you're logged in */
   const welcome=v==='welcome'||v==='';if(welcome)v='home';if(!VIEWS.includes(v))v='home';
   if((v==='signup'||v==='login')&&signedIn()){setRoute('home');v='home'}
@@ -1922,7 +1946,7 @@ $('#suForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.cu
     const r=await fetch(SB_URL+'/functions/v1/signup',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY},body:JSON.stringify({email:m,password:p,name:n,username:un})});const rd=await r.json().catch(()=>({}));if(!r.ok){if(rd.field==='username'){UNOK[un]=false;userMsg(rd.error,true);$('#suUser').focus()}throw new Error(rd.error||'Could not create the account. Please try again.')}
     const {data,error}=await sb.auth.signInWithPassword({email:m,password:p});if(error)throw error;
     store.set('pendprof',prof);
-    if(data.session){await onSession(data.session);nav('home')}
+    track('signup_done');if(data.session){await onSession(data.session);nav('home')}
     else{err.style.color='var(--ok)';err.textContent='Almost there! We sent a confirmation link to '+m+'. Open it (check spam too), then log in.'}}
   catch(x){err.textContent=authMsg(x)}formBusy(f,false)});
 $('#liForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,m=$('#liEmail').value.trim(),p=$('#liPass').value,err=$('#liErr');
@@ -1999,7 +2023,7 @@ async function startTrial(btn,quiet){if(btn)btn.disabled=true;
   try{if(BACKEND){if(!session)throw{code:'not_signed_in'};const {data,error}=await sb.rpc('start_trial');if(error)throw error;if(!data||!data.ok)throw{code:data&&data.error};
       const {data:pr}=await sb.from('profiles').select('plan,pro_until,trial_used,trial_ends_at').maybeSingle();setPlan(pr)}
     else{const until=new Date(Date.now()+7*864e5).toISOString();setPlan({plan:'pro',pro_until:until,trial_used:true,trial_ends_at:until})}
-    if(!quiet){closeModal();toast('Your 7-day Pro trial has started. Everything is unlocked.');if(view==='set'&&cur)vSet();else if(view)go(view)}return true}
+    if(!quiet){closeModal();track('trial_started');toast('Your 7-day Pro trial has started. Everything is unlocked.');if(view==='set'&&cur)vSet();else if(view)go(view)}return true}
   catch(e){if(btn)btn.disabled=false;const c=e&&e.code;toast(c==='trial_used'?'You already used your free trial.':c==='already_pro'?"You're already on Pro.":c==='not_signed_in'?'Log in first, then start your trial.':"Couldn't start the trial. Check your connection and try again.");return false}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-trial]');if(b&&!b.closest('#onb')){e.preventDefault();startTrial(b)}});
 
@@ -3914,7 +3938,7 @@ async function onbClick(e){const b=e.target.closest('[data-set],[data-tog],[data
   if(a==='next'&&okStep()){if(ob.i===0&&ob.sl<2){ob.sl++;drawOnb(true);return}ob.i++;if(ob.i===6&&skipPlan())ob.i=7;drawOnb(true)}
   if(a==='back'){if(ob.i===0&&ob.sl>0){ob.sl--;drawOnb(true);return}if(ob.i>0){ob.i--;if(ob.i===0)ob.sl=2;drawOnb(true)}}
   if(a==='plan'){ob.plan=b.dataset.p;drawOnb(false);return}
-  if(a==='trial'){saveOnb();b.disabled=true;b.textContent='Starting your trial…';const ok=await startTrial(null,true);ob.i=7;drawOnb(true);if(ok)toast('Your 7-day Pro trial has started.')}
+  if(a==='trial'){saveOnb();b.disabled=true;b.textContent='Starting your trial…';const ok=await startTrial(null,true);ob.i=7;drawOnb(true);if(ok)track('trial_started');toast('Your 7-day Pro trial has started.')}
   if(a==='free'){ob.i=7;drawOnb(true)}
   if(a==='skip'||a==='finish'||a==='first')finishOnb(a==='first')}
 function saveOnb(){const u=store.get('user',null)||{name:'Student',email:'guest'};const d={...ob.d};if(d.level!=='uni'){delete d.uni;delete d.year;delete d.major}else{d.grade='uni';d.track=''}
