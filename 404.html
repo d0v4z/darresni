@@ -1189,6 +1189,7 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 .hwin{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--line2);border-radius:18px;padding:6px 6px 6px 14px;background:var(--card)}.hwin textarea{flex:1;border:0;background:none;resize:none;min-height:40px;padding:9px 0;outline:none;box-shadow:none}
 .hwin .asks{flex:none}
 @media(max-width:640px){.hwmodes{grid-template-columns:minmax(0,1fr)}.hwmodes button{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.hwbar #hwGo{width:100%}.amode button{padding:8px 12px;font-size:14px}}
+#panel[dir=rtl] :is(p,small,span,b,h1,h2,h3,h4,li,label,button,a,em,strong){unicode-bidi:plaintext}
 .lsb{position:relative;width:min(600px,100%)}.lsb>.x{position:absolute;top:14px;inset-inline-end:14px}.lsb h2{margin:6px 0 4px}
 .lsprev{color:var(--mute);font-size:14px;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:var(--hov);overflow-wrap:anywhere}
 .lsq{margin-top:18px}.lsq>b{display:block;font-size:16px}.lsq>small{display:block;color:var(--mute);margin-top:4px;font-size:13.5px}
@@ -2426,7 +2427,7 @@ function valid(p){if(!p||typeof p!=='object')return null;const A=x=>Array.isArra
 async function generate(text,L,useSample,opts){opts=opts||{};closeModal();
   if(!useSample&&!ai){toast('Live AI is off in this preview, so here is the sample study set.');useSample=true;text=SAMPLE_TEXT}
   if(!useSample&&!spend())return;
-  const gtitle=opts.topic?text.slice(0,80):(text.split('\n').map(x=>x.trim()).find(x=>x.length>3)||'Your lesson').slice(0,70);genScreen(useSample?'Photosynthesis':gtitle,!!opts.topic);gstep(0);let data;
+  const gtitle=opts.topic?text.slice(0,80):(text.split('\n').map(x=>x.trim().replace(/^──\s*(.+?)\s*──$/,'$1').replace(/\.(pdf|docx|pptx|txt|md|png|jpe?g|webp|heic)$/i,'').replace(/[_]+/g,' ').trim()).find(x=>x.length>3)||'Your lesson').slice(0,70);genScreen(useSample?'Photosynthesis':gtitle,!!opts.topic);gstep(0);let data;
   try{if(useSample){for(let i=1;i<=4;i++){await wait(650);gstep(i)}data=JSON.parse(JSON.stringify(PRESET))}
    else{const ticker=setInterval(()=>{const k=$$('.gs.done').length;if(k<3)gstep(k+1)},4500);
     const prompt=`You are Darresni, a study assistant for ${WHO()}. ${opts.topic?'Teach the TOPIC below as a complete, accurate lesson, the way a good teacher would teach it at this level, and build a study set from it':'From the LESSON below, build a study set'} written in ${L}, in simple words a student understands. ${langRule(L)} The "subject" value is always in English. ${setupRule(opts.setup)} Wrap key terms in **double asterisks** inside points and intro. Return ONLY JSON:
