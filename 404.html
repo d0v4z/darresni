@@ -240,7 +240,10 @@ mark{background:rgba(255,209,102,.18);color:var(--hi);padding:0 4px;border-radiu
 .faq .fa{overflow:hidden}.faq .fa p{color:var(--mute);padding:0 0 20px;margin:0}
 .faq.in details{animation:fqIn .55s cubic-bezier(.2,.7,.2,1) var(--d,0ms) both}
 @keyframes fqIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.faq.in details{animation:none}.faq summary i{transition:none}}
+.faq .fa .w{display:inline-block}
+.faq.in details.reveal .fa .w{animation:fqW .5s cubic-bezier(.2,.7,.2,1) calc(var(--i)*22ms + 90ms) both}
+@keyframes fqW{from{opacity:0;transform:translateY(7px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.faq.in details,.faq.in details.reveal .fa .w{animation:none}.faq summary i{transition:none}}
 @keyframes fin{from{opacity:0;transform:translateY(-6px)}}
 /* end */
 .endc{position:relative;border-radius:32px;padding:clamp(40px,7vw,80px) 24px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#6c4ef0,#2b1a8a);border:1px solid rgba(255,255,255,.15)}:where([data-theme=light]) .endc{border:1px solid rgba(30,24,80,0.135)}
@@ -1760,7 +1763,7 @@ const t=k=>T[lang][k]??T.en[k]??k;
 function applyLang(){setTimeout(()=>{try{renderUsage()}catch(e){}},0);const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
   $$('[data-i]').forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==='string')el.textContent=v});
   $$('.langbtn').forEach(b=>b.innerHTML=ico('globe')+'<span>'+(LANGS.find(l=>l[0]===lang)||LANGS[0])[1]+'</span>');$$('.lmenu [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  $('#faqList').innerHTML=t('faq').map((q,i)=>`<details${i===0?' open':''} style="--d:${i*70}ms"><summary>${esc(q[0])}<i>+</i></summary><div class="fa"><p>${esc(q[1])}</p></div></details>`).join('');
+  $('#faqList').innerHTML=t('faq').map((q,i)=>`<details${i===0?' open class="reveal"':''} style="--d:${i*70}ms"><summary>${esc(q[0])}<i>+</i></summary><div class="fa"><p>${String(q[1]).split(/\s+/).filter(Boolean).map((w,k)=>`<span class="w" style="--i:${Math.min(k,40)}">${esc(w)}</span>`).join(' ')}</p></div></details>`).join('');
   setPer();renderUsage();setAiState();drawReviews();store.set('lang',lang)}
 const LANGS=[['en','EN','English'],['fr','FR','Français'],['ar','ع','العربية']];
 if(!T[lang])lang='en';
@@ -1775,7 +1778,7 @@ document.addEventListener('click',e=>{const l=e.target.closest('[data-lang]');if
 (function(){const L=$('#faqList');if(!L)return;const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   function anim(d,open){const a=d.querySelector('.fa');if(!a)return;if(d._an){d._an.cancel();d._an=null}
     if(RM()){d.open=open;return}
-    d._closing=!open;if(open){d.open=true;const h=a.scrollHeight;d._an=a.animate([{height:'0px',opacity:0,transform:'translateY(-6px)'},{height:h+'px',opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})}
+    d._closing=!open;if(open){d.open=true;d.classList.remove('reveal');void d.offsetWidth;d.classList.add('reveal');const h=a.scrollHeight;d._an=a.animate([{height:'0px',opacity:0,transform:'translateY(-6px)'},{height:h+'px',opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})}
     else{const h=a.offsetHeight;d._an=a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:280,easing:'cubic-bezier(.4,0,.2,1)'});d._an.onfinish=()=>{d.open=false;d._an=null;d._closing=false}}
     if(d._an&&open)d._an.onfinish=()=>{d._an=null}}
   L.addEventListener('click',e=>{const sm=e.target.closest('summary');if(!sm||!L.contains(sm))return;e.preventDefault();const d=sm.parentElement,opening=!d.open||!!d._closing;$$('#faqList details[open]').forEach(x=>{if(x!==d)anim(x,false)});anim(d,opening)})})();
