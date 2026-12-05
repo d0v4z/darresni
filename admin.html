@@ -103,12 +103,30 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#d3d3ee;
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
 .codebox{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:12px 14px;margin-bottom:12px;border-radius:14px;border:1px solid rgba(125,93,243,.4);background:rgba(125,93,243,.1)}
 .lnkb{background:none;border:0;color:#ffc2cc;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:4px}
+.bscroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.bars.b30{grid-template-columns:repeat(30,minmax(0,1fr));gap:4px;min-width:600px;height:190px;border-bottom:1px solid var(--line2);padding-bottom:0}
+.b30 .bar{position:relative;padding-bottom:20px}.b30 .bar i{border-radius:5px 5px 2px 2px;min-height:0}.b30 .bar b{font-size:10px;white-space:nowrap}
+.b30 .bar span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px}
+.snap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.snap>div{padding:18px 20px;border-radius:20px;border:1px solid rgba(125,93,243,.35);background:linear-gradient(180deg,rgba(125,93,243,.16),rgba(125,93,243,.04))}
+.snap span{display:block;color:#cfc8f7;font-size:14px}.snap b{display:block;font-size:34px;font-weight:800;line-height:1.15;margin-top:4px}.snap small{color:var(--mute);font-size:13px}
+.snap .lnk{background:none;border:0;padding:0;color:#c7b8ff;font:inherit;text-decoration:underline;cursor:pointer}
+.cmp{margin:10px 2px 0}.cmp .up{color:var(--ok);font-weight:700}.cmp .down{color:#ff9aac;font-weight:700}
+.bkg{margin-top:0}.bkg .box{margin-top:16px}
+.bk{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.bk li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}.bk li div{display:flex;flex-direction:column;min-width:0}.bk li b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk li i{grid-column:1/-1;height:6px;border-radius:6px;background:var(--p);opacity:.85}
+.salef{padding:14px;border-radius:16px;border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.06)}.salef h4{margin:0 0 4px;font-size:16px}
+.pickl{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pick{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.pick:hover{border-color:var(--p)}.pick span{grid-column:1;color:var(--mute);font-size:13px}.pick i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal}
+@media(max-width:760px){.snap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
- <symbol id="i-team" viewBox="0 0 24 24"><path d="M4 7.5 12 4l8 3.5-8 3.5z M7.5 9.3v4.2c0 1.6 2 2.9 4.5 2.9s4.5-1.3 4.5-2.9V9.3M20 7.5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .8 3.2 2.6 3.6 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ <symbol id="i-sales" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><path d="M4 7.5 12 4l8 3.5-8 3.5z M7.5 9.3v4.2c0 1.6 2 2.9 4.5 2.9s4.5-1.3 4.5-2.9V9.3M20 7.5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .8 3.2 2.6 3.6 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -164,21 +182,22 @@ function logout(msg){PW='';ss.set('');$('#appView').hidden=true;$('#loginView').
 document.addEventListener('click',e=>{if(e.target.closest('[data-logout]'))logout()});
 
 /* nav */
-const NAV=[['dash','Dashboard','dash'],['users','Students','users'],['team','Team & codes','team'],['reviews','Reviews','star'],['blog','Blog','doc'],['settings','Settings','gear'],['log','Activity log','log']];
+const NAV=[['dash','Dashboard','dash'],['sales','Sales','sales'],['users','Students','users'],['team','Team & codes','team'],['reviews','Reviews','star'],['blog','Blog','doc'],['settings','Settings','gear'],['log','Activity log','log']];
 function renderNav(){const h=NAV.map(n=>`<button class="nv${view===n[0]?' on':''}" data-nav="${n[0]}"><svg><use href="#i-${n[2]}"/></svg>${n[1]}</button>`).join('');$('#navSide').innerHTML=h;$('#navTop').innerHTML=h+'<button class="nv" data-logout>Log out</button>'}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b)go(b.dataset.nav)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b){if(b.closest('#layer'))$('#layer').innerHTML='';go(b.dataset.nav)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('#uncap');if(!b)return;b.disabled=true;try{await api('ai_uncap');toast('The AI is back on. If students still get the limit message, the credit has not arrived yet.');go('dash')}catch(err){b.disabled=false;toast(err.message||'Could not turn it back on.')}});
-function go(v){view=v;renderNav();$('#main').innerHTML='<p class="mute">Loading…</p>';({dash:vDash,users:vUsers,team:vTeam,reviews:vReviews,blog:vBlog,settings:vSettings,log:vLog})[v]().catch(err=>{if(err.message!=='auth')$('#main').innerHTML=`<div class="empty">${esc(err.message)}</div>`})}
+function go(v){view=v;renderNav();$('#main').innerHTML='<p class="mute">Loading…</p>';({dash:vDash,sales:vSales,users:vUsers,team:vTeam,reviews:vReviews,blog:vBlog,settings:vSettings,log:vLog})[v]().catch(err=>{if(err.message!=='auth')$('#main').innerHTML=`<div class="empty">${esc(err.message)}</div>`})}
 function start(){$('#loginView').hidden=true;$('#appView').hidden=false;go('dash')}
 
 /* dashboard */
 const bars=(arr)=>{const mx=Math.max(1,...arr.map(x=>x.n)),last=arr.length-1;return `<div class="bars">${arr.map((x,i)=>`<div class="bar${i===last?' today':''}" title="${esc(x.day)}: ${x.n}"><b>${x.n||''}</b><i style="height:${Math.max(2,x.n/mx*100)}%"></i>${i%2===last%2?new Date(x.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'&nbsp;'}</div>`).join('')}</div>`};
-async function vDash(){const [s,u]=await Promise.all([api('stats'),api('users')]);USERS=u;
+async function vDash(){const [s,u,sl]=await Promise.all([api('stats'),api('users'),api('sales').catch(()=>[])]);USERS=u;SALES=sl;const snap=salesSnap(sl);
   const top=u.filter(x=>x.ai_today>0).sort((a,b)=>b.ai_today-a.ai_today).slice(0,6),recent=u.slice(0,6);
   const cap=s.ai_capped_until?new Date(s.ai_capped_until):null;
   $('#main').innerHTML=`<div class="top"><div><h1>Dashboard</h1><p class="mute">Everything happening on Darresni right now.</p></div><button class="btn gho sm" data-nav="dash">Refresh</button></div>
   ${cap?`<div class="box capb"><div><h3>The AI has hit OpenRouter's daily limit</h3><p class="mute">Your OpenRouter account allows 50 free requests a day for the whole site, and they're used up. Students see a message that the AI is back at ${cap.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}. Adding 10 dollars of credit on OpenRouter raises the limit to 1,000 a day. If you just added credit, press the button to turn the AI back on now.</p></div><button class="btn pri sm" id="uncap">I added credit, turn AI back on</button></div>`:''}
-  <div class="stats">${[[s.users,'students'],[s.new7,'joined this week'],[s.pro,'paying Pro'],[s.trial,'on the free trial'],[s.uni,'university students'],[s.disabled,'disabled accounts'],[s.active_today,'used AI today'],[s.ai_today,'AI uses today'],[s.ai_7,'AI uses this week'],[s.sets,'study sets made']].map(x=>`<div class="st"><b>${Number(x[0]||0).toLocaleString()}</b><span>${x[1]}</span></div>`).join('')}</div>
+  <div class="snap"><div><span>Sold today</span><b>${money(snap.today)}</b><small>${snap.tn} sale${snap.tn===1?'':'s'} · yesterday ${money(snap.yest)}</small></div><div><span>This month</span><b>${money(snap.month)}</b><small>${snap.mn} sale${snap.mn===1?'':'s'}</small></div><div><span>All time</span><b>${money(snap.all)}</b><small><button class="lnk" data-nav="sales">Open Sales</button></small></div></div>
+  <div class="stats" style="margin-top:16px">${[[s.users,'students'],[s.new7,'joined this week'],[s.pro,'paying Pro'],[s.trial,'on the free trial'],[s.uni,'university students'],[s.disabled,'disabled accounts'],[s.active_today,'used AI today'],[s.ai_today,'AI uses today'],[s.ai_7,'AI uses this week'],[s.sets,'study sets made']].map(x=>`<div class="st"><b>${Number(x[0]||0).toLocaleString()}</b><span>${x[1]}</span></div>`).join('')}</div>
   <div class="g2"><div class="box"><h3>AI uses per day</h3>${bars(s.ai_daily||[])}</div><div class="box"><h3>New students per day</h3>${bars(s.signups_daily||[])}</div></div>
   <div class="g2"><div class="box"><h3>Most active today</h3>${top.length?`<table class="tbl"><tbody>${top.map(x=>`<tr><td class="who"><b>${esc(x.name||'No name')}</b><span>${esc(x.email)}</span></td><td class="num">${x.ai_today} AI uses</td></tr>`).join('')}</tbody></table>`:'<p class="mute" style="margin-top:10px">Nobody has used the AI yet today.</p>'}</div>
   <div class="box"><h3>Newest students</h3>${recent.length?`<table class="tbl"><tbody>${recent.map(x=>`<tr><td class="who"><b>${esc(x.name||'No name')}</b><span>${esc(x.email)}</span></td><td class="num">${ago(x.created_at)}</td><td class="act"><button class="btn gho sm" data-manage="${esc(x.id)}">Manage</button></td></tr>`).join('')}</tbody></table>`:'<p class="mute" style="margin-top:10px">No students yet.</p>'}</div></div>`}
@@ -196,7 +215,7 @@ function drawUsers(){const q=uq.toLowerCase(),L=USERS.filter(u=>(!q||(u.email+' 
 document.addEventListener('click',e=>{const f=e.target.closest('[data-uf]');if(f){uf=f.dataset.uf;drawUsers()}
   if(e.target.closest('[data-csv]')){const rows=[['name','email','grade','joined','last_active','plan','pro_until','disabled','ai_today','ai_total','sets','xp'],...USERS.map(u=>[u.name||'',u.email,GR[u.grade]||'',u.created_at,u.last_active||u.last_sign_in_at||'',isPro(u)?'pro':'free',u.pro_until||'',u.disabled,u.ai_today,u.ai_total,u.sets||0,u.xp||0])];
     const csv=rows.map(r=>r.map(x=>/[",\n]/.test(String(x))?'"'+String(x).replace(/"/g,'""')+'"':x).join(',')).join('\n');navigator.clipboard.writeText(csv).then(()=>toast(`Copied ${USERS.length} students. Paste into Excel or Google Sheets.`),()=>toast('Copy was blocked by the browser.'))}
-  const m=e.target.closest('[data-manage]');if(m)manage(m.dataset.manage)});
+  const m=e.target.closest('[data-manage]');if(m)manage(m.dataset.manage).then(()=>{if(m.dataset.sale){const f=$('#saleF');if(f){f.scrollIntoView({block:'center'});f.elements.amount.focus()}}})});
 
 /* manage one student */
 async function manage(id){const u=USERS.find(x=>x.id===id)||{id};$('#layer').innerHTML=`<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-label="Manage student"><p class="mute">Loading…</p></aside>`;
@@ -209,8 +228,11 @@ async function manage(id){const u=USERS.find(x=>x.id===id)||{id};$('#layer').inn
    <span>AI uses</span><b>${u.ai_today??0} today · ${u.ai_total??0} total</b><span>Answers logged</span><b>${d.answers||0}</b><span>Mistakes saved</span><b>${d.mistakes||0}</b></div>
   <div class="sec"><h3>Study sets (${(d.sets||[]).length})</h3>${(d.sets||[]).length?`<ul class="list">${d.sets.map(x=>`<li>${esc(x.title)} <span class="mute">· ${esc(x.subject||'')}</span></li>`).join('')}</ul>`:'<p class="mute small">None yet.</p>'}</div>
   <div class="sec"><h3>Premium</h3><p class="mute small" style="margin-bottom:10px">${pro?(p.pro_until?'Pro until '+day(p.pro_until)+'.':'Pro for life.'):'On the free plan.'} Giving Pro again restarts the time from today.</p>
+   ${d.employee?`<div class="codebox"><b>Darresni employee: ${esc(d.employee.name)}</b><span class="small mute">Their account is linked to the Team tab.</span><button class="btn gho sm" data-nav="team">Open Team &amp; codes</button></div>`:''}
    ${d.code?`<div class="codebox"><b>Code <span class="mono">${esc(d.code.code)}</span>${d.code.employee?' · from '+esc(d.code.employee):''}</b><span class="small mute">${d.code.status==='paid'?'Paid '+money(d.code.amount)+' '+ago(d.code.paid_at):'Signed up with it '+ago(d.code.created_at)+'. First month: '+money(d.code.price)+'.'}</span>
-    ${d.code.status==='paid'?'':`<button class="btn good sm" data-act="codepaid">They paid ${money(d.code.price)} · give 1 month of Pro</button>`}</div>`:''}
+    </div>`:''}
+   ${saleForm(id,d)}
+   <p class="small mute" style="margin:16px 0 8px">Or give Pro for free (not counted as a sale):</p>
    <div class="row"><button class="btn good sm" data-act="pro" data-m="1">Give Pro · 1 month</button><button class="btn good sm" data-act="pro" data-m="3">3 months</button><button class="btn good sm" data-act="pro" data-m="12">1 year</button><button class="btn good sm" data-act="pro" data-m="0">Lifetime</button>${pro?'<button class="btn bad sm" data-act="free">Remove Pro</button>':''}</div></div>
   <div class="sec"><h3>AI limit</h3><div class="row"><button class="btn gho sm" data-act="reset">Reset today's AI uses</button></div>
    ${(d.usage||[]).length?`<p class="mute small" style="margin-top:10px">Last days: ${d.usage.map(x=>esc(new Date(x.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+': '+x.n).join(' · ')}</p>`:''}</div>
@@ -243,6 +265,67 @@ document.addEventListener('click',async e=>{if(e.target.closest('[data-close]'))
   catch(err){if(err.message!=='auth')toast(err.message);b.disabled=false}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#layer').innerHTML=''});
 
+/* sales and insights */
+let SALES=null,srange='30',sq='';
+const PLAN_L={month:'Monthly',year:'Yearly',custom:'Custom'},METH_L={whish:'Whish',cash:'Cash',other:'Other'},RANGE_L={today:'Today','7':'Last 7 days','30':'Last 30 days',all:'All time'},RANGES=['today','7','30','all'];
+const bday=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Beirut'}).format(d?new Date(d):new Date());
+const dayBack=n=>bday(Date.now()-n*864e5);
+const sumAmt=L=>L.reduce((a,s)=>a+(+s.amount||0),0);
+function inRange(s,r){const d=bday(s.created_at);if(r==='all')return true;if(r==='today')return d===bday();return d>=dayBack(+r-1)}
+function inPrev(s,r){const d=bday(s.created_at);if(r==='all')return false;if(r==='today')return d===dayBack(1);return d>=dayBack(2*r-1)&&d<dayBack(+r-1)}
+function moneyBars(days){const mx=Math.max(1,...days.map(x=>x.v)),last=days.length-1;
+  return `<div class="bscroll"><div class="bars b30" role="img" aria-label="Money from sales per day, last ${days.length} days">${days.map((x,i)=>`<div class="bar${i===last?' today':''}" title="${esc(x.day)}: ${money(x.v)} from ${x.n} sale${x.n===1?'':'s'}"><b>${x.v?'$'+Math.round(x.v):''}</b><i style="height:${x.v?Math.max(4,x.v/mx*100):0}%"></i><span>${(last-i)%5===0?(i===last?'Today':new Date(x.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})):''}</span></div>`).join('')}</div></div>`}
+function salesSnap(S){const t=S.filter(s=>bday(s.created_at)===bday()),y=S.filter(s=>bday(s.created_at)===dayBack(1)),m=S.filter(s=>bday(s.created_at).slice(0,7)===bday().slice(0,7));
+  return {today:sumAmt(t),tn:t.length,yest:sumAmt(y),month:sumAmt(m),mn:m.length,all:sumAmt(S),an:S.length}}
+function breakdown(title,groups){const tot=groups.reduce((a,g)=>a+g.v,0)||1;
+  return `<div class="box"><h3>${title}</h3>${groups.length?`<ul class="bk">${groups.sort((a,b)=>b.v-a.v).map(g=>`<li><div><b>${esc(g.k)}</b><span class="mute small">${g.n} sale${g.n===1?'':'s'}</span></div><strong>${money(g.v)}</strong><i style="width:${Math.max(2,g.v/tot*100)}%"></i></li>`).join('')}</ul>`:'<p class="mute small" style="margin-top:8px">No sales in this period.</p>'}</div>`}
+function groupBy(L,f){const m={};L.forEach(s=>{const k=f(s);if(!k)return;(m[k]=m[k]||{k,v:0,n:0});m[k].v+=+s.amount||0;m[k].n++});return Object.values(m)}
+async function vSales(){const [s]=await Promise.all([api('sales'),USERS.length?null:api('users').then(u=>{USERS=u})]);SALES=s;drawSales()}
+function drawSales(){const S=SALES,R=S.filter(s=>inRange(s,srange)),P=S.filter(s=>inPrev(s,srange)),rev=sumAmt(R),prev=sumAmt(P),snap=salesSnap(S);
+  const payers=new Set(R.map(s=>s.user_id).filter(Boolean)).size,viaCode=R.filter(s=>s.code);
+  const cmp=srange==='all'?'':prev?`<span class="${rev>=prev?'up':'down'}">${rev>=prev?'▲':'▼'} ${Math.abs(Math.round((rev-prev)/prev*100))}%</span> vs the ${srange==='today'?'day before':'previous '+srange+' days'} (${money(prev)})`:(rev?'No sales in the period before':'');
+  const days=[];for(let i=29;i>=0;i--){const d=dayBack(i),L=S.filter(s=>bday(s.created_at)===d);days.push({day:d,v:sumAmt(L),n:L.length})}
+  const q=sq.toLowerCase(),T=R.filter(s=>!q||[s.name,s.email,s.code,s.employee,s.note].join(' ').toLowerCase().includes(q));
+  $('#main').innerHTML=`<div class="top"><div><h1>Sales</h1><p class="mute">Every Pro purchase you record, and how money is coming in. Times are Beirut time.</p></div><button class="btn pri sm" id="recSale">Record a sale</button></div>
+  <div class="snap"><div><span>Sold today</span><b>${money(snap.today)}</b><small>${snap.tn} sale${snap.tn===1?'':'s'} · yesterday ${money(snap.yest)}</small></div><div><span>This month</span><b>${money(snap.month)}</b><small>${snap.mn} sale${snap.mn===1?'':'s'}</small></div><div><span>All time</span><b>${money(snap.all)}</b><small>${snap.an} sale${snap.an===1?'':'s'}</small></div></div>
+  <div class="row" style="justify-content:space-between;margin-top:22px"><h2 style="margin:0;font-size:20px">${RANGE_L[srange]}</h2><div class="chips">${RANGES.map(k=>[k,RANGE_L[k]]).map(([k,v])=>`<button class="chip${srange===k?' on':''}" data-srange="${k}">${v}</button>`).join('')}</div></div>
+  <div class="stats" style="margin-top:12px">${[[money(rev),'brought in'],[R.length,'sales'],[R.length?money(rev/R.length):'$0.00','average sale'],[payers,'students paid'],[money(sumAmt(viaCode)),'through codes ('+viaCode.length+')'],[R.filter(s=>s.plan==='year').length,'yearly plans']].map(x=>`<div class="st"><b>${typeof x[0]==='number'?x[0].toLocaleString():x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  ${cmp?`<p class="small mute cmp">${cmp}</p>`:''}
+  <div class="box"><h3>Money per day · last 30 days</h3>${S.length?moneyBars(days):'<p class="mute small" style="margin-top:8px">The chart fills in once you record sales.</p>'}</div>
+  <div class="g3 bkg">${breakdown('By plan',groupBy(R,s=>PLAN_L[s.plan]))}${breakdown('By payment',groupBy(R,s=>METH_L[s.method]))}${breakdown('By employee',groupBy(R,s=>s.code?(s.employee||'No employee')+' · '+s.code:'No code'))}</div>
+  <div class="box"><div class="row" style="justify-content:space-between"><h3>Sales list</h3><input id="sq" placeholder="Search name, email, code…" value="${esc(sq)}" style="max-width:280px" aria-label="Search sales"></div>
+   ${T.length?`<div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>When</th><th>Student</th><th>Plan</th><th class="num">Amount</th><th>Paid with</th><th>Code</th><th></th></tr></thead><tbody>
+   ${T.map(s=>`<tr><td data-l="When">${new Date(s.created_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Beirut'})}</td>
+    <td class="who"><b>${esc(s.name||'Deleted account')}</b><span>${esc(s.email||'')}</span></td><td data-l="Plan">${PLAN_L[s.plan]}${s.plan==='custom'?' · '+(+s.months)+' mo':''}</td>
+    <td class="num" data-l="Amount"><b>${money(s.amount)}</b></td><td data-l="Paid with">${METH_L[s.method]}${s.note?`<span class="mute small" style="display:block">${esc(s.note)}</span>`:''}</td>
+    <td data-l="Code">${s.code?`<span class="mono">${esc(s.code)}</span>${s.employee?'<span class="mute small" style="display:block">'+esc(s.employee)+'</span>':''}`:'–'}</td>
+    <td class="act"><div class="row" style="justify-content:flex-end">${s.user_id?`<button class="btn gho sm" data-manage="${esc(s.user_id)}">Student</button>`:''}<button class="btn gho sm" data-sdel="${s.id}" aria-label="Delete this sale">Delete</button></div></td></tr>`).join('')}</tbody></table></div>`
+   :`<div class="empty" style="margin-top:10px">${S.length?'No sales match.':'No sales yet. When a student pays, press "Record a sale" or open them and use "Record a sale". That turns on Pro and adds it here.'}</div>`}</div>`;
+  const bs=$('#main .bscroll');if(bs)bs.scrollLeft=bs.scrollWidth;
+  const si=$('#sq');si.addEventListener('input',()=>{sq=si.value;const pos=si.selectionStart;drawSales();const n=$('#sq');n.focus();n.setSelectionRange(pos,pos)})}
+function openPickStudent(){$('#layer').innerHTML=`<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-label="Record a sale"><div class="dh"><div><h2>Record a sale</h2><p class="mute small">Who paid? Search their name or email.</p></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="sec" style="border:0;padding-top:0"><input id="pickQ" placeholder="Name or email" aria-label="Search students" autocomplete="off"><div id="pickL" class="pickl"></div></div></aside>`;
+  const draw=()=>{const q=$('#pickQ').value.trim().toLowerCase(),L=USERS.filter(u=>!q||(u.email+' '+(u.name||'')).toLowerCase().includes(q)).slice(0,12);
+    $('#pickL').innerHTML=L.length?L.map(u=>`<button class="pick" data-manage="${esc(u.id)}" data-sale="1"><b>${esc(u.name||'No name')}</b><span>${esc(u.email)}</span>${isPro(u)?'<i class="tag t-pro">Pro</i>':''}</button>`).join(''):'<p class="mute small" style="margin-top:10px">No student found.</p>'};
+  $('#pickQ').addEventListener('input',draw);draw();$('#pickQ').focus()}
+function saleForm(id,d){const c=d.code&&d.code.status==='applied'?d.code:null;
+  return `<form id="saleF" data-id="${esc(id)}" class="salef"><h4>Record a sale</h4><p class="mute small">They paid you? Record it here. Pro turns on and the sale shows in Sales${c?', and it counts for '+esc(c.employee||'the code')+"'s commission":''}.</p>
+   <label class="f">What did they buy?<select name="kind">${c?`<option value="code" data-amt="${(+c.price).toFixed(2)}">Monthly with code ${esc(c.code)} · ${money(c.price)}</option>`:''}<option value="month" data-amt="19.99">Monthly · $19.99</option><option value="year" data-amt="119.99">Yearly · $119.99</option><option value="custom" data-amt="">Something else</option></select></label>
+   <div class="g3" style="margin-top:10px"><label class="f">Amount paid ($)<input name="amount" type="number" min="0" step="0.01" required value="${c?(+c.price).toFixed(2):'19.99'}"></label>
+    <label class="f">Paid with<select name="method"><option value="whish">Whish</option><option value="cash">Cash</option><option value="other">Other</option></select></label>
+    <label class="f" data-cm hidden>Months of Pro<input name="months" type="number" min="0.25" max="120" step="0.25" value="1"></label></div>
+   <label class="f" style="margin-top:10px">Note (optional)<input name="note" maxlength="200" placeholder="e.g. Whish reference"></label>
+   <div class="row" style="margin-top:12px"><button class="btn good sm">Record sale and turn on Pro</button></div></form>`}
+document.addEventListener('change',e=>{const s=e.target;if(s.name==='kind'&&s.closest('#saleF')){const f=s.closest('#saleF'),o=s.selectedOptions[0];f.elements.amount.value=o.dataset.amt||'';f.querySelector('[data-cm]').hidden=s.value!=='custom';if(s.value==='custom')f.elements.amount.focus()}});
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='saleF')return;e.preventDefault();const id=f.dataset.id,k=f.elements.kind.value,b=f.querySelector('button');
+  const amt=+f.elements.amount.value;if(!(amt>=0)||f.elements.amount.value===''){toast('Enter the amount they paid.');return}
+  b.disabled=true;try{await api('sale_add',{id,plan:k==='code'?'month':k,months:+f.elements.months.value||1,amount:amt,method:f.elements.method.value,note:f.elements.note.value,useCode:k==='code'});
+    toast('Sale recorded. Pro is on.');USERS=await api('users');await manage(id);if(view==='sales')vSales();if(view==='dash')vDash();if(view==='team')vTeam();if(view==='users')drawUsers()}catch(err){if(err.message!=='auth')toast(err.message)}b.disabled=false});
+document.addEventListener('click',e=>{const T=e.target;
+  const r=T.closest('#recSale');if(r){openPickStudent();return}
+  const sr=T.closest('[data-srange]');if(sr){srange=sr.dataset.srange;drawSales();return}
+  const sd=T.closest('[data-sdel]');if(sd){const s=SALES.find(x=>x.id===+sd.dataset.sdel);if(s&&confirm(`Delete this sale of ${money(s.amount)}${s.name?' by '+s.name:''}?\nThis does not remove their Pro. Remove Pro from the student if you need to.`)){api('sale_delete',{saleId:s.id}).then(()=>{toast('Sale deleted.');vSales()}).catch(err=>{if(err.message!=='auth')toast(err.message)})}}});
+
 /* team: employees (ambassadors), their discount codes, and who used them */
 let TEAM=null,tuf='all';
 const SITE='https://d0v4z.github.io/darresni/',LIST_PRICE=19.99;
@@ -253,14 +336,14 @@ function teamEmp(){const T=TEAM;return T.employees.map(e=>{const codes=T.codes.f
   return {...e,codes,uses,paid,rev,earned,out,owed:Math.max(0,earned-out)}})}
 function codeState(c){if(!c.active)return ['Off','t-off'];if(c.expires_at&&new Date(c.expires_at)<new Date())return ['Ended','t-free'];const n=TEAM.uses.filter(u=>u.code===c.code).length;if(c.max_uses&&n>=c.max_uses)return ['Used up','t-free'];return ['Active','t-on']}
 const empName=id=>{const e=TEAM.employees.find(x=>x.id===id);return e?e.name:''};
-async function vTeam(){TEAM=await api('team');drawTeam()}
+async function vTeam(){const [t]=await Promise.all([api('team'),USERS.length?null:api('users').then(u=>{USERS=u})]);TEAM=t;drawTeam()}
 function drawTeam(){const T=TEAM,E=teamEmp(),paid=T.uses.filter(u=>u.status==='paid'),rev=paid.reduce((s,u)=>s+(+u.amount||0),0),owed=E.reduce((s,e)=>s+e.owed,0);
   const U=T.uses.filter(u=>tuf==='all'||u.status===tuf);
   $('#main').innerHTML=`<div class="top"><div><h1>Team &amp; codes</h1><p class="mute">Your ambassadors, their discount codes, and every student who signed up or paid with one. Pro is ${money(LIST_PRICE)} a month; a code sets the first month's price.</p></div>
    <div class="row"><button class="btn gho sm" data-tadd="code">New code</button><button class="btn pri sm" data-tadd="emp">Add employee</button></div></div>
   <div class="stats">${[[T.employees.filter(e=>e.active).length,'active employees'],[T.codes.filter(c=>codeState(c)[0]==='Active').length,'codes working now'],[T.uses.length,'students used a code'],[paid.length,'paid with a code'],[money(rev),'paid through codes'],[money(owed),'commission still owed']].map(x=>`<div class="st"><b>${typeof x[0]==='number'?x[0].toLocaleString():x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
   <div class="box"><h3>Employees</h3>${E.length?`<div class="scroll"><table class="tbl" style="margin-top:6px"><thead><tr><th>Employee</th><th>Codes</th><th class="num">Signed up</th><th class="num">Paid</th><th class="num">Brought in</th><th class="num">Commission</th><th class="num">Owed</th><th></th></tr></thead><tbody>
-   ${E.map(e=>`<tr><td class="who"><b>${esc(e.name)} ${e.active?'':'<span class="tag t-off">Inactive</span>'}</b><span>${esc(KIND[e.kind]||'')}${e.contact?' · '+esc(e.contact):''}</span></td>
+   ${E.map(e=>`<tr><td class="who"><b>${esc(e.name)} ${e.active?'':'<span class="tag t-off">Inactive</span>'}${e.user_id?' <span class="tag t-on" title="Account linked">Account</span>':''}</b><span>${esc(KIND[e.kind]||'')}${e.contact?' · '+esc(e.contact):''}</span></td>
     <td data-l="Codes">${e.codes.length?e.codes.map(c=>`<span class="tag t-free mono">${esc(c)}</span>`).join(' '):'<span class="mute small">None yet</span>'}</td>
     <td class="num" data-l="Signed up">${e.uses.length}</td><td class="num" data-l="Paid">${e.paid.length}</td><td class="num" data-l="Brought in">${money(e.rev)}</td>
     <td class="num" data-l="Commission">${money(e.earned)} <span class="mute small">(${+e.commission_pct}%)</span></td><td class="num" data-l="Owed"><b>${money(e.owed)}</b></td>
@@ -278,20 +361,21 @@ function drawTeam(){const T=TEAM,E=teamEmp(),paid=T.uses.filter(u=>u.status==='p
     <td>${u.status==='paid'?'<span class="tag t-pro">Paid</span>':'<span class="tag t-free">Signed up</span>'}</td><td class="num" data-l="Paid">${u.status==='paid'?money(u.amount):'–'}</td><td data-l="When">${ago(u.paid_at||u.created_at)}</td>
     <td class="act"><button class="btn gho sm" data-manage="${esc(u.user_id)}">Manage</button></td></tr>`}).join('')}</tbody></table></div>`
    :`<div class="empty" style="margin-top:10px">${T.uses.length?'Nobody here yet.':'No student has used a code yet. Share a code link like '+esc(SITE)+'?code=LEA10'}</div>`}
-   <p class="small mute" style="margin-top:12px">When a student pays you with Whish or cash, open them with Manage and press "They paid". That turns on Pro for a month and counts the payment for their employee's commission.</p></div>`}
+   <p class="small mute" style="margin-top:12px">When a student pays you with Whish or cash, open them with Manage and use "Record a sale". Pick "Monthly with code" so it counts for their employee's commission.</p></div>`}
 function empForm(e){e=e||{kind:'school',commission_pct:30,active:true};
   return `<form id="empF" data-id="${esc(e.id||'')}"><div class="g2" style="gap:12px">
    <label class="f">Name<input name="name" required maxlength="80" value="${esc(e.name||'')}" placeholder="e.g. Lea Haddad"></label>
    <label class="f">Type<select name="kind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}"${e.kind===k?' selected':''}>${v}</option>`).join('')}</select></label>
    <label class="f">Phone or Instagram<input name="contact" maxlength="120" value="${esc(e.contact||'')}" placeholder="+961… or @handle"></label>
    <label class="f">Commission on what they bring in (%)<input name="commission_pct" type="number" min="0" max="100" step="1" value="${+e.commission_pct}"></label></div>
+   <label class="f" style="margin-top:12px">Their Darresni account (optional)<input name="account" list="accL" autocomplete="off" placeholder="Their email on the site" value="${esc(((USERS.find(u=>u.id===e.user_id)||{}).email)||'')}"><datalist id="accL">${USERS.map(u=>`<option value="${esc(u.email)}">${esc(u.name||'')}</option>`).join('')}</datalist><small class="mute" style="font-weight:400">When linked, they see their codes, sign-ups and commission when they log in.</small></label>
    <label class="f" style="margin-top:12px">Notes<textarea name="notes" rows="2" maxlength="500" placeholder="School, university, deal you agreed on…">${esc(e.notes||'')}</textarea></label>
    <label class="tg"><span><b>Active</b><small>Inactive employees stay in the tracker but are marked as such.</small></span>${sw('eAct',e.active!==false)}</label>
    <div class="row" style="margin-top:14px"><button class="btn pri sm">${e.id?'Save changes':'Add employee'}</button></div></form>`}
 function openEmpNew(){$('#layer').innerHTML=`<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-label="Add employee"><div class="dh"><div><h2>Add employee</h2><p class="mute small">A student who promotes Darresni with their own code.</p></div><button class="x" data-close aria-label="Close">×</button></div><div class="sec" style="border:0;padding-top:0">${empForm(null)}</div></aside>`;$('#empF [name=name]').focus()}
 function openEmp(id){const e=teamEmp().find(x=>x.id===id);if(!e)return;const pays=TEAM.payouts.filter(p=>p.employee_id===id);
   $('#layer').innerHTML=`<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-label="Manage employee"><div class="dh"><div><h2>${esc(e.name)}</h2><p class="mute small">${esc(KIND[e.kind]||'')}${e.contact?' · '+esc(e.contact):''}</p>
-    <div class="row" style="margin-top:8px">${e.active?'<span class="tag t-on">Active</span>':'<span class="tag t-off">Inactive</span>'}<span class="tag t-free">${+e.commission_pct}% commission</span></div></div><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="row" style="margin-top:8px">${e.active?'<span class="tag t-on">Active</span>':'<span class="tag t-off">Inactive</span>'}<span class="tag t-free">${+e.commission_pct}% commission</span>${e.user_id?`<button class="btn gho sm" data-manage="${esc(e.user_id)}">Account: ${esc(((USERS.find(u=>u.id===e.user_id)||{}).email)||'linked')}</button>`:'<span class="tag t-free">No account linked</span>'}</div></div><button class="x" data-close aria-label="Close">×</button></div>
    <div class="kv"><span>Signed up with their codes</span><b>${e.uses.length}</b><span>Paid</span><b>${e.paid.length}</b><span>Brought in</span><b>${money(e.rev)}</b><span>Commission earned</span><b>${money(e.earned)}</b><span>Paid to them</span><b>${money(e.out)}</b><span>Still owed</span><b style="color:var(--hi)">${money(e.owed)}</b></div>
    <div class="sec"><div class="row" style="justify-content:space-between"><h3>Codes</h3><button class="btn gho sm" data-tadd="code" data-emp="${esc(e.id)}">New code for ${esc(e.name.split(' ')[0])}</button></div>
     ${e.codes.length?`<div class="row" style="margin-top:10px">${e.codes.map(c=>{const pc=TEAM.codes.find(x=>x.code===c),st=codeState(pc);return `<button class="btn gho sm" data-tcode="${esc(c)}"><span class="mono">${esc(c)}</span> · ${money(pc.price)} · ${st[0]}</button>`}).join('')}</div>`:'<p class="mute small" style="margin-top:8px">No codes yet.</p>'}</div>
@@ -327,7 +411,8 @@ document.addEventListener('click',e=>{const T=e.target;
   const f=T.closest('[data-tuf]');if(f){tuf=f.dataset.tuf;drawTeam()}});
 document.addEventListener('submit',e=>{const f=e.target;
   if(f.id==='empF'){e.preventDefault();const g=n=>f.elements[n].value,id=f.dataset.id;
-    teamDo('emp_save',{employee:{id:id||undefined,name:g('name'),kind:g('kind'),contact:g('contact'),commission_pct:+g('commission_pct'),notes:g('notes'),active:$('#eAct').checked}},id?'Employee saved.':'Employee added. Now make a code for them.',()=>{const ne=id||(TEAM.employees.slice(-1)[0]||{}).id;ne?openEmp(ne):$('#layer').innerHTML=''})}
+    const acc=g('account').trim().toLowerCase(),au=acc?USERS.find(u=>(u.email||'').toLowerCase()===acc):null;if(acc&&!au){toast('No student account uses that email. Check it, or leave it empty.');return}
+    teamDo('emp_save',{employee:{id:id||undefined,name:g('name'),kind:g('kind'),contact:g('contact'),commission_pct:+g('commission_pct'),notes:g('notes'),active:$('#eAct').checked,user_id:au?au.id:null}},id?'Employee saved.':'Employee added. Now make a code for them.',()=>{const ne=id||(TEAM.employees.slice(-1)[0]||{}).id;ne?openEmp(ne):$('#layer').innerHTML=''})}
   if(f.id==='codeF'){e.preventDefault();const g=n=>f.elements[n].value,d=g('expires');
     teamDo('code_save',{code:{code:g('code').toUpperCase(),employee_id:g('employee_id')||null,price:+g('price'),expires_at:d?d+'T23:59:59+02:00':null,max_uses:g('max_uses')?+g('max_uses'):null,active:$('#cAct').checked,isNew:!!f.dataset.new}},f.dataset.new?'Code created.':'Code saved.',()=>$('#layer').innerHTML='')}
   if(f.id==='payF'){e.preventDefault();const id=f.dataset.id;teamDo('payout_add',{empId:id,amount:+f.elements.amount.value,note:f.elements.note.value},'Payout recorded.',()=>openEmp(id))}});

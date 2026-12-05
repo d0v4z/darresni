@@ -1272,6 +1272,16 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
 .cmono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
 .pr s.was{color:var(--mute);font-size:.5em;font-weight:600;margin-inline-end:8px;vertical-align:middle}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ambh{border-color:rgba(var(--prgb),.45)}
+.ambs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.ambs>div{padding:12px 14px;border-radius:14px;background:var(--hov)}
+.ambs b{display:block;font-size:22px;font-weight:800}.ambs span{color:var(--mute);font-size:13px}.ambs .hi{background:rgba(var(--prgb),.16);box-shadow:0 0 0 1px rgba(var(--prgb),.5) inset}
+.ambc{padding:14px 0;border-top:1px solid var(--line)}.ambc:first-of-type{border-top:0}.ambct{display:flex;align-items:center;gap:10px}.ambct b{font-size:22px}
+.ambst{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}.ambst.on{background:rgba(34,197,94,.15);color:#4ade80}.ambst.off{background:var(--hov);color:var(--mute)}
+:root[data-theme=light] .ambst.on{color:#15803d}
+.ambc p{margin:4px 0 10px}.ambl{display:flex;flex-direction:column;gap:8px}.ambl code{overflow-wrap:anywhere;font-size:13px;color:var(--mute)}
+.ambr{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}.ambr li{display:flex;align-items:center;gap:10px}.ambr li span:nth-child(2){flex:1}
+.ambdot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}.ambdot.p{background:#4ade80}
+@media(max-width:560px){.ambs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lsb{position:relative;width:min(600px,100%)}.lsb>.x{position:absolute;top:14px;inset-inline-end:14px}.lsb h2{margin:6px 0 4px}
 .lsprev{color:var(--mute);font-size:14px;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:var(--hov);overflow-wrap:anywhere}
 .lsq{margin-top:18px}.lsq>b{display:block;font-size:16px}.lsq>small{display:block;color:var(--mute);margin-top:4px;font-size:13.5px}
@@ -1398,7 +1408,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
 
  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L15 9M13 7l4 4M17 3v3M15.5 4.5h3M20 8v2M19 9h2M8 3v2M7 4h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
- <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol><symbol id="i-hw" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18M12 12.5l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol><symbol id="i-hw" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 3v18M12 12.5l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 11l4 4M14 11l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 
  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -1658,6 +1668,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
     <button class="nv" data-v="home"><svg><use href="#i-home"/></svg><span>Dashboard</span></button>
     <button class="nv" data-v="lib"><svg><use href="#i-lib"/></svg><span data-i="s_lib">My library</span></button>
     <button class="nv" data-v="hw"><svg><use href="#i-hw"/></svg><span>Homework helper</span></button>
+    <button class="nv" id="nvAmb" hidden><svg><use href="#i-badge"/></svg><span>Ambassador</span></button>
     <button class="nv exsec" data-v="exams"><svg><use href="#i-exam"/></svg><span data-i="s_ex">Official exams</span></button>
     <button class="nv" data-tools><svg><use href="#i-grid"/></svg><span>Tools</span><svg class="nvend"><use href="#i-arrow"/></svg></button>
     <h5 data-i="s_rec">Recent</h5><div class="recent" id="recent"></div>
@@ -1976,6 +1987,10 @@ async function loadProfile(){const q=()=>Promise.all([sb.from('ai_usage').select
   let r=await q();if(r[1].error&&(r[1].status===401||/jwt/i.test(r[1].error.message||''))){try{const {data}=await sb.auth.refreshSession();if(data&&data.session){session=data.session;r=await q()}}catch(e){}}return r}
 let planAt=0;async function refreshPlan(){if(!BACKEND||!sb||!session)return;planAt=Date.now();try{const [{data:us},{data:pr}]=await loadProfile();planAt=Date.now();if(pr){const was=isPro();setPlan(pr);if(PROF)PROF.role=pr.role||null;renderMe();if(was!==isPro()){if(view==='set'&&cur)vSet();else if(view)go(view)}}if(us)try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:us.count}));renderUsage()}catch(e){}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&session&&Date.now()-planAt>60000)refreshPlan()});
+document.addEventListener('click',e=>{const T=e.target;
+  if(T.closest('#nvAmb')){SETSEC='amb';closeDrawer&&closeDrawer();openView('settings');loadAmb().then(()=>{if(view==='settings'&&SETSEC==='amb')vSettings()});return}
+  const c=T.closest('[data-ambcopy]');if(c){navigator.clipboard.writeText(c.dataset.ambcopy).then(()=>toast('Link copied. Paste it in your story or chats.'),()=>toast(c.dataset.ambcopy));return}
+  const sh=T.closest('[data-ambshare]');if(sh){navigator.share({title:'Darresni.AI',text:'Study smarter with Darresni. Use my code '+sh.dataset.code+' for your first month of Pro at a lower price:',url:sh.dataset.ambshare}).catch(()=>{})}});
 /* discount codes: from the sign-up form, a ?code= link or the Upgrade page */
 let MYCODE=null;const LIST_PRICE=19.99,usd=n=>'$'+(+n).toFixed(2);
 function codeErr(e){return t({not_found:'code_nf',expired:'code_exp',used_up:'code_full',already_used:'code_used',too_many:'code_many'}[e]||'code_fail')}
@@ -1993,7 +2008,7 @@ async function onSession(sess){session=sess;if(!sess)return;const em=sess.user.e
   lib=store.get('lib',[]);GR=null;cur=null;
   const [{data:us},{data:pr}]=await loadProfile();
   try{localStorage.setItem('dr2_use',JSON.stringify({d:today(),n:us?us.count:0}))}catch(e){}
-  ai=makeBackendAI();aiImg=true;setPlan(pr);setTimeout(applyPending,1200);if(pr){PROF={username:pr.username||'',bio:pr.bio||'',avatar_url:pr.avatar_url||'',public_profile:!!pr.public_profile,role:pr.role||null}}renderMe();applyLevel();setAiState();applyA11y();renderUsage();
+  ai=makeBackendAI();aiImg=true;setPlan(pr);setTimeout(applyPending,1200);loadAmb();if(pr){PROF={username:pr.username||'',bio:pr.bio||'',avatar_url:pr.avatar_url||'',public_profile:!!pr.public_profile,role:pr.role||null}}renderMe();applyLevel();setAiState();applyA11y();renderUsage();
   if(pr&&pr.trial_used&&!PLAN.pro&&!store.get('trialEndSeen',false)){store.set('trialEndSeen',true);setTimeout(()=>toast('Your Pro trial has ended. You are back on the Free plan.'),1500)}}
 function parseJSON(t){let x=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a>=0&&b>a)x=x.slice(a,b+1);
   try{return JSON.parse(x)}catch(e){throw{code:'bad'}}}
@@ -3364,9 +3379,22 @@ function vProgress(){const p=prog(),k=dayKey(),days=[...Array(7)].map((_,i)=>add
 
 /* settings: one page, a section at a time */
 const SETS=[['account','Account','user'],['profile','Profile','pen'],['privacy','Privacy','shield'],['appearance','Appearance','sun'],['a11y','Accessibility','eye'],['study','Study','school'],['notif','Notifications','bell'],['plan','Plan and billing','card'],['help','Help and about','help']];
-let SETSEC='account';
+let SETSEC='account',AMB=null;
+const SL=()=>AMB?[SETS[0],['amb','Ambassador','badge'],...SETS.slice(1)]:SETS;
+const PUBLIC_URL=PATHMODE?location.origin+BASE:'https://d0v4z.github.io/darresni/';
+async function loadAmb(){if(!BACKEND||!sb||!session){AMB=null}else{try{const {data}=await sb.rpc('my_ambassador');AMB=data||null}catch(e){}}const n=$('#nvAmb');if(n)n.hidden=!AMB;return AMB}
+function ago(d){const m=(Date.now()-new Date(d))/6e4;if(m<1)return 'just now';if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<24)return Math.round(h)+' h ago';const dd=Math.round(h/24);return dd<2?'yesterday':dd<30?dd+' days ago':new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function ambCodeState(c){if(!c.active)return ['Off','off'];if(c.expires_at&&new Date(c.expires_at)<new Date())return ['Ended','off'];if(c.max_uses&&c.uses>=c.max_uses)return ['Used up','off'];return ['Active','on']}
+function ambHTML(){const A=AMB;if(!A)return '<div class="qbox"><p class="mute">This account isn\'t linked to a Darresni ambassador.</p></div>';const first=esc(String(A.name).split(' ')[0]),best=A.codes.find(c=>ambCodeState(c)[0]==='Active')||A.codes[0];
+  return `<div class="qbox ambh"><h3>Hi ${first}, you're a Darresni ambassador</h3><p class="mute" style="margin-top:6px">Share your code. Students who sign up with it get their first month of Pro for <b>${best?usd(best.price):'less'}</b> instead of ${usd(LIST_PRICE)}, and you earn <b>${+A.commission_pct}%</b> of what they pay.</p>
+   <div class="ambs">${[[A.signups,'signed up with your code'],[A.paid,'paid'],[usd(A.revenue),'they paid'],[usd(A.earned),'you earned'],[usd(A.paid_out),'paid to you'],[usd(A.owed),'still owed to you']].map((x,i)=>`<div${i===5?' class="hi"':''}><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
+  <div class="qbox"><h3>Your codes</h3>${A.codes.length?A.codes.map(c=>{const st=ambCodeState(c),url=PUBLIC_URL+'?code='+c.code;return `<div class="ambc"><div class="ambct"><b class="cmono">${esc(c.code)}</b><span class="ambst ${st[1]}">${st[0]}</span></div>
+    <p class="mute small">First month ${usd(c.price)} · ${c.uses}${c.max_uses?' of '+c.max_uses:''} used · ${c.paid} paid${c.expires_at?' · ends '+new Date(c.expires_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</p>
+    <div class="ambl"><code>${esc(url)}</code><div class="lrow"><button class="btn gho sm" data-ambcopy="${esc(url)}">${ico('copy')}Copy link</button>${navigator.share?`<button class="btn pri sm" data-ambshare="${esc(url)}" data-code="${esc(c.code)}">${ico('share')}Share</button>`:''}</div></div></div>`}).join(''):'<p class="mute small" style="margin-top:8px">You don\'t have a code yet. Ask Darresni to make one for you.</p>'}</div>
+  <div class="qbox"><h3>Recent activity</h3>${A.recent.length?`<ul class="ambr">${A.recent.map(r=>`<li><span class="ambdot ${r.status==='paid'?'p':''}"></span><span>${r.status==='paid'?'A student paid with':'Someone signed up with'} <b class="cmono">${esc(r.code)}</b></span><small class="mute">${ago(r.at)}</small></li>`).join('')}</ul>`:'<p class="mute small" style="margin-top:8px">Nothing yet. Share your link to get your first sign-up.</p>'}
+   <p class="small mute" style="margin-top:12px">Student names stay private. Questions about payouts? Message Darresni.</p></div>`}
 const tgl=(id,on,title,sub,extra)=>`<label class="tgl"><input type="checkbox" id="${id}" ${on?'checked':''} ${extra||''}><span><b>${title}</b><small>${sub}</small></span></label>`;
-function vSettings(sec){if(typeof sec==='string'||!$('#pfAva'))pfPending=null;if(typeof sec==='string'&&SETS.some(x=>x[0]===sec))SETSEC=sec;const u=store.get('user',null)||{},A=A11Y(),em=BACKEND&&session?session.user.email:(u.email||'');
+function vSettings(sec){if(typeof sec==='string'||!$('#pfAva'))pfPending=null;if(typeof sec==='string'&&SL().some(x=>x[0]===sec))SETSEC=sec;if(!SL().some(x=>x[0]===SETSEC))SETSEC='account';const u=store.get('user',null)||{},A=A11Y(),em=BACKEND&&session?session.user.email:(u.email||'');
   const S={
   account:`<div class="qbox"><h3>Your account</h3><div class="kv2"><span>Name</span><b dir="auto">${esc(u.name||'–')}</b><span>Email</span><b>${esc(em||'–')}</b><span>Username</span><b>${myUser()?'@'+esc(myUser()):'Not set'}</b>${myRole()?`<span>Role</span><b><span class="rtag r-${myRole()}">${ico('badge')}${ROLE_L[myRole()]}</span></b>`:''}<span>Plan</span><b>${PLAN.pro?(PLAN.trial?'Pro trial':'Pro'):'Free'}</b></div>
      <div class="lrow" style="margin-top:14px"><button class="btn gho sm" data-sgo="profile">${ico('pen')}Edit name and profile</button></div></div>
@@ -3413,6 +3441,7 @@ function vSettings(sec){if(typeof sec==='string'||!$('#pfAva'))pfPending=null;if
    <div class="qbox"><h3>Exam date</h3><p class="mute small">Set it in the study planner to get a countdown and a plan.</p><button class="btn gho sm" style="margin-top:10px" data-v2="plan">${ico('cal')}Open the study planner</button></div>`,
   notif:`<div class="qbox"><h3>Reminders</h3>${tgl('stRem',store.get('rem',true),'Daily reminder','A nudge to keep your streak going')}${tgl('stExam',store.get('exrem',true),'Exam countdown','Reminders as your exam date gets close')}
     ${tgl('stFocusN',store.get('focusN',false),'Focus timer alerts',"A notification when a focus session ends, even if you're in another tab")}<p class="msg" id="nfMsg" role="status"></p></div>`,
+  amb:SETSEC==='amb'?ambHTML():'',
   plan:`<div class="qbox"><h3>Your plan</h3><p class="mute" style="margin-top:6px">${PLAN.pro?(PLAN.trial?`Pro trial: ${daysLeft()} day${daysLeft()===1?'':'s'} left. After that you go back to Free unless you buy Pro.`:"You're on Pro. Thank you!"):canTrial()?"You're on the Free plan: 5 AI uses a day and the basic tools. Try Pro free for 7 days.":"You're on the Free plan: 5 AI uses a day and the basic tools."}</p>
     <div class="meter" style="margin:14px 0 6px"><i style="width:${Math.min(100,usage().n/LIMIT*100)}%"></i></div><p class="small mute">${usage().n} of ${LIMIT} AI uses today</p>
     <div class="lrow" style="margin-top:12px">${canTrial()?`<button class="btn pri sm" data-trial>${ico('star')}Start 7-day free trial</button>`:''}<button class="btn ${canTrial()?'gho':'pri'} sm" data-v2="up">${PLAN.pro?'My plan':'See Pro'}</button></div></div>
@@ -3420,9 +3449,9 @@ function vSettings(sec){if(typeof sec==='string'||!$('#pfAva'))pfPending=null;if
   help:`<div class="qbox"><h3>Help</h3><div class="lrow" style="margin-top:8px"><a class="btn gho sm" href="blog.html">${ico('blog')}Blog and study tips</a><button class="btn gho sm" data-redo>Redo setup</button><button class="btn gho sm" data-acc="tour">Show the intro again</button></div></div>
    <div class="qbox"><h3>Send feedback</h3><p class="mute small">Tell us what you like or what to fix. We read every message.</p><button class="btn gho sm" style="margin-top:12px" data-revw>${ico('star')}Write a review</button></div>
    <div class="qbox"><h3>About</h3><div class="kv2"><span>App</span><b>Darresni.AI</b><span>Made in</span><b>Lebanon 🇱🇧</b><span>Policies</span><b><a href="legal.html">Privacy and terms</a></b></div></div>`};
-  main().innerHTML=`<h1 class="vt">Settings</h1><div class="setg"><nav class="setn" aria-label="Settings sections">${SETS.map(x=>`<button data-sgo="${x[0]}" class="${SETSEC===x[0]?'on':''}" aria-current="${SETSEC===x[0]?'page':'false'}">${ico(x[2])}<span>${x[1]}</span></button>`).join('')}</nav><section class="setp" aria-label="${esc(SETS.find(x=>x[0]===SETSEC)[1])}"><h2>${SETS.find(x=>x[0]===SETSEC)[1]}</h2>${S[SETSEC]}</section></div>`;
+  main().innerHTML=`<h1 class="vt">Settings</h1><div class="setg"><nav class="setn" aria-label="Settings sections">${SL().map(x=>`<button data-sgo="${x[0]}" class="${SETSEC===x[0]?'on':''}" aria-current="${SETSEC===x[0]?'page':'false'}">${ico(x[2])}<span>${x[1]}</span></button>`).join('')}</nav><section class="setp" aria-label="${esc(SL().find(x=>x[0]===SETSEC)[1])}"><h2>${SL().find(x=>x[0]===SETSEC)[1]}</h2>${S[SETSEC]}</section></div>`;
   const on=$('.setn button.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
-main().addEventListener('click',async e=>{const g=e.target.closest('[data-sgo]');if(g&&view==='settings'){const ch=SETSEC!==g.dataset.sgo;SETSEC=g.dataset.sgo;vSettings();window.scrollTo({top:0});if(ch){loadBar();skelOver($('.setp'),'sec',320)}return}
+main().addEventListener('click',async e=>{const g=e.target.closest('[data-sgo]');if(g&&view==='settings'){const ch=SETSEC!==g.dataset.sgo;SETSEC=g.dataset.sgo;if(SETSEC==='amb')loadAmb().then(()=>{if(view==='settings'&&SETSEC==='amb')vSettings()});vSettings();window.scrollTo({top:0});if(ch){loadBar();skelOver($('.setp'),'sec',320)}return}
   const nz=e.target.closest('[data-nzs]');if(nz){store.set('nzoom',+nz.dataset.nzs);vSettings();return}
   const mn=e.target.closest('[data-mins]');if(mn){const u=store.get('user',null)||{};u.mins=+mn.dataset.mins;store.set('user',u);vSettings();toast('Daily goal: '+u.mins+' minutes.');return}
   const sl=e.target.closest('[data-slang]');if(sl){const u=store.get('user',null)||{};u.study=sl.dataset.slang;store.set('user',u);vSettings();return}

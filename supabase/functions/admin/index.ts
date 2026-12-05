@@ -63,20 +63,60 @@ Deno.serve(async (req) => {
         if (cu) { const { data: pc } = await db.from("promo_codes").select("price, expires_at, active, employee_id").eq("code", cu.code).maybeSingle();
           let emp = null; if (pc?.employee_id) { const { data: e } = await db.from("employees").select("name").eq("id", pc.employee_id).maybeSingle(); emp = e?.name ?? null; }
           code = { ...cu, price: pc?.price ?? null, employee: emp }; }
-        return json({ ...data, code });
+        const { data: emp } = await db.from("employees").select("id, name").eq("user_id", id!).maybeSingle();
+        return json({ ...data, code, employee: emp ?? null });
+      }
+      case "sales": { const { data, error } = await db.rpc("admin_sales"); if (error) throw error; return json(data); }
+      case "sale_add": {
+        const uid = need();
+        const plan = ["month", "year", "custom"].includes(body.plan) ? body.plan : "month";
+        const months = plan === "year" ? 12 : plan === "month" ? 1 : Math.max(0.25, Math.min(120, Number(body.months) || 1));
+        const amount = Math.round(Number(body.amount) * 100) / 100;
+        if (!Number.isFinite(amount) || amount < 0 || amount >= 100000) return json({ error: "Enter the amount they paid." }, 400);
+        const method = ["whish", "cash", "other"].includes(body.method) ? body.method : "whish";
+        const now = new Date();
+        let code: string | null = null, emp: string | null = null;
+        if (body.useCode) {
+          const { data: cu } = await db.from("code_uses").select("id, code, status").eq("user_id", uid).eq("status", "applied").order("created_at", { ascending: false }).limit(1).maybeSingle();
+          if (!cu) return json({ error: "This student has no unused code." }, 400);
+          const { data: pc } = await db.from("promo_codes").select("employee_id").eq("code", cu.code).maybeSingle();
+          code = cu.code; emp = pc?.employee_id ?? null;
+          const { error: ec } = await db.from("code_uses").update({ status: "paid", amount, paid_at: now.toISOString() }).eq("id", cu.id); if (ec) throw ec;
+        }
+        const { error: es } = await db.from("sales").insert({ user_id: uid, amount, plan, months, method, code, employee_id: emp, note: String(body.note ?? "").slice(0, 200) || null });
+        if (es) throw es;
+        const { data: p } = await db.from("profiles").select("plan, pro_until").eq("id", uid).single();
+        let until: string | null;
+        if (p?.plan === "pro" && !p.pro_until) until = null; // already Pro for life
+        else {
+          const base = p?.plan === "pro" && p.pro_until && Date.parse(p.pro_until) > now.getTime() ? Date.parse(p.pro_until) : now.getTime();
+          until = new Date(base + months * 30.44 * 86400_000).toISOString();
+        }
+        const { error: e2 } = await db.from("profiles").update({ plan: "pro", pro_until: until }).eq("id", uid); if (e2) throw e2;
+        await log("sale_add", uid, { amount, plan, months, method, code }); return json({ ok: true, pro_until: until });
+      }
+      case "sale_delete": {
+        const sid = Number(body.saleId); if (!Number.isInteger(sid)) return json({ error: "bad_request" }, 400);
+        const { data: sl } = await db.from("sales").select("*").eq("id", sid).maybeSingle();
+        if (!sl) return json({ error: "That sale doesn't exist." }, 400);
+        if (sl.code && sl.user_id) await db.from("code_uses").update({ status: "applied", amount: null, paid_at: null }).eq("code", sl.code).eq("user_id", sl.user_id);
+        const { error } = await db.from("sales").delete().eq("id", sid); if (error) throw error;
+        await log("sale_delete", sl.user_id, { id: sid, amount: sl.amount, plan: sl.plan, code: sl.code }); return json({ ok: true });
       }
       case "team": { const { data, error } = await db.rpc("admin_team"); if (error) throw error; return json(data); }
       case "emp_save": {
         const e = body.employee ?? {};
         const row = { name: String(e.name ?? "").trim().slice(0, 80), kind: ["school", "university", "other"].includes(e.kind) ? e.kind : "school",
           contact: String(e.contact ?? "").trim().slice(0, 120) || null, notes: String(e.notes ?? "").trim().slice(0, 500) || null,
-          commission_pct: Math.max(0, Math.min(100, Number(e.commission_pct) || 0)), active: e.active !== false };
+          commission_pct: Math.max(0, Math.min(100, Number(e.commission_pct) || 0)), active: e.active !== false,
+          user_id: typeof e.user_id === "string" && UUID.test(e.user_id) ? e.user_id : null };
+        const linkErr = (m: string) => /duplicate|unique/i.test(m) ? "That account is already linked to another employee." : m;
         if (!row.name) return json({ error: "Add the employee's name." }, 400);
         if (typeof e.id === "string" && UUID.test(e.id)) {
-          const { error } = await db.from("employees").update(row).eq("id", e.id); if (error) throw error;
+          const { error } = await db.from("employees").update(row).eq("id", e.id); if (error) return json({ error: linkErr(error.message) }, 400);
           await log("employee_save", null, { id: e.id, name: row.name }); return json({ ok: true, id: e.id });
         }
-        const { data, error } = await db.from("employees").insert(row).select("id").single(); if (error) throw error;
+        const { data, error } = await db.from("employees").insert(row).select("id").single(); if (error) return json({ error: linkErr(error.message) }, 400);
         await log("employee_add", null, { id: data.id, name: row.name }); return json({ ok: true, id: data.id });
       }
       case "emp_delete": {
@@ -127,6 +167,8 @@ Deno.serve(async (req) => {
         const { data: pc } = await db.from("promo_codes").select("price").eq("code", cu.code).single();
         const now = new Date();
         const { error } = await db.from("code_uses").update({ status: "paid", amount: pc?.price ?? null, paid_at: now.toISOString() }).eq("id", cu.id); if (error) throw error;
+        const { data: pe } = await db.from("promo_codes").select("employee_id").eq("code", cu.code).maybeSingle();
+        await db.from("sales").insert({ user_id: uid, amount: pc?.price ?? 0, plan: "month", months: 1, method: "whish", code: cu.code, employee_id: pe?.employee_id ?? null });
         const { data: p } = await db.from("profiles").select("plan, pro_until").eq("id", uid).single();
         const base = p?.plan === "pro" && p.pro_until && Date.parse(p.pro_until) > now.getTime() ? Date.parse(p.pro_until) : now.getTime();
         const until = new Date(base + 30.44 * 86400_000).toISOString();
