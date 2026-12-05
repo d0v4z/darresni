@@ -56,7 +56,83 @@ Deno.serve(async (req) => {
         await log("ai_uncap", null); return json({ ok: true });
       }
       case "users": { const { data, error } = await db.rpc("admin_users"); if (error) throw error; return json(data); }
-      case "user": { const { data, error } = await db.rpc("admin_user", { p_user: need() }); if (error) throw error; return json(data); }
+      case "user": {
+        const { data, error } = await db.rpc("admin_user", { p_user: need() }); if (error) throw error;
+        const { data: cu } = await db.from("code_uses").select("id, code, status, amount, created_at, paid_at").eq("user_id", id!).order("created_at", { ascending: false }).limit(1).maybeSingle();
+        let code = null;
+        if (cu) { const { data: pc } = await db.from("promo_codes").select("price, expires_at, active, employee_id").eq("code", cu.code).maybeSingle();
+          let emp = null; if (pc?.employee_id) { const { data: e } = await db.from("employees").select("name").eq("id", pc.employee_id).maybeSingle(); emp = e?.name ?? null; }
+          code = { ...cu, price: pc?.price ?? null, employee: emp }; }
+        return json({ ...data, code });
+      }
+      case "team": { const { data, error } = await db.rpc("admin_team"); if (error) throw error; return json(data); }
+      case "emp_save": {
+        const e = body.employee ?? {};
+        const row = { name: String(e.name ?? "").trim().slice(0, 80), kind: ["school", "university", "other"].includes(e.kind) ? e.kind : "school",
+          contact: String(e.contact ?? "").trim().slice(0, 120) || null, notes: String(e.notes ?? "").trim().slice(0, 500) || null,
+          commission_pct: Math.max(0, Math.min(100, Number(e.commission_pct) || 0)), active: e.active !== false };
+        if (!row.name) return json({ error: "Add the employee's name." }, 400);
+        if (typeof e.id === "string" && UUID.test(e.id)) {
+          const { error } = await db.from("employees").update(row).eq("id", e.id); if (error) throw error;
+          await log("employee_save", null, { id: e.id, name: row.name }); return json({ ok: true, id: e.id });
+        }
+        const { data, error } = await db.from("employees").insert(row).select("id").single(); if (error) throw error;
+        await log("employee_add", null, { id: data.id, name: row.name }); return json({ ok: true, id: data.id });
+      }
+      case "emp_delete": {
+        const eid = String(body.empId ?? ""); if (!UUID.test(eid)) return json({ error: "bad_request" }, 400);
+        const { error } = await db.from("employees").delete().eq("id", eid); if (error) throw error;
+        await log("employee_delete", null, { id: eid }); return json({ ok: true });
+      }
+      case "code_save": {
+        const c = body.code ?? {};
+        const code = String(c.code ?? "").trim().toUpperCase();
+        if (!/^[A-Z0-9_-]{3,20}$/.test(code)) return json({ error: "Codes are 3 to 20 letters, numbers, - or _ (for example LEA10)." }, 400);
+        const price = Math.round(Number(c.price) * 100) / 100;
+        if (!Number.isFinite(price) || price < 0 || price >= 1000) return json({ error: "Enter a valid price." }, 400);
+        const exp = c.expires_at ? new Date(c.expires_at) : null;
+        if (exp && isNaN(exp.getTime())) return json({ error: "Enter a valid end date." }, 400);
+        const maxUses = c.max_uses ? clamp(c.max_uses, 1, 100000, 0) : null;
+        const emp = typeof c.employee_id === "string" && UUID.test(c.employee_id) ? c.employee_id : null;
+        const row = { code, price, expires_at: exp ? exp.toISOString() : null, max_uses: maxUses || null, employee_id: emp, active: c.active !== false };
+        if (c.isNew) {
+          const { error } = await db.from("promo_codes").insert(row);
+          if (error) return json({ error: /duplicate|unique/i.test(error.message) ? "That code already exists." : error.message }, 400);
+        } else { const { error } = await db.from("promo_codes").update(row).eq("code", code); if (error) throw error; }
+        await log(c.isNew ? "code_add" : "code_save", null, row); return json({ ok: true });
+      }
+      case "code_delete": {
+        const code = String(body.codeId ?? "").toUpperCase();
+        const { count } = await db.from("code_uses").select("id", { count: "exact", head: true }).eq("code", code);
+        if ((count ?? 0) > 0) return json({ error: "Students already used this code, so it is kept for the tracker. Turn it off instead." }, 400);
+        const { error } = await db.from("promo_codes").delete().eq("code", code); if (error) throw error;
+        await log("code_delete", null, { code }); return json({ ok: true });
+      }
+      case "payout_add": {
+        const eid = String(body.empId ?? ""); const amount = Math.round(Number(body.amount) * 100) / 100;
+        if (!UUID.test(eid) || !(amount > 0)) return json({ error: "Enter an amount above 0." }, 400);
+        const { error } = await db.from("employee_payouts").insert({ employee_id: eid, amount, note: String(body.note ?? "").slice(0, 200) || null }); if (error) throw error;
+        await log("payout_add", null, { employee: eid, amount }); return json({ ok: true });
+      }
+      case "payout_delete": {
+        const pid = Number(body.payoutId); if (!Number.isInteger(pid)) return json({ error: "bad_request" }, 400);
+        const { error } = await db.from("employee_payouts").delete().eq("id", pid); if (error) throw error;
+        await log("payout_delete", null, { id: pid }); return json({ ok: true });
+      }
+      case "code_paid": {
+        const uid = need();
+        const { data: cu } = await db.from("code_uses").select("id, code, status").eq("user_id", uid).order("created_at", { ascending: false }).limit(1).maybeSingle();
+        if (!cu) return json({ error: "This student hasn't used a code." }, 400);
+        if (cu.status === "paid") return json({ error: "Already marked as paid." }, 400);
+        const { data: pc } = await db.from("promo_codes").select("price").eq("code", cu.code).single();
+        const now = new Date();
+        const { error } = await db.from("code_uses").update({ status: "paid", amount: pc?.price ?? null, paid_at: now.toISOString() }).eq("id", cu.id); if (error) throw error;
+        const { data: p } = await db.from("profiles").select("plan, pro_until").eq("id", uid).single();
+        const base = p?.plan === "pro" && p.pro_until && Date.parse(p.pro_until) > now.getTime() ? Date.parse(p.pro_until) : now.getTime();
+        const until = new Date(base + 30.44 * 86400_000).toISOString();
+        const { error: e2 } = await db.from("profiles").update({ plan: "pro", pro_until: until }).eq("id", uid); if (e2) throw e2;
+        await log("code_paid", uid, { code: cu.code, amount: pc?.price ?? null, pro_until: until }); return json({ ok: true, pro_until: until });
+      }
       case "set_plan": {
         const plan = body.plan === "pro" ? "pro" : "free";
         const months = Number(body.months) || 0;
