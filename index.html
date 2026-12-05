@@ -1230,6 +1230,43 @@ kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:7px;border
  .stick .btn{flex:none;min-height:46px}
  :root[data-theme=light] .stick{background:rgba(255,255,255,.95)}:root:where([data-theme=light])[data-theme=light] .stick{background:rgba(30,24,80,0.665)}}
 @media(prefers-reduced-motion:reduce){.stick{transition:none}}
+#v-404{min-height:100vh;display:flex;flex-direction:column}
+.nfm{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,6vh,70px) 0 70px}
+.nfglow{position:absolute;inset-inline:0;top:0;height:420px;margin:auto;max-width:640px;background:radial-gradient(closest-side,rgba(var(--prgb),.32),transparent);filter:blur(10px);pointer-events:none;z-index:-1}
+.nfn{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,18px);font:800 clamp(110px,24vw,210px)/1 var(--f);letter-spacing:-.04em;direction:ltr}
+.nfn>span{display:inline-block;background:linear-gradient(180deg,#fff,rgba(var(--prgb),.9));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=light] .nfn>span{background:linear-gradient(180deg,var(--ink),var(--p))}
+.nfn .nfo0{position:relative;width:.78em;height:.78em;background:none;-webkit-background-clip:initial;background-clip:initial}
+.nfn .nfo0 img{width:100%;height:100%;border-radius:28%;box-shadow:0 24px 60px -16px rgba(var(--prgb),.75)}
+.nfn .nfo0 em{position:absolute;top:-.16em;inset-inline-end:-.2em;font:800 .26em/1 var(--f);font-style:normal;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;background:#ffd166;color:#1d1440;box-shadow:0 8px 22px -6px rgba(0,0,0,.5)}:where([data-theme=light]) .nfn .nfo0 em{box-shadow:0 8px 22px -6px rgba(40,30,90,0.15)}
+.nfk{margin:18px 0 0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p2)}
+.nft{margin:10px 0 0;font-size:clamp(30px,5.4vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:14em}
+.nfp{margin:14px auto 0;max-width:32em;color:var(--mute);font-size:17px}
+.nfpath{margin-top:16px;max-width:min(100%,520px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--hov);color:var(--mute);font:500 13.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.nfpath:empty{display:none}
+.nfm .ctas{margin-top:26px;justify-content:center}
+.nfq{margin-top:40px;width:min(560px,100%);padding:22px;border-radius:22px;border:1px solid var(--line2);background:var(--card);text-align:start}
+.nfq small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p2)}.nfq b{display:block;font-size:19px;margin-top:4px}
+.nfopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.nfopts a{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border-radius:14px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:600;transition:border-color .2s,background .2s,transform .2s}
+.nfopts a i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;background:rgba(var(--prgb),.18);color:var(--p2);transition:background .2s,color .2s}
+.nfopts a:hover{border-color:rgba(var(--prgb),.7);background:rgba(var(--prgb),.08);transform:translateY(-2px)}
+.nfopts a:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.nfopts a.ok{border-color:#22c55e;background:rgba(34,197,94,.12);animation:nfOkPop .45s cubic-bezier(.34,1.56,.64,1)}.nfopts a.ok i{background:#22c55e;color:#fff}
+@keyframes nfOkPop{40%{transform:scale(1.04)}}
+.nfok{margin:12px 0 0;min-height:1.4em;color:#4ade80;font-weight:600}:root[data-theme=light] .nfok{color:#15803d}
+@media(max-width:560px){.nfopts{grid-template-columns:minmax(0,1fr)}}
+.nfm.go .d1,.nfm.go .d3{animation:nfDrop .8s cubic-bezier(.34,1.56,.64,1) both}.nfm.go .d3{animation-delay:.16s}
+.nfm.go .nfo0{animation:nfPop .8s .08s cubic-bezier(.34,1.56,.64,1) both,nfBob 3.4s 1s ease-in-out infinite}
+.nfm.go .nfo0 em{animation:nfQ .5s .75s cubic-bezier(.34,1.56,.64,1) both,nfWig 2.8s 1.4s ease-in-out infinite}
+.nfm.go .nfk,.nfm.go .nft,.nfm.go .nfp,.nfm.go .nfpath,.nfm.go .ctas,.nfm.go .nfq{animation:skinUp .6s cubic-bezier(.2,.7,.2,1) both}
+.nfm.go .nfk{animation-delay:.3s}.nfm.go .nft{animation-delay:.38s}.nfm.go .nfp{animation-delay:.46s}.nfm.go .nfpath{animation-delay:.52s}.nfm.go .ctas{animation-delay:.58s}.nfm.go .nfq{animation-delay:.68s}
+@keyframes nfDrop{from{opacity:0;transform:translateY(-60px) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes nfPop{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes nfBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-4deg)}}
+@keyframes nfQ{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes nfWig{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(12deg)}94%{transform:rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.nfm.go *{animation:none!important}}
 .lsb{position:relative;width:min(600px,100%)}.lsb>.x{position:absolute;top:14px;inset-inline-end:14px}.lsb h2{margin:6px 0 4px}
 .lsprev{color:var(--mute);font-size:14px;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:var(--hov);overflow-wrap:anywhere}
 .lsq{margin-top:18px}.lsq>b{display:block;font-size:16px}.lsq>small{display:block;color:var(--mute);margin-top:4px;font-size:13.5px}
@@ -1535,6 +1572,27 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing *{user-select:non
 
 <!-- ================= SIGNUP ================= -->
 <div class="view" id="v-user" hidden></div>
+<div class="view nf" id="v-404" hidden>
+  <header class="nav solid"><div class="wrap"><a class="brand" href="#welcome"><img class="nfimg" src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a><span style="flex:1"></span>
+    <button class="lnk langbtn" type="button">EN</button><a class="btn gho sm" href="#home" data-in><span data-i="nf_my">My lessons</span></a><a class="btn pri sm" href="#signup" data-out data-track="404_start"><span data-i="start_s">Start free</span></a></div></header>
+  <main class="nfm wrap" id="nfMain">
+    <div class="nfglow" aria-hidden="true"></div>
+    <div class="nfn" aria-hidden="true"><span class="d1">4</span><span class="nfo0"><img class="nfimg" src="mark.png" alt=""><em>?</em></span><span class="d3">4</span></div>
+    <p class="nfk" data-i="nf_k">Error 404 · Page not found</p>
+    <h1 class="nft" data-i="nf_t">This page skipped class.</h1>
+    <p class="nfp" data-i="nf_p">The page you're looking for doesn't exist or has moved. Let's get you back to studying.</p>
+    <code class="nfpath" id="nfPath" dir="ltr" translate="no"></code>
+    <div class="ctas"><a class="btn pri lg" href="#welcome" id="nfHome" data-track="404_home"><span id="nfHomeL" data-i="nf_home">Take me home</span><svg><use href="#i-arrow"/></svg></a></div>
+    <div class="nfq"><small data-i="nf_qk">Pop quiz</small><b data-i="nf_q">Where were you trying to go?</b>
+      <div class="nfopts">
+        <a href="#signup" data-nfo="lesson" data-track="404_lesson"><i>A</i><span data-i="nf_o1">Make a new lesson</span></a>
+        <a href="#signup" data-nfo="hw" data-track="404_hw"><i>B</i><span data-i="nf_o2">Get help with homework</span></a>
+        <a href="#welcome" data-nfo="pricing" data-track="404_pricing"><i>C</i><span data-i="nf_o3">See prices and the free trial</span></a>
+        <a href="blog.html" data-nfo="blog" data-track="404_blog"><i>D</i><span data-i="nf_o4">Read the blog</span></a>
+      </div>
+      <p class="nfok" id="nfOk" role="status" aria-live="polite"></p></div>
+  </main>
+</div>
 <div class="view auth" id="v-signup" hidden>
   <div class="aside"><a class="brand" href="#home"><img src="mark.png" alt=""><span>Darresni<i>.AI</i></span></a>
     <img class="logo-big" src="logo.png" alt="Darresni.AI logo">
@@ -1686,7 +1744,7 @@ document.documentElement.classList.add('js');
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 /* ============ LANGUAGE ============ */
-const T={en:{rv_cta:"Join them free",how_cta:"Try it with today's lesson",ex_more:"Got a past paper? Snap any question and the Homework helper solves it step by step.",sticky_s:"Pro free for 7 days · no card",feat_cta:"Make my first lesson free",b8p:"Snap your homework. See every step solved, and why it works, so you can do the next one alone.",b8t:"Homework helper",nav_feat:"Features",nav_exams:"Official exams",nav_price:"Pricing",nav_faq:"FAQ",nav_blog:"Blog",login:"Log in",start_s:"Start free",new:"New",
+const T={en:{nf_k:"Error 404 · Page not found",nf_t:"This page skipped class.",nf_p:"The page you're looking for doesn't exist or has moved. Let's get you back to studying.",nf_home:"Take me home",nf_back:"Back to my lessons",nf_my:"My lessons",nf_qk:"Pop quiz",nf_q:"Where were you trying to go?",nf_o1:"Make a new lesson",nf_o2:"Get help with homework",nf_o3:"See prices and the free trial",nf_o4:"Read the blog",nf_ok:"Correct! Taking you there…",rv_cta:"Join them free",how_cta:"Try it with today's lesson",ex_more:"Got a past paper? Snap any question and the Homework helper solves it step by step.",sticky_s:"Pro free for 7 days · no card",feat_cta:"Make my first lesson free",b8p:"Snap your homework. See every step solved, and why it works, so you can do the next one alone.",b8t:"Homework helper",nav_feat:"Features",nav_exams:"Official exams",nav_price:"Pricing",nav_faq:"FAQ",nav_blog:"Blog",login:"Log in",start_s:"Start free",new:"New",
 hero_pill:"Built for Lebanese students · Brevet, Bac and university",hero_t:"Upload your lesson. Understand it in minutes.",
 hero_p:"Darresni turns your notes, PDFs and copybook photos into simple explanations, quizzes and flashcards, in English, French or Arabic. Made for the Lebanese Brevet, Bac and university.",
 hero_b1:"Start free",hero_b2:"See how it works",tr1:"Free plan forever",tr2:"Pro free for 7 days, no card",
@@ -1710,7 +1768,7 @@ e_fill:"Please fill in every field.",e_pass:"Your password needs at least 6 char
 s_new:"New study set",s_home:"Home",s_lib:"My library",s_ex:"Official exams",s_up:"Upgrade to Pro",s_rec:"Recent",left:"of 5 AI uses left today",logout:"Log out",b_new:"New",b_lib:"Library",b_ex:"Exams",
 ai_on:"Live AI on",ai_off:"Demo mode",guest:"Guest",
 faq:[["Is Darresni free?", "Yes. The free plan gives you 5 AI uses a day and every study tool. Pro removes the limits."], ["Does the 7-day trial charge me?", "No. There's no card, so nothing is charged. After 7 days you go back to the free plan unless you choose to pay for Pro."], ["Does it follow the Lebanese curriculum?", "Yes. The official exams section is built around the Brevet and the Bac, and your study sets come from your own lessons, so they match what your teacher gives you."], ["Which languages does it support?", "English, French and Arabic. Make your notes in one language and translate them to another in one tap."], ["How do I pay for Pro?", "With Whish or cash. No bank card needed."], ["Can it read my handwriting?", "Clear photos of your copybook work best. If the writing is messy, check the text once before making your study set."], ["Can it help with my homework?", "Yes. Type it or snap a photo and the Homework helper solves it step by step, explaining why each step works. It can also guide you one step at a time or check your own answer."], ["Are my files private?", "Yes. Your lessons and files are linked to your account only. You can delete your account and everything in it from Settings at any time."]]},
-fr:{rv_cta:"Rejoins-les gratuitement",how_cta:"Essaie avec le cours d'aujourd'hui",ex_more:"Tu as une ancienne épreuve ? Prends n'importe quelle question en photo et l'aide aux devoirs la résout étape par étape.",sticky_s:"Pro offert 7 jours · sans carte",feat_cta:"Créer mon premier cours gratuitement",b8p:"Prends ton devoir en photo. Vois chaque étape résolue, et pourquoi elle marche, pour faire le suivant tout seul.",b8t:"Aide aux devoirs",nav_feat:"Fonctionnalités",nav_exams:"Examens officiels",nav_price:"Tarifs",nav_faq:"FAQ",nav_blog:"Blog",login:"Connexion",start_s:"Commencer",new:"Nouveau",
+fr:{nf_k:"Erreur 404 · Page introuvable",nf_t:"Cette page a séché les cours.",nf_p:"La page que tu cherches n'existe pas ou a été déplacée. On te ramène à tes révisions.",nf_home:"Retour à l'accueil",nf_back:"Retour à mes cours",nf_my:"Mes cours",nf_qk:"Interro surprise",nf_q:"Où voulais-tu aller ?",nf_o1:"Créer un nouveau cours",nf_o2:"Me faire aider pour un devoir",nf_o3:"Voir les prix et l'essai gratuit",nf_o4:"Lire le blog",nf_ok:"Bonne réponse ! On y va…",rv_cta:"Rejoins-les gratuitement",how_cta:"Essaie avec le cours d'aujourd'hui",ex_more:"Tu as une ancienne épreuve ? Prends n'importe quelle question en photo et l'aide aux devoirs la résout étape par étape.",sticky_s:"Pro offert 7 jours · sans carte",feat_cta:"Créer mon premier cours gratuitement",b8p:"Prends ton devoir en photo. Vois chaque étape résolue, et pourquoi elle marche, pour faire le suivant tout seul.",b8t:"Aide aux devoirs",nav_feat:"Fonctionnalités",nav_exams:"Examens officiels",nav_price:"Tarifs",nav_faq:"FAQ",nav_blog:"Blog",login:"Connexion",start_s:"Commencer",new:"Nouveau",
 hero_pill:"Conçu pour les élèves et étudiants au Liban · Brevet, Bac et université",hero_t:"Ajoute ton cours. Comprends-le en quelques minutes.",
 hero_p:"Darresni transforme tes notes, tes PDF et les photos de ton cahier en explications simples, quiz et flashcards, en anglais, en français ou en arabe. Pensé pour le Brevet, le Bac libanais et l'université.",
 hero_b1:"Commencer gratuitement",hero_b2:"Voir comment ça marche",tr1:"Formule gratuite, pour toujours",tr2:"Pro offert 7 jours, sans carte",
@@ -1734,7 +1792,7 @@ e_fill:"Remplis tous les champs, s'il te plaît.",e_pass:"Le mot de passe doit c
 s_new:"Nouveau kit de révision",s_home:"Accueil",s_lib:"Ma bibliothèque",s_ex:"Examens officiels",s_up:"Passer à Pro",s_rec:"Récents",left:"sur 5 utilisations restantes aujourd'hui",logout:"Déconnexion",b_new:"Nouveau",b_lib:"Biblio",b_ex:"Examens",
 ai_on:"IA en direct",ai_off:"Mode démo",guest:"Invité",
 faq:[["Darresni est-il gratuit ?", "Oui. La formule gratuite te donne 5 utilisations de l'IA par jour et tous les outils de révision. Pro enlève les limites."], ["L'essai de 7 jours est-il payant ?", "Non. Il n'y a pas de carte, donc rien n'est prélevé. Après 7 jours, tu reviens à la formule gratuite, sauf si tu choisis de payer Pro."], ["Est-ce que ça suit le programme libanais ?", "Oui. La partie examens officiels est construite autour du Brevet et du Bac, et tes kits de révision viennent de tes propres cours, donc ils correspondent à ce que ton prof donne."], ["Quelles langues sont disponibles ?", "L'anglais, le français et l'arabe. Fais tes fiches dans une langue et traduis-les dans une autre en un clic."], ["Comment payer Pro ?", "Par Whish ou en espèces. Pas besoin de carte bancaire."], ["Est-ce qu'il lit mon écriture ?", "Les photos nettes de ton cahier marchent le mieux. Si l'écriture est difficile à lire, vérifie le texte une fois avant de créer ton kit de révision."], ["Est-ce que ça aide pour les devoirs ?", "Oui. Écris-le ou prends-le en photo : l'aide aux devoirs le résout étape par étape et explique pourquoi chaque étape marche. Elle peut aussi te guider pas à pas ou corriger ta propre réponse."], ["Mes fichiers sont-ils privés ?", "Oui. Tes cours et tes fichiers sont liés à ton compte uniquement. Tu peux supprimer ton compte et tout son contenu depuis les Paramètres à tout moment."]]},
-ar:{rv_cta:"انضمّ إلهن مجاناً",how_cta:"جرّبه على درس اليوم",ex_more:"عندك امتحان من السنين الماضية؟ صوّر أي سؤال ومساعد الواجبات بيحلّه خطوة بخطوة.",sticky_s:"Pro مجاناً 7 أيام · بدون بطاقة",feat_cta:"اعمل أول درس إلي مجاناً",b8p:"صوّر واجبك. شوف كل خطوة محلولة وليش، لتقدر تحلّ اللي بعدها لحالك.",b8t:"مساعد الواجبات",nav_feat:"المزايا",nav_exams:"الامتحانات الرسمية",nav_price:"الأسعار",nav_faq:"أسئلة",nav_blog:"المدوّنة",login:"تسجيل الدخول",start_s:"ابدأ مجاناً",new:"جديد",
+ar:{nf_k:"خطأ 404 · الصفحة مش موجودة",nf_t:"هالصفحة هربت من الصف.",nf_p:"الصفحة اللي عم تدوّر عليها مش موجودة أو انتقلت. يلا نرجّعك عالدرس.",nf_home:"رجّعني عالصفحة الرئيسية",nf_back:"رجوع لدروسي",nf_my:"دروسي",nf_qk:"سؤال سريع",nf_q:"لوين كنت بدّك تروح؟",nf_o1:"اعمل درس جديد",nf_o2:"ساعدني بالواجب",nf_o3:"شوف الأسعار والتجربة المجانية",nf_o4:"اقرأ المدونة",nf_ok:"صح! عم ناخدك لهونيك…",rv_cta:"انضمّ إلهن مجاناً",how_cta:"جرّبه على درس اليوم",ex_more:"عندك امتحان من السنين الماضية؟ صوّر أي سؤال ومساعد الواجبات بيحلّه خطوة بخطوة.",sticky_s:"Pro مجاناً 7 أيام · بدون بطاقة",feat_cta:"اعمل أول درس إلي مجاناً",b8p:"صوّر واجبك. شوف كل خطوة محلولة وليش، لتقدر تحلّ اللي بعدها لحالك.",b8t:"مساعد الواجبات",nav_feat:"المزايا",nav_exams:"الامتحانات الرسمية",nav_price:"الأسعار",nav_faq:"أسئلة",nav_blog:"المدوّنة",login:"تسجيل الدخول",start_s:"ابدأ مجاناً",new:"جديد",
 hero_pill:"مصمّم للطلاب في لبنان · بريفيه، بكالوريا وجامعة",hero_t:"ارفع درسك. وافهمه بدقائق.",
 hero_p:"Darresni بيحوّل ملاحظاتك وملفات PDF وصور دفترك لشرح بسيط واختبارات وبطاقات حفظ، بالإنكليزي أو الفرنسي أو العربي. مصمّم للبريفيه والبكالوريا اللبنانية والجامعة.",
 hero_b1:"ابدأ مجاناً",hero_b2:"شوف كيف بيشتغل",tr1:"خطة مجانية دائماً",tr2:"Pro مجاناً 7 أيام، بدون بطاقة",
@@ -1842,7 +1900,7 @@ const SKV={hw:'grid',home:'dash',lib:'grid',exams:'grid',profile:'profile',setti
 const VIEWS=['home','signup','login','app'];
 /* real addresses on the live site (darresni/app, darresni/home, darresni/@name); the # version is kept for the preview and local files */
 const PATHMODE=/^https?:$/.test(location.protocol)&&!(window.claude&&window.claude.use)&&!/claude|anthropic/i.test(location.hostname);
-const BASE=PATHMODE?location.pathname.replace(/[^/]*$/,''):'';
+const BASE=PATHMODE?(()=>{const s1=location.pathname.split('/')[1]||'';return (/github\.io$/i.test(location.hostname)||s1==='darresni')&&s1&&!s1.includes('.')?'/'+s1+'/':'/'})():'';
 function routeToUrl(r){r=r||'';if(!PATHMODE)return r?'#'+r:location.pathname+location.search;const p=r.split('/'),seg=p[0]==='welcome'?'':p[0];let u=BASE+seg;
   if(seg==='app'&&p[1])u+='?s='+encodeURIComponent(p[1])+(p[2]?'&t='+encodeURIComponent(p[2]):'');return u}
 function curRoute(){if(!PATHMODE)return decodeURIComponent(location.hash.slice(1));let seg=decodeURIComponent(location.pathname.slice(BASE.length));if(/^(index|404)\.html$/.test(seg))seg='';
@@ -1861,15 +1919,31 @@ let LB=0;function loadBar(){const b=$('#lbar');if(!b)return;clearTimeout(LB);b.c
 function route(){let h=curRoute();loadBar();if(h.startsWith('@')&&h.length>1){$$('.view').forEach(x=>x.hidden=x.id!=='v-user');closeDrawer();closeUMenu();showPublicProfile(decodeURIComponent(h.slice(1)));window.scrollTo(0,0);return}
   document.title=SITE_T;const parts=h.split('/');let v=parts[0];closeUMenu();
   /* #welcome is the public homepage, even when you're logged in */
-  const welcome=v==='welcome'||v==='';if(welcome)v='home';if(!VIEWS.includes(v))v='home';
+  const welcome=v==='welcome'||v==='';if(welcome)v='home';let nf=false,secTo=null;
+  if(!VIEWS.includes(v)){const red={admin:'admin.html',privacy:'legal.html',terms:'legal.html',legal:'legal.html',blog:'blog.html'}[v.toLowerCase()];
+    if(PATHMODE&&red&&!parts[1]){location.replace(BASE+red);return}
+    const sec=/^[a-z][\w-]*$/i.test(v)&&document.getElementById(v);if(sec&&$('#v-home').contains(sec)&&!parts[1]){secTo=sec;v='home'}else nf=true}
   if((v==='signup'||v==='login')&&signedIn()){setRoute('home');v='home'}
   const sIn=signedIn();$$('[data-out]').forEach(x=>x.hidden=sIn);$$('[data-in]').forEach(x=>x.hidden=!sIn);
+  if(nf){show404(h,sIn);return}const rb=document.querySelector('meta[name=robots]');if(rb)rb.remove();
   if(v==='app'&&parts[1]){const s0=lib.find(x=>x.id===parts[1]);if(s0){pendingGo={v:'set',set:s0,tab:parts[2]||'learn'}}}
   const studio=v==='home'&&!welcome&&sIn;
   $$('.view').forEach(x=>x.hidden=x.id!==(studio?'v-studio':'v-'+v));
   if(v==='app')enterApp();else{closeDrawer();undock()}
   if(studio)enterStudio();
-  window.scrollTo(0,0);onScroll()}
+  window.scrollTo(0,0);onScroll();if(secTo)setTimeout(()=>secTo.scrollIntoView({behavior:'smooth',block:'start'}),120)}
+function show404(h,sIn){$$('.view').forEach(x=>x.hidden=x.id!=='v-404');closeDrawer();undock();document.title=t('nf_k')+' · Darresni.AI';
+  if(!document.querySelector('meta[name=robots]')){const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}
+  if(PATHMODE){$$('#v-404 .nfimg').forEach(i=>i.src=BASE+'mark.png');const ic=document.querySelector('link[rel=icon]');if(ic)ic.href=BASE+'mark.png';$('#v-404 [data-nfo=blog]').href=BASE+'blog.html'}
+  $('#nfPath').textContent=PATHMODE?location.pathname+location.search:'#'+h;
+  const hb=$('#nfHome');hb.setAttribute('href',sIn?'#home':'#welcome');$('#nfHomeL').dataset.i=sIn?'nf_back':'nf_home';$('#nfHomeL').textContent=t(sIn?'nf_back':'nf_home');
+  $('#nfOk').textContent='';$$('#v-404 [data-nfo]').forEach(a=>a.classList.remove('ok'));
+  const m=$('#nfMain');m.classList.remove('go');void m.offsetWidth;m.classList.add('go');window.scrollTo(0,0);track('404_view')}
+$('#v-404').addEventListener('click',e=>{const o=e.target.closest('[data-nfo]');if(!o)return;e.preventDefault();e.stopPropagation();if($('#v-404 [data-nfo].ok'))return;
+  o.classList.add('ok');track(o.dataset.track);$('#nfOk').textContent=t('nf_ok');const k=o.dataset.nfo,sIn=signedIn();
+  setTimeout(()=>{if(k==='lesson')nav(sIn?'home':'signup');else if(k==='hw'){if(sIn)openView('hw');else nav('signup')}
+    else if(k==='pricing'){nav('welcome');setTimeout(()=>{const p=$('#pricing');if(p)p.scrollIntoView({behavior:'smooth'})},300)}
+    else location.href=o.getAttribute('href')},matchMedia('(prefers-reduced-motion: reduce)').matches?150:700)},true);
 addEventListener('hashchange',()=>{if(PATHMODE){const h0=location.hash.slice(1);if(/^(home|app|signup|login|welcome|@)/.test(h0)){history.replaceState(null,'',routeToUrl(decodeURIComponent(h0)));route()}}else route()});
 function login(u){store.set('user',u);nav('home')}
 async function sbLoad(){if(sb)return sb;await new Promise((res,rej)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';x.onload=res;x.onerror=rej;document.head.appendChild(x)});
